@@ -297,3 +297,13 @@ cannot see the simulator, and the dollar cost of every result.
   url    = {https://github.com/ApurvK032/dex-coder}
 }
 ```
+
+## License
+
+Copyright (c) 2026 Apurv Kushwaha. All rights reserved.
+
+This repository is public so the study can be read and cited. It is not open source: no license
+is granted to copy, modify or redistribute its code, results or media. To ask for permission,
+contact me through GitHub. The simulator, tasks and reference controller come from
+[humanoid-vla](https://github.com/ApurvK032/humanoid-vla); the robot models are downloaded from
+MuJoCo Menagerie under their own licenses.
