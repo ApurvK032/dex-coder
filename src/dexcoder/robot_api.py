@@ -16,12 +16,6 @@ from humanoid_vla.sim.g1 import GRASP_SITE
 
 from dexcoder.tasks import TaskEnv
 
-# noisy_sensing: per-episode bias plus per-step jitter on block poses, and one control step
-# (40 ms) of observation delay.
-POS_BIAS_STD = 0.004  # m
-POS_JITTER_STD = 0.0015  # m
-YAW_BIAS_STD = np.deg2rad(4.0)
-
 
 @dataclass
 class RobotInfo:
@@ -94,21 +88,10 @@ class Observer:
         self.site = nominal_model.site(GRASP_SITE).id
         m = env.model
         self.state_dof = m.jnt_dofadr[[m.joint(j).id for j in (*env.arm_joints, *env.hand_joints)]]
-        self.noisy = env.variant == "noisy_sensing"
-        rng = np.random.default_rng([seed, 7])
-        self.rng = rng
-        self.pos_bias = {c: rng.normal(0, POS_BIAS_STD, 3) * [1, 1, 0.3] for c in COLORS}
-        self.yaw_bias = {c: float(rng.normal(0, YAW_BIAS_STD)) for c in COLORS}
-        self._previous: dict | None = None
 
     def observe(self) -> dict:
         """The observation for this control step, with a fresh kinematics copy under "kin"."""
-        current = self._snapshot()
-        if self.noisy:  # 40 ms delay: return the previous step's snapshot
-            obs, self._previous = (self._previous or current), current
-        else:
-            obs = current
-        obs = dict(obs)  # the stored snapshot must keep its private keys
+        obs = dict(self._current())
         kin = mujoco.MjData(self.kin_model)
         kin.qpos[:] = obs.pop("_qpos_full")
         kin.qvel[:] = obs.pop("_qvel_full")
@@ -118,18 +101,21 @@ class Observer:
         obs["kin"] = kin
         return obs
 
+    def _current(self) -> dict:
+        return self._snapshot()
+
+    def _block(self, color: str) -> tuple[np.ndarray, np.ndarray, float]:
+        """Position, orientation (wxyz) and yaw reported for a block."""
+        quat = self.env.block_quat(color)
+        return self.env.block_pos(color), quat, yaw_of(quat)
+
     def _snapshot(self) -> dict:
         env = self.env
         d = env.data
         qpos_full, blocks = d.qpos.copy(), {}
         for c in COLORS:
-            pos, quat, vel = env.block_pos(c), env.block_quat(c), env.block_linvel(c)
-            yaw = yaw_of(quat)
-            if self.noisy:
-                pos = pos + self.pos_bias[c] + self.rng.normal(0, POS_JITTER_STD, 3)
-                yaw = yaw + self.yaw_bias[c]
-                quat = np.array([np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)])
-            blocks[c] = {"pos": pos, "quat": quat, "yaw": yaw, "linvel": vel}
+            pos, quat, yaw = self._block(c)
+            blocks[c] = {"pos": pos, "quat": quat, "yaw": yaw, "linvel": env.block_linvel(c)}
             adr = env._block_qpos[c]
             qpos_full[adr : adr + 3] = pos
             qpos_full[adr + 3 : adr + 7] = quat

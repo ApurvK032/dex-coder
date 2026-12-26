@@ -37,13 +37,14 @@ models mid-run and mix results, so a refusal ends the run and is recorded.
   ([vision.py](../src/dexcoder/vision.py)). The controller runs in its own sandboxed process
   ([vworker.py](../src/dexcoder/vworker.py)) that can import only the standard library, numpy and
   mujoco, whose robot model has no cubes, and that receives only the observation each step. The
-  simulator, this package, humanoid-vla and the home folder are not visible to it (tested).
+  simulator, this package, humanoid-vla and the home folder are not visible to it (tested). This holds
+  for the controller while it runs, not for the scratch code an agent runs during development (D-4).
   Episodes are judged on the simulation that ran.
 - **The sandbox** has no network, no home folder, a private /tmp, read-only system and Python
   environment, no new user namespaces, and write access only to its run folder. On Ubuntu 24.04,
   bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile (README, Setup).
 
-## D-4 Held-out conditions
+## D-4 Changed conditions
 
 Every final controller is scored on 100 test layouts under each condition. The conditions were
 tuned so that the reference controllers still succeed (99-100%):
@@ -60,6 +61,21 @@ tuned so that the reference controllers still succeed (99-100%):
 - **Noisy camera (study 2):** pixel noise, depth noise that grows with distance, 2% of depth
   pixels missing, the head camera knocked about 3 mm and 0.5 degrees off its calibrated pose
   (not reported to the controller), and images one control step late.
+
+**Correction, December 2026.** These conditions were meant to be hidden from the agents and were called
+"held-out". They were not hidden. `run_python` let an agent's scratch code import this package, so it
+could read `tasks.py` and `robot_api.py`, build an environment with a changed condition and test its
+controller in it. The prompt said that these conditions could not be tested; nothing enforced it. In 11
+of 33 runs the agent did so, and 3 more runs printed the code of one condition
+([exposure_audit.csv](../results/exposure_audit.csv), written by `scripts/audit_exposure.py`). No run used
+the test layouts. What changed because of it:
+
+- The conditions are now called "changed", and every table of runs shows what each run had seen.
+- The claim that 6 of 9 sort controllers match the human expert is withdrawn. Those six are exactly the
+  sort runs that had practised on the conditions. In addition, a difference that is not significant
+  does not show that two controllers are equal.
+- Later studies must give the agent a copy of the package without the scoring conditions. The fault study does (D-10): the conditions now
+  live in `hidden.py`, which no agent can open.
 
 ## D-5 Study 1: three models, three tasks, three runs each
 
@@ -101,7 +117,7 @@ study to check that every condition can be solved from the cameras. The five run
 
 ## D-8 Statistics
 
-A controller against a reference on the same 100 layouts: Fisher's exact test. A change across
+References are shown for orientation, without a test of equality (D-4). A change across
 controllers (each controller against itself under another condition, or its first version
 against its last): a sign-flip test on the paired differences, exact for up to 16 pairs and
 Monte Carlo (200,000 draws) above. Rates carry 95% Wilson intervals in the result files.
@@ -115,3 +131,16 @@ made under the old names, so the run transcripts and the system prompts in `resu
 say `chiron` (for example `from chiron.explore import setup`). Every final score, every learning
 curve and both references were then re-scored from this repository's code; each result file
 records the commit it came from.
+
+## D-10 Fault study: sealed views, one process per layout
+
+The [fault study](FAULT_STUDY.md) extended this code and did not start a new package.
+
+- **Views.** An agent's sandbox holds a copy of the package with an allowlist of files ([agent_view.py](../src/dexcoder/agent_view.py)): no
+  scoring conditions, exam faults, other groups' prompts or human reference. A test searches everything an agent can open. The changed
+  conditions of the earlier studies moved from `tasks.py` and `robot_api.py` to `hidden.py`; they work as before.
+- **Faults are silent.** A program gets no error, and its robot model still describes a healthy robot. Practice faults
+  ([faults.py](../src/dexcoder/faults.py)) and exam faults ([exam_faults.py](../src/dexcoder/exam_faults.py)) are separate files.
+- **One process per layout.** The first scoring ran 50 layouts in one process with a 4 GB limit. Programs that build their own simulator ran
+  out of memory, and healthy layouts counted as failures. That scoring was thrown away. It costs more time, but no layout can affect another.
+- **Matched blocks.** Every block has one run per group on the same task, in random order. Tests swap labels inside blocks only.

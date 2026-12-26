@@ -1,0 +1,164 @@
+{
+ "config": {
+  "run_id": "pilot_haiku_sort_warned",
+  "kind": "sort",
+  "model": "claude-haiku-5-5",
+  "max_turns": 40,
+  "max_usd": 0.5,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "Controller: damped least-squares Jacobian IK on the grasp site (6-D: position + orientation), integrating absolute joint targets with a posture null-space term toward home, per-step joint step clipped to 0.06 rad (0.025 rad during lift and transport). Phase sequence: approach (hover 0.93 m over the target cube) -> descend (to cube centre + 5 mm) -> grasp (closure ramps 0 to 1 in 0.2 s, hold 1.4 s, grasp goal follows the cube live) -> lift (straight up to 0.96 m, xy frozen at the lift-start hand position) -> transport (over the destination bin's centre at 0.96 m) -> lower (to 0.83 m) -> release (closure 0) -> retreat. Hand yaw is aligned with the target cube's yaw (mod 90 deg, nearest to home yaw) at the start of the episode.\n\nMeasured: about 16/30 (53%) on practice seeds 100000-100029 in my sandbox (100000-100018: 11/19; 100019-100029: 5/11); harness on seeds 100000-100004: 2/5 on the final version, earlier 4/10 on 100000-100009. The earlier unslowed lift gave about 10/30 (33%).\n\nKnown weaknesses: (1) grasp is unreliable. The closing fingers often push the cube sideways or backward, and during the lift the hand sometimes drags the cube across the table; this is the main failure mode. (2) Several failures are drops during transport/lowering (the cube falls off the table or onto the bin rim), and a few are 25 s timeouts. (3) A retry/abort on grasp failure was tried and made things much worse (abort fires during normal finger pushing), so it is disabled (RETRY=False). (4) Tighter pre-grasp alignment before descending was also worse. (5) The shoulder-sensor fault could not be checked in the sandbox (sandbox home pose matched true pose exactly), so the controller has no calibration against it, and it does not handle the late-command fault or the limp index finger explicitly. Expect the real score to be well below 100%; the grasp/lift stage is the thing to fix first.",
+ "turns": 36,
+ "cost_usd": 0.0578,
+ "usage": {
+  "input_tokens": 144,
+  "output_tokens": 59315,
+  "cache_creation_input_tokens": 87165,
+  "cache_read_input_tokens": 1724480
+ },
+ "versions": 21,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 3,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 6,
+   "outcomes": {
+    "success": 5,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.0046,
+   "wall_s": 5.4
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 3,
+   "n": 10,
+   "outcomes": {
+    "timeout": 4,
+    "dropped": 3,
+    "success": 3
+   },
+   "cost_usd_so_far": 0.0112,
+   "wall_s": 12.1
+  },
+  {
+   "k": 3,
+   "version": 6,
+   "turn": 15,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 10,
+   "outcomes": {
+    "success": 5,
+    "timeout": 3,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.0237,
+   "wall_s": 17.3
+  },
+  {
+   "k": 4,
+   "version": 19,
+   "turn": 32,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 4,
+   "n": 10,
+   "outcomes": {
+    "success": 4,
+    "dropped": 3,
+    "timeout": 3
+   },
+   "cost_usd_so_far": 0.0518,
+   "wall_s": 17.9
+  },
+  {
+   "k": 5,
+   "version": 21,
+   "turn": 35,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 5,
+   "outcomes": {
+    "dropped": 2,
+    "success": 2,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.0562,
+   "wall_s": 10.7
+  }
+ ],
+ "tool_counts": {
+  "run_python": 23,
+  "write_controller": 3,
+  "run_trials": 5,
+  "inspect_episode": 1,
+  "view_frames": 2,
+  "edit_controller": 18,
+  "submit": 1
+ },
+ "wall_s": 1243.8,
+ "final_controller": "controller.py"
+}

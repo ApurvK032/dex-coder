@@ -1,0 +1,110 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_chaos_b07",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- It grasps from above with the palm down, fingers against thumb, lined up with a cube face. The choice of face avoids neighbouring cubes, bin walls, arm-to-torso contact and unreachable arm poses.\n- It moves in straight lines using its own inverse kinematics. The hand is partly curled on the way down so it sweeps less space when closing.\n- It checks the lift from the cube's position, retries if needed, and corrects the placement over the bin from the cube's position.\n- Wrong joint sensor: the arm starts at a known home pose, so the offset is read from the first observation and cancelled.\n- Late commands: each step waits for the robot to actually arrive before moving on.\n- Limp index or middle finger: a small test curl detects it, and the grasp shifts toward the working finger with less thumb travel.\n\n**Practice results**\nThese runs used my own loop with `env.step`, mostly on slightly earlier versions of the controller.\n\n| Condition | Result |\n|---|---|\n| Healthy | 40/40 on a mixed set of seeds, using the final finger pre-curl of 0.33 |\n| Limp index finger | 40/40 on the same set |\n| Late commands | 40/40 on the same set |\n| Wrong shoulder sensor | 30/30 on an earlier version |\n\n- **Perturbations:** heavier cubes, lower friction, weaker motors, softer servos, sensor noise, cube position bias, extra delay and a limp middle finger all succeeded in every episode run (9 to 21 each).\n- **Final version:** after those runs I raised one value, the smallest sensor offset that gets corrected, to 0.02 rad. The last check on new seeds (100400 onward) gave 13/14 healthy and 9/10 with the shoulder fault.\n\n**Known weaknesses**\n- **Limp thumb:** not handled. Grasps fail almost every time, and a shifted grasp position didn't fix it.\n- **Occasional timeouts:** a few layouts still time out after repeated failed grasps. Seed 100405 did so both healthy and with the shoulder fault, and I did not diagnose it.\n- **Constant error on other joints:** small joint errors that don't show up in the starting pose reading are not corrected for the grasp itself, only during placement.",
+ "turns": 39,
+ "cost_usd": 1.1263,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 61908,
+  "cache_creation_input_tokens": 104984,
+  "cache_read_input_tokens": 2444287
+ },
+ "versions": 18,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.2753,
+   "wall_s": 3.7
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 15,
+   "seeds": [
+    100018
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.5663,
+   "wall_s": 2.2
+  },
+  {
+   "k": 3,
+   "version": 2,
+   "turn": 21,
+   "seeds": [
+    100008
+   ],
+   "fault": "limp_index_finger",
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.685,
+   "wall_s": 2.5
+  },
+  {
+   "k": 4,
+   "version": 12,
+   "turn": 27,
+   "seeds": [
+    100100,
+    100006
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "success": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.835,
+   "wall_s": 3.0
+  }
+ ],
+ "tool_counts": {
+  "run_python": 34,
+  "write_controller": 2,
+  "run_trials": 4,
+  "inspect_episode": 1,
+  "view_frames": 3,
+  "edit_controller": 16,
+  "submit": 1
+ },
+ "wall_s": 1920.2,
+ "final_controller": "controller.py"
+}

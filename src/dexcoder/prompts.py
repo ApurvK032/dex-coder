@@ -5,6 +5,8 @@ contract say) and the rules. They deliberately leave out what the human expert l
 trial: reachable regions, grasp headings, waypoint heights and timings.
 """
 
+import copy
+
 SYSTEM_PROMPT = """\
 You are a robotics engineer. Your job: write a Python controller that makes a simulated humanoid \
 robot do one manipulation task reliably, using the tools below to test and improve it. You work \
@@ -224,6 +226,35 @@ remaining budget is shown after every tool result. If you run out before submitt
 controller.py is scored.
 """
 
+# The "warned" and "chaos" groups read the same note. Only the chaos group can also run the faults.
+HARDWARE_NOTE = """\
+# Broken hardware
+The robot your controller will run on is old. Parts of it may be broken or miscalibrated, and \
+nothing reports it: there is no error message, and robot.model still describes a healthy robot. \
+Faults seen on robots like this one:
+- limp index finger: both of its motors give no force, so it only moves when something pushes it.
+- wrong shoulder sensor: the shoulder-pitch angle reads wrong by a constant 8 degrees. qpos, \
+arm_target, kin, grasp_site_pos and grasp_site_mat all carry the error, and so do your joint \
+targets, so the hand is not where they say it is. The cube poses stay correct.
+- late commands: every action takes effect 0.4 s after you send it.
+Other faults are possible. Your controller should still complete the task whenever the robot is \
+physically able to, and it should stay just as reliable on a healthy robot.
+
+"""
+
+CHAOS_NOTE = """\
+You can break the practice robot in the same three ways to see how your controller copes: pass \
+fault="limp_index_finger", "wrong_shoulder_sensor" or "late_commands" to run_trials, or to setup() \
+in run_python. Without it, the practice robot is healthy.
+
+"""
+
+FAULT_PARAMETER = {
+    "type": "string",
+    "enum": ["limp_index_finger", "wrong_shoulder_sensor", "late_commands"],
+    "description": "Optional: run on a practice robot broken in this way. Leave it out for a healthy robot.",
+}
+
 TASK_TEXT = {
     "sort": "Each episode gives an instruction like \"Put the red block in the left bin.\": pick up "
     "that cube and place it inside that bin. Leave the other cubes out of the bins.",
@@ -371,12 +402,28 @@ GET_OBSERVATIONS_TOOL = {
 VISION_TOOLS = [*TOOLS[:5], GET_OBSERVATIONS_TOOL, *TOOLS[5:]]
 
 
-def tools_for(mode: str) -> list[dict]:
-    return VISION_TOOLS if mode == "vision" else TOOLS
+ARMS = ("normal", "warned", "chaos")
 
 
-def system_prompt(kind: str, max_turns: int, max_usd: float, time_limit: float, mode: str = "state") -> str:
+def tools_for(mode: str, arm: str = "normal") -> list[dict]:
+    if mode == "vision":
+        return VISION_TOOLS
+    if arm != "chaos":
+        return TOOLS
+    tools = copy.deepcopy(TOOLS)
+    next(t for t in tools if t["name"] == "run_trials")["input_schema"]["properties"]["fault"] = FAULT_PARAMETER
+    return tools
+
+
+def system_prompt(kind: str, max_turns: int, max_usd: float, time_limit: float, mode: str = "state",
+                  arm: str = "normal") -> str:
+    if arm not in ARMS or (mode == "vision" and arm != "normal"):
+        raise ValueError(f"no prompt for group {arm!r} in mode {mode!r}")
     template = VISION_SYSTEM_PROMPT if mode == "vision" else SYSTEM_PROMPT
+    if arm != "normal":
+        heading = "# How your work is scored\n"
+        note = HARDWARE_NOTE + (CHAOS_NOTE if arm == "chaos" else "")
+        template = template.replace(heading, note + heading)
     return template.format(
         task_text=TASK_TEXT[kind],
         judge_text=JUDGE_TEXT[kind],

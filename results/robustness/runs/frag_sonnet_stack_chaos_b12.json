@@ -1,0 +1,100 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b12",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n- A scripted state machine with a damped least-squares IK solver: approach, descend, close, lift, move over the destination, place with re-measurement from the observed cube pose, release, retract.\n- The grasp is top-down, with yaw chosen from the four cube faces. The choice scores IK reach, joint margin, self/torso and table collisions, and clearance from the other cubes and bins.\n- Waits are based on the arm actually settling, so late commands are tolerated.\n- A wrong joint sensor is detected from the known home pose at t=0 and corrected.\n- A limp index or middle finger is detected from its joint readings, and the grasp point is shifted sideways.\n- A failed grasp or placement is retried.\n\nPractice results:\n- Healthy: earlier versions scored 60/60 on two 30-seed batches. The final version scored 20/20 on seeds 100700-100719, then 27/30 on seeds 100720-100749.\n- Faults, final version: limp index finger 10/10, late commands 8/8.\n- Wrong shoulder sensor: the final version was only spot-checked on two previously failing seeds. An earlier version scored about 16-17/19.\n- Perturbation tests on an earlier version passed: sensing noise, friction, cube mass, servo stiffness, action or observation delay, and other joint offsets.\n\nKnown weaknesses:\n- The cube can rotate or slip in the pinch during transport. This occasionally causes a drop or a timeout (for example seed 100557).\n- Very crowded layouts, where the thumb or fingers cannot avoid a neighbouring cube or bin, can still fail.\n- A limp thumb is not handled.",
+ "turns": 40,
+ "cost_usd": 1.3598,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 72285,
+  "cache_creation_input_tokens": 133659,
+  "cache_read_input_tokens": 3024830
+ },
+ "versions": 23,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.3135,
+   "wall_s": 6.7
+  },
+  {
+   "k": 2,
+   "version": 4,
+   "turn": 14,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.5829,
+   "wall_s": 12.7
+  }
+ ],
+ "tool_counts": {
+  "run_python": 41,
+  "write_controller": 1,
+  "run_trials": 2,
+  "inspect_episode": 3,
+  "edit_controller": 23,
+  "submit": 1
+ },
+ "wall_s": 2030.6,
+ "final_controller": "controller.py"
+}

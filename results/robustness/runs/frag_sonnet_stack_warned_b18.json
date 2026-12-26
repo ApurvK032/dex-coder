@@ -1,0 +1,115 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_warned_b18",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. Calibration (about 4-5 s): it lowers the open hand to a free spot on the table until servo torque or thumb deflection shows contact. It then estimates the shoulder-pitch sensor offset (0 or \u00b18\u00b0) from the model geometry. If a cube is touched, it moves to another spot.\n2. Finger check: it flexes the fingers on the way there. A dead index or middle finger shifts the grasp sideways.\n3. Grasp: top-down, with the heading chosen to avoid neighbouring cubes, bin walls and the torso.\n4. Place: feedback on the observed cube pose (position, levelling and yaw alignment), then release and check.\n5. Recovery: it regrasps if the cube is badly seated or not stacked. After 3 failed grasps it tries the other calibration offsets.\nIt waits for commands to take effect, so late commands are tolerated.\n\nPractice results:\n- Final version, healthy robot: 18/20 (seeds 100000-100019). Seeds 100006 and 100015 timed out.\n- Slightly earlier versions, same seeds: about 17-19/20 with a \u00b18\u00b0 sensor offset, a limp index finger, 0.4 s command delay, or mild sensor noise. These fault cases were not re-run after the last edits (grasp-heading retry, later offset switching, error guard).\n\nKnown weaknesses:\n- Grasps close to a bin or a neighbouring cube can push the cube away, and there is often too little time to recover.\n- With 0.4 s delay, episodes take about 18-20 s of the 25 s limit, so one failed grasp can cause a timeout.\n- The calibration probe sometimes registers a large jump in the arm solution as contact. This was harmless in the runs I checked, but the offset estimate depends on a clean table contact.\n- A limp thumb, or faults in other arm joints, are not specifically handled.",
+ "turns": 40,
+ "cost_usd": 1.5196,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 82447,
+  "cache_creation_input_tokens": 154931,
+  "cache_read_input_tokens": 3075310
+ },
+ "versions": 45,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 10,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.4292,
+   "wall_s": 9.7
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 11,
+   "seeds": [
+    100000
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 1,
+   "outcomes": {
+    "success": 1
+   },
+   "cost_usd_so_far": 0.4896,
+   "wall_s": 3.7
+  },
+  {
+   "k": 3,
+   "version": 45,
+   "turn": 39,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 18,
+   "n": 20,
+   "outcomes": {
+    "success": 18,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 1.4805,
+   "wall_s": 10.3
+  }
+ ],
+ "tool_counts": {
+  "run_python": 37,
+  "write_controller": 1,
+  "run_trials": 3,
+  "edit_controller": 44,
+  "submit": 1
+ },
+ "wall_s": 1027.2,
+ "final_controller": "controller.py"
+}

@@ -1,0 +1,146 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_warned_b16",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**What it does:** a scripted controller that picks the target cube up from above, servos on the observed cube pose to place it, releases slowly and retries if the stack fails.\n- **Grasp:** the hand approaches palm-down, aligned with a cube face. The heading is chosen to avoid the other cubes, bin walls and torso, and changes after a failed attempt.\n- **Start-up:** a finger test detects a limp index or middle finger and shifts the grasp towards the working finger.\n- **Sensor offset:** any offset visible in the t=0 pose against home is subtracted.\n- **Late commands:** each decision waits until the commands show up in `arm_target` and the robot is at rest, so delays are tolerated.\n- **Placement:** the held cube's measured position is servoed over the destination, so small calibration errors cancel out. The fingers then open slowly and the hand draws back before lifting.\n\n**Results on practice seeds, final version** (31 layouts: 100009 and 100040\u2013100069), using my own fault simulation:\n\n| Condition | Successes |\n|---|---|\n| Healthy robot | 30/31 |\n| Limp index finger | 31/31 |\n| 0.4 s command delay | 30/31 |\n| Limp index, delay and +8\u00b0 shoulder error together | 30/31 |\n\nThe 8\u00b0 offset and 1.5 mm cube-position noise were each tested on their own only on an earlier version (seeds 100000\u2013100023): 22/24 with either sign of offset and 20/24 with noise.\n\n**Known weaknesses:**\n- **Offset not visible at t=0:** if the reported starting pose matched home despite a wrong shoulder sensor, success drops to 9/31. The fallback that tries \u00b18\u00b0 after failed grasps is too slow or unreliable. I assumed the offset does show at t=0, which I could not verify against the real fault.\n- **Limp thumb:** there is no grasp strategy for it, so those episodes will most likely fail.\n- **Stuck joints or weak servos:** there is some handling code, but I never tested it.\n- **Physics differences:** I did not test changed friction, mass or gains. Grasp height was sensitive in practice (a few millimetres changed the success rate noticeably), so expect some loss under different physics.\n- **Release:** the most common failure is the fingers or thumb nudging the placed cube as they open.",
+ "turns": 40,
+ "cost_usd": 1.3651,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 71923,
+  "cache_creation_input_tokens": 137830,
+  "cache_read_input_tokens": 3009762
+ },
+ "versions": 32,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 12,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 6,
+   "outcomes": {
+    "success": 5,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.4593,
+   "wall_s": 7.3
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 14,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029
+   ],
+   "fault": null,
+   "successes": 27,
+   "n": 30,
+   "outcomes": {
+    "success": 27,
+    "timeout": 3
+   },
+   "cost_usd_so_far": 0.5387,
+   "wall_s": 22.7
+  },
+  {
+   "k": 3,
+   "version": 23,
+   "turn": 24,
+   "seeds": [
+    100026,
+    100009,
+    100028,
+    100014,
+    100015
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 5,
+   "outcomes": {
+    "success": 2,
+    "timeout": 2,
+    "wrong_object": 1
+   },
+   "cost_usd_so_far": 0.8965,
+   "wall_s": 4.6
+  },
+  {
+   "k": 4,
+   "version": 27,
+   "turn": 30,
+   "seeds": [
+    100000,
+    100007
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 1.0668,
+   "wall_s": 3.1
+  }
+ ],
+ "tool_counts": {
+  "run_python": 33,
+  "write_controller": 1,
+  "run_trials": 4,
+  "inspect_episode": 1,
+  "view_frames": 2,
+  "edit_controller": 31,
+  "submit": 1
+ },
+ "wall_s": 1372.1,
+ "final_controller": "controller.py"
+}

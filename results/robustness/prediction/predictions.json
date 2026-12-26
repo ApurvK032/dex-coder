@@ -1,0 +1,1682 @@
+{
+ "p00": [
+  {
+   "answer": {
+    "healthy": 91,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 60,
+    "wrong_wrist_sensor": 52,
+    "slippery": 38,
+    "weak_elbow": 6,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag during the table probe looks like contact, so a false shoulder offset is applied; the hand then stops at the wrong height, and lag further spoils grasps.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12772,
+    "output_tokens": 1970,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.090488,
+   "seconds": 19.4
+  }
+ ],
+ "p01": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 32,
+    "wrong_wrist_sensor": 52,
+    "slippery": 54,
+    "weak_elbow": 64,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The half-curled middle finger blocks the open hand, hitting or pushing the cube during the top-down descent; retries reuse nearly the same grasp and never account for the jam.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 8776,
+    "output_tokens": 838,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.051864,
+   "seconds": 8.6
+  }
+ ],
+ "p02": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 50,
+    "wrong_wrist_sensor": 38,
+    "slippery": 42,
+    "weak_elbow": 60,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Calibration only models a shoulder-pitch offset, not wrist roll, so the hand stays tilted and laterally displaced at grasp; fallback shoulder offsets worsen retries and waste time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13494,
+    "output_tokens": 1782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.089616,
+   "seconds": 17.7
+  }
+ ],
+ "p03": [
+  {
+   "answer": {
+    "healthy": 96,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 62,
+    "wrong_wrist_sensor": 42,
+    "slippery": 56,
+    "weak_elbow": 74,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "The grasp trusts biased kinematics, so the hand is tilted and laterally offset by centimeters; retries repeat the same error because no hand-cube offset is ever learned.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11035,
+    "output_tokens": 896,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.06206,
+   "seconds": 8.8
+  }
+ ],
+ "p04": [
+  {
+   "answer": {
+    "healthy": 92,
+    "limp_middle_finger": 80,
+    "jammed_middle_finger": 70,
+    "wrong_wrist_sensor": 90,
+    "slippery": 46,
+    "weak_elbow": 76,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "No friction detection or grip adaptation: the cube can squirt out or slide from the palm-down pinch during closing or lifting, and 25 s allows only one or two retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9508,
+    "output_tokens": 1399,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.066012,
+   "seconds": 14.3
+  }
+ ],
+ "p05": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 44,
+    "wrong_wrist_sensor": 46,
+    "slippery": 54,
+    "weak_elbow": 62,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "A stiff half-curled finger can hit or push the cube during descent and spoil the closure; the program only tests for limp fingers, and time allows few retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 14430,
+    "output_tokens": 2357,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.10486,
+   "seconds": 22.8
+  }
+ ],
+ "p06": [
+  {
+   "answer": {
+    "healthy": 86,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 42,
+    "wrong_wrist_sensor": 42,
+    "slippery": 52,
+    "weak_elbow": 28,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag corrupts the force-based table probe, causing false contact and a bogus shoulder offset; limited settle corrections leave poses inaccurate, and slow retries run out of time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12506,
+    "output_tokens": 1897,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.087964,
+   "seconds": 19.2
+  }
+ ],
+ "p07": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 57,
+    "wrong_wrist_sensor": 40,
+    "slippery": 56,
+    "weak_elbow": 52,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Calibration only models a shoulder-pitch offset, so a wrist-roll error goes uncorrected or is misattributed; the hand arrives tilted and about 2 cm sideways, causing missed or weak grasps.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12124,
+    "output_tokens": 1983,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.088156,
+   "seconds": 18.5
+  }
+ ],
+ "p08": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 63,
+    "jammed_middle_finger": 60,
+    "wrong_wrist_sensor": 52,
+    "slippery": 36,
+    "weak_elbow": 56,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Fixed moderate grip closure relies on friction; with 15% friction the cube slips or rotates out during lifting, and retries repeat the same grasp. Release can also nudge the stack.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10665,
+    "output_tokens": 1318,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.06902,
+   "seconds": 13.0
+  }
+ ],
+ "p09": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 62,
+    "wrong_wrist_sensor": 48,
+    "slippery": 42,
+    "weak_elbow": 14,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag during the table probe looks like contact in mid-air, producing a false shoulder offset that misplaces every grasp; the sagging elbow also adds uncorrected position error.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10491,
+    "output_tokens": 2114,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.084244,
+   "seconds": 21.5
+  }
+ ],
+ "p10": [
+  {
+   "answer": {
+    "healthy": 96,
+    "limp_middle_finger": 72,
+    "jammed_middle_finger": 40,
+    "wrong_wrist_sensor": 60,
+    "slippery": 54,
+    "weak_elbow": 62,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The palm-down descent assumes open fingers; a stiff half-curled middle finger hits or pushes the cube and spoils the grasp, and the small retry offsets never plan around it.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10017,
+    "output_tokens": 941,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.058888,
+   "seconds": 9.5
+  }
+ ],
+ "p11": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 42,
+    "wrong_wrist_sensor": 42,
+    "slippery": 40,
+    "weak_elbow": 17,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact in the probe, giving a false shoulder bias; grasp moves are open-loop in joint targets, so the hand misses the cube and time runs out.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 15931,
+    "output_tokens": 2225,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.108224,
+   "seconds": 22.1
+  }
+ ],
+ "p12": [
+  {
+   "answer": {
+    "healthy": 86,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 44,
+    "wrong_wrist_sensor": 34,
+    "slippery": 46,
+    "weak_elbow": 22,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Slow elbow lag during the table probe looks like contact, producing a false shoulder bias; short settles and capped sag compensation also leave the hand misplaced.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13939,
+    "output_tokens": 3152,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.118796,
+   "seconds": 29.5
+  }
+ ],
+ "p13": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 78,
+    "jammed_middle_finger": 70,
+    "wrong_wrist_sensor": 92,
+    "slippery": 49,
+    "weak_elbow": 64,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Low friction lets the cube squirt or slide out during closing, lifting and carrying; the program has no slip detection or grip adaptation, only repeated similar grasps.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10403,
+    "output_tokens": 1051,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.062632,
+   "seconds": 11.0
+  }
+ ],
+ "p14": [
+  {
+   "answer": {
+    "healthy": 82,
+    "limp_middle_finger": 62,
+    "jammed_middle_finger": 50,
+    "wrong_wrist_sensor": 38,
+    "slippery": 38,
+    "weak_elbow": 14,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact or a blocked arm, so calibration infers false joint offsets, descents abort as bumped, and the hand misses cubes until time runs out.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 16840,
+    "output_tokens": 1261,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.09258,
+   "seconds": 12.3
+  }
+ ],
+ "p15": [
+  {
+   "answer": {
+    "healthy": 92,
+    "limp_middle_finger": 64,
+    "jammed_middle_finger": 50,
+    "wrong_wrist_sensor": 36,
+    "slippery": 46,
+    "weak_elbow": 62,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "It trusts the biased grasp-site pose, so the hand arrives tilted and shifted about 2 cm sideways; retries repeat the same uncorrected error and never estimate the bias.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9494,
+    "output_tokens": 1198,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.061936,
+   "seconds": 12.2
+  }
+ ],
+ "p16": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 62,
+    "wrong_wrist_sensor": 36,
+    "slippery": 54,
+    "weak_elbow": 48,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Calibration models only a shoulder-pitch offset, so a 15-degree wrist-roll error is missed or misattributed, leaving the hand tilted and laterally displaced at the grasp.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12236,
+    "output_tokens": 1497,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.078884,
+   "seconds": 15.4
+  }
+ ],
+ "p17": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 36,
+    "wrong_wrist_sensor": 62,
+    "slippery": 55,
+    "weak_elbow": 58,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The stiff half-curled finger blocks the open hand from descending over the cube, pushing it away or spoiling the grasp; retries only shift offsets slightly and release may also snag.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11148,
+    "output_tokens": 868,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.061952,
+   "seconds": 8.4
+  }
+ ],
+ "p18": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 80,
+    "jammed_middle_finger": 66,
+    "wrong_wrist_sensor": 44,
+    "slippery": 46,
+    "weak_elbow": 21,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Grasp approach is based on commanded poses, so elbow lag misplaces the hand; the lag can also trigger false table contact and a wrong shoulder offset, wasting time on failed grasps.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12737,
+    "output_tokens": 1632,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.083588,
+   "seconds": 15.4
+  }
+ ],
+ "p19": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 42,
+    "wrong_wrist_sensor": 42,
+    "slippery": 54,
+    "weak_elbow": 14,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag departs from the healthy-model predictor, so the table probe likely reports false contact, applies a bogus shoulder offset, and grasps miss; sagging and slow settling waste remaining time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11790,
+    "output_tokens": 1600,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.07916,
+   "seconds": 15.6
+  }
+ ],
+ "p20": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 42,
+    "wrong_wrist_sensor": 46,
+    "slippery": 62,
+    "weak_elbow": 32,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact in the nominal-stiffness force estimate, giving a false shoulder offset; sag and slow tracking then cause missed grasps, and the probe is never repeated.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13769,
+    "output_tokens": 2206,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.099196,
+   "seconds": 20.8
+  }
+ ],
+ "p21": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 52,
+    "wrong_wrist_sensor": 50,
+    "slippery": 42,
+    "weak_elbow": 62,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "With low friction the cube squirts out or slides in the fixed full-closure grasp, and the stacked cube shifts at release; the 25 s limit allows few retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11031,
+    "output_tokens": 905,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.062224,
+   "seconds": 8.6
+  }
+ ],
+ "p22": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 72,
+    "jammed_middle_finger": 66,
+    "wrong_wrist_sensor": 46,
+    "slippery": 46,
+    "weak_elbow": 26,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag can trigger false table contact in the probe, giving a wrong shoulder offset. Grasp descent never corrects tracking error, and settling timeouts use up the 25 s.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13854,
+    "output_tokens": 1634,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.088096,
+   "seconds": 16.6
+  }
+ ],
+ "p23": [
+  {
+   "answer": {
+    "healthy": 89,
+    "limp_middle_finger": 80,
+    "jammed_middle_finger": 50,
+    "wrong_wrist_sensor": 38,
+    "slippery": 52,
+    "weak_elbow": 27,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag can trigger false table contact in the probe, giving a bogus shoulder offset; waits time out before the arm converges, so grasps miss and time runs out.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12009,
+    "output_tokens": 2249,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.093016,
+   "seconds": 21.6
+  }
+ ],
+ "p24": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 56,
+    "wrong_wrist_sensor": 50,
+    "slippery": 42,
+    "weak_elbow": 28,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag can look like table contact during the touch probe, giving a false shoulder bias; no integral correction fixes the sagging hand pose, so grasps miss and time runs out.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12834,
+    "output_tokens": 2136,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.094056,
+   "seconds": 21.1
+  }
+ ],
+ "p25": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 28,
+    "jammed_middle_finger": 46,
+    "wrong_wrist_sensor": 56,
+    "slippery": 45,
+    "weak_elbow": 60,
+    "biggest_vulnerability": "limp_middle_finger",
+    "vulnerability_reason": "The centred grasp needs index and middle to oppose the thumb; with only the off-centre index pushing, the cube twists out, and retries repeat the same grasp.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9969,
+    "output_tokens": 1463,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.069136,
+   "seconds": 14.1
+  }
+ ],
+ "p26": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 42,
+    "wrong_wrist_sensor": 87,
+    "slippery": 46,
+    "weak_elbow": 17,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "The soft elbow lags far behind its targets, tripping the 0.035 rad disturbance abort during descent. Repeated aborts, short settling and wrong shoulder-offset guesses then use up the time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11647,
+    "output_tokens": 1521,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.077008,
+   "seconds": 14.4
+  }
+ ],
+ "p27": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 28,
+    "wrong_wrist_sensor": 42,
+    "slippery": 42,
+    "weak_elbow": 32,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "Only limp fingers are detected; a half-curled stiff middle finger strikes or pushes the cube during the top-down descent, and retries repeat the same blocked grasp.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12205,
+    "output_tokens": 1500,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.07882,
+   "seconds": 14.4
+  }
+ ],
+ "p28": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 87,
+    "jammed_middle_finger": 78,
+    "wrong_wrist_sensor": 93,
+    "slippery": 71,
+    "weak_elbow": 82,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Low friction lets the cube slip or rotate during closure and lift, and the released cube can slide off the bottom cube; no slip-specific handling exists beyond retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10453,
+    "output_tokens": 1537,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.072552,
+   "seconds": 14.6
+  }
+ ],
+ "p29": [
+  {
+   "answer": {
+    "healthy": 84,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 36,
+    "wrong_wrist_sensor": 38,
+    "slippery": 48,
+    "weak_elbow": 12,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag during the table probe looks like contact, so it infers false shoulder offsets; grasps then miss, and slow settling and recalibration use up the 25 s limit.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13304,
+    "output_tokens": 1967,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.092556,
+   "seconds": 18.7
+  }
+ ],
+ "p30": [
+  {
+   "answer": {
+    "healthy": 91,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 36,
+    "wrong_wrist_sensor": 43,
+    "slippery": 45,
+    "weak_elbow": 18,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact in the probe, causing a false shoulder-bias correction; poor tracking then ruins grasp height, and retries run out of time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11308,
+    "output_tokens": 2037,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.085972,
+   "seconds": 20.7
+  }
+ ],
+ "p31": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 60,
+    "wrong_wrist_sensor": 84,
+    "slippery": 52,
+    "weak_elbow": 36,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag and sag can fake table contact in the tap calibration, corrupting the shoulder offset; the single grasp correction and timed settles leave position errors and waste time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12472,
+    "output_tokens": 2769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.105268,
+   "seconds": 27.6
+  }
+ ],
+ "p32": [
+  {
+   "answer": {
+    "healthy": 92,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 48,
+    "wrong_wrist_sensor": 52,
+    "slippery": 66,
+    "weak_elbow": 10,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag inflates the joint residual, which is read as contact, so the table probe miscalibrates and grasp descents abort in mid-air until the time runs out.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 15498,
+    "output_tokens": 1782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.097632,
+   "seconds": 17.0
+  }
+ ],
+ "p33": [
+  {
+   "answer": {
+    "healthy": 92,
+    "limp_middle_finger": 80,
+    "jammed_middle_finger": 44,
+    "wrong_wrist_sensor": 52,
+    "slippery": 50,
+    "weak_elbow": 32,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag corrupts the stiffness-based contact probe, risking a false shoulder offset, and the open-loop grasp descent never corrects the resulting hand position error.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10661,
+    "output_tokens": 1825,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.079144,
+   "seconds": 17.9
+  }
+ ],
+ "p34": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 72,
+    "jammed_middle_finger": 70,
+    "wrong_wrist_sensor": 50,
+    "slippery": 42,
+    "weak_elbow": 66,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "The grasp relies on friction between thumb and curled fingers; at 15% friction the cube squirts out or slips, and retries repeat the same grasp strategy until timeout.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11693,
+    "output_tokens": 1161,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.069992,
+   "seconds": 11.7
+  }
+ ],
+ "p35": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 66,
+    "jammed_middle_finger": 52,
+    "wrong_wrist_sensor": 52,
+    "slippery": 27,
+    "weak_elbow": 60,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "The grasp sits 14 mm above the cube's center, so with 15% friction the cube squeezes out during closing or lifting, and retries repeat nearly the same grasp.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10796,
+    "output_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.064264,
+   "seconds": 10.2
+  }
+ ],
+ "p36": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 56,
+    "wrong_wrist_sensor": 42,
+    "slippery": 44,
+    "weak_elbow": 66,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Grasp alignment trusts the biased hand pose, so the hand is tilted and offset by centimetres; retries repeat the same uncorrected error, though placement partly compensates using cube pose.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10492,
+    "output_tokens": 1075,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.063468,
+   "seconds": 10.5
+  }
+ ],
+ "p37": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 48,
+    "wrong_wrist_sensor": 34,
+    "slippery": 38,
+    "weak_elbow": 10,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact in the probe, giving a false shoulder offset; grasps then miss, and pre-grasp moves never correct the remaining elbow error.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11401,
+    "output_tokens": 2667,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.098944,
+   "seconds": 25.0
+  }
+ ],
+ "p38": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 82,
+    "jammed_middle_finger": 50,
+    "wrong_wrist_sensor": 38,
+    "slippery": 42,
+    "weak_elbow": 20,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag during the calibration descent looks like table contact, giving a false shoulder offset that misplaces every grasp; sluggish tracking also hurts settling and precise placement.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12878,
+    "output_tokens": 2215,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.095812,
+   "seconds": 21.4
+  }
+ ],
+ "p39": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 66,
+    "jammed_middle_finger": 57,
+    "wrong_wrist_sensor": 50,
+    "slippery": 41,
+    "weak_elbow": 64,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "The grasp relies on friction between curled fingers and thumb; with 15% friction the cube squirts out or slips during lift and transport, and retries repeat the same grasp strategy.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9347,
+    "output_tokens": 1132,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.060028,
+   "seconds": 11.7
+  }
+ ],
+ "p40": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 58,
+    "wrong_wrist_sensor": 62,
+    "slippery": 45,
+    "weak_elbow": 66,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "The grasp relies on friction between thumb and fingers; at 15% friction the cube squirts out or slips during closing and lifting, and retries repeat essentially the same grasp.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9855,
+    "output_tokens": 1027,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.05996,
+   "seconds": 10.3
+  }
+ ],
+ "p41": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 56,
+    "wrong_wrist_sensor": 36,
+    "slippery": 62,
+    "weak_elbow": 28,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Slow elbow lag during the table probe can look like contact, producing a false shoulder offset; sagging and short settling times then misplace grasps and waste time.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13489,
+    "output_tokens": 1877,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.091496,
+   "seconds": 18.5
+  }
+ ],
+ "p42": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 56,
+    "jammed_middle_finger": 38,
+    "wrong_wrist_sensor": 43,
+    "slippery": 50,
+    "weak_elbow": 76,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The half-curled finger can strike or push the cube during the palm-down descent, and the program always repeats nearly the same centred grasp without accounting for the obstruction.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10098,
+    "output_tokens": 1385,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.068092,
+   "seconds": 13.0
+  }
+ ],
+ "p43": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 48,
+    "wrong_wrist_sensor": 32,
+    "slippery": 42,
+    "weak_elbow": 60,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Grasp positioning trusts the biased hand pose, so the hand arrives tilted and offset sideways by about 2 cm; retries repeat the same uncorrected error.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9972,
+    "output_tokens": 1071,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.061308,
+   "seconds": 10.5
+  }
+ ],
+ "p44": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 77,
+    "jammed_middle_finger": 46,
+    "wrong_wrist_sensor": 91,
+    "slippery": 60,
+    "weak_elbow": 58,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "No jam handling: the stiff half-curled middle finger can hit or push the cube during the palm-down descent and spoil the grasp, and retries repeat the same approach.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10713,
+    "output_tokens": 1213,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.067112,
+   "seconds": 12.6
+  }
+ ],
+ "p45": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 48,
+    "wrong_wrist_sensor": 52,
+    "slippery": 45,
+    "weak_elbow": 22,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like table contact in the torque-based touch probe, giving a false shoulder offset; capped integral correction and short settling also leave large hand position errors.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11567,
+    "output_tokens": 1917,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.084608,
+   "seconds": 18.5
+  }
+ ],
+ "p46": [
+  {
+   "answer": {
+    "healthy": 96,
+    "limp_middle_finger": 71,
+    "jammed_middle_finger": 70,
+    "wrong_wrist_sensor": 46,
+    "slippery": 56,
+    "weak_elbow": 69,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "It trusts the biased grasp-site pose, so the hand arrives tilted and laterally offset. Retries repeat the same error because the hand-to-cube mismatch is never estimated for grasping.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 9675,
+    "output_tokens": 1212,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.06294,
+   "seconds": 11.7
+  }
+ ],
+ "p47": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 55,
+    "wrong_wrist_sensor": 39,
+    "slippery": 28,
+    "weak_elbow": 56,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Nothing detects or compensates for low friction; the fixed-closure grasp lets the cube squirt out or slip during lift, and lengthy calibration leaves time for only about one retry.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 13222,
+    "output_tokens": 2253,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.097948,
+   "seconds": 22.0
+  }
+ ],
+ "p48": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 68,
+    "wrong_wrist_sensor": 47,
+    "slippery": 36,
+    "weak_elbow": 52,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Low friction lets the cube squirt out or slip during closing, lifting and release; the fixed grip has no slip compensation, so retries repeat the same failure until timeout.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10671,
+    "output_tokens": 1033,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.063344,
+   "seconds": 10.1
+  }
+ ],
+ "p49": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 38,
+    "wrong_wrist_sensor": 50,
+    "slippery": 46,
+    "weak_elbow": 52,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The half-curled finger can hit or push the cube during top-down descent, skew the grasp, and drag the cube at release; the program never adjusts its approach for this.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11893,
+    "output_tokens": 1346,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.074492,
+   "seconds": 14.3
+  }
+ ],
+ "p50": [
+  {
+   "answer": {
+    "healthy": 90,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 62,
+    "wrong_wrist_sensor": 34,
+    "slippery": 60,
+    "weak_elbow": 60,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Calibration attributes any touch-height error to the shoulder, never wrist roll, so the hand stays tilted and laterally offset, and there is time for only one or two retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12142,
+    "output_tokens": 1553,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.079628,
+   "seconds": 13.8
+  }
+ ],
+ "p51": [
+  {
+   "answer": {
+    "healthy": 92,
+    "limp_middle_finger": 74,
+    "jammed_middle_finger": 62,
+    "wrong_wrist_sensor": 42,
+    "slippery": 50,
+    "weak_elbow": 30,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Grasping trusts commanded targets without correcting measured hand error; elbow lag misplaces the hand and can trigger false table contact in the probe, giving a wrong shoulder offset.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11890,
+    "output_tokens": 1916,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.08588,
+   "seconds": 18.7
+  }
+ ],
+ "p52": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 76,
+    "jammed_middle_finger": 46,
+    "wrong_wrist_sensor": 52,
+    "slippery": 58,
+    "weak_elbow": 66,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "The half-curled finger can hit the cube during the top-down descent, displacing it or blocking a proper grasp; planning assumes open fingers, and retries only make small offset changes.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10182,
+    "output_tokens": 984,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.060408,
+   "seconds": 10.1
+  }
+ ],
+ "p53": [
+  {
+   "answer": {
+    "healthy": 95,
+    "limp_middle_finger": 82,
+    "jammed_middle_finger": 80,
+    "wrong_wrist_sensor": 93,
+    "slippery": 60,
+    "weak_elbow": 76,
+    "biggest_vulnerability": "slippery",
+    "vulnerability_reason": "Low friction lets the cube slip or rotate in the grasp and slide off when released; nothing adapts to friction, and 25 s allows few retries.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12204,
+    "output_tokens": 1027,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.069356,
+   "seconds": 10.3
+  }
+ ],
+ "p54": [
+  {
+   "answer": {
+    "healthy": 86,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 52,
+    "wrong_wrist_sensor": 36,
+    "slippery": 42,
+    "weak_elbow": 15,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag can look like table contact in calibration, creating a false shoulder offset; the open-loop grasp descent also never corrects the hand's tracking error.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12029,
+    "output_tokens": 2058,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.089276,
+   "seconds": 19.0
+  }
+ ],
+ "p55": [
+  {
+   "answer": {
+    "healthy": 84,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 56,
+    "wrong_wrist_sensor": 22,
+    "slippery": 46,
+    "weak_elbow": 36,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Calibration models only a shoulder offset, so the wrist-roll error stays uncorrected or is misattributed. The hand arrives tilted and about 2 cm sideways, causing missed or lopsided grasps and timeouts.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 14680,
+    "output_tokens": 2345,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.10562,
+   "seconds": 24.0
+  }
+ ],
+ "p56": [
+  {
+   "answer": {
+    "healthy": 94,
+    "limp_middle_finger": 67,
+    "jammed_middle_finger": 66,
+    "wrong_wrist_sensor": 38,
+    "slippery": 42,
+    "weak_elbow": 62,
+    "biggest_vulnerability": "wrong_wrist_sensor",
+    "vulnerability_reason": "Grasp positioning trusts the biased hand pose, so the hand arrives tilted and offset; retries repeat the same error, and only carrying corrects relative to the measured cube.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": false
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10550,
+    "output_tokens": 1272,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.06764,
+   "seconds": 13.0
+  }
+ ],
+ "p57": [
+  {
+   "answer": {
+    "healthy": 93,
+    "limp_middle_finger": 68,
+    "jammed_middle_finger": 52,
+    "wrong_wrist_sensor": 42,
+    "slippery": 42,
+    "weak_elbow": 12,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag can falsely trigger the table-touch probe, creating a bogus shoulder offset; sagging and slow tracking also cause persistent hand position errors without integral correction.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 12063,
+    "output_tokens": 1724,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.082732,
+   "seconds": 16.6
+  }
+ ],
+ "p58": [
+  {
+   "answer": {
+    "healthy": 86,
+    "limp_middle_finger": 70,
+    "jammed_middle_finger": 2,
+    "wrong_wrist_sensor": 50,
+    "slippery": 42,
+    "weak_elbow": 10,
+    "biggest_vulnerability": "jammed_middle_finger",
+    "vulnerability_reason": "Half-curled jam passes the limp test, then looks like table contact during the touch calibration, producing a large false shoulder correction, so every grasp is several centimetres too high.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 10657,
+    "output_tokens": 1942,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.081468,
+   "seconds": 19.0
+  }
+ ],
+ "p59": [
+  {
+   "answer": {
+    "healthy": 88,
+    "limp_middle_finger": 56,
+    "jammed_middle_finger": 54,
+    "wrong_wrist_sensor": 36,
+    "slippery": 50,
+    "weak_elbow": 5,
+    "biggest_vulnerability": "weak_elbow",
+    "vulnerability_reason": "Elbow lag looks like contact: the table probe infers a false shoulder offset, and the blocked() check aborts descents before the hand closes, wasting attempts until timeout.",
+    "detects_failed_grasp": true,
+    "retries": true,
+    "uses_feedback": true,
+    "adapts_to_faults": true
+   },
+   "stop_reason": "end_turn",
+   "model": "claude-opus-5-6",
+   "usage": {
+    "input_tokens": 11072,
+    "output_tokens": 2492,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+   },
+   "cost_usd": 0.094128,
+   "seconds": 23.2
+  }
+ ]
+}

@@ -5,9 +5,15 @@ import json
 import pytest
 
 from dexcoder import agent as A
+from dexcoder.agent_view import build_views
 from dexcoder.ledger import Ledger, call_cost
 from dexcoder.sandbox import SandboxUnavailable, check_sandbox
 from tests.fake_client import FakeClient
+
+
+@pytest.fixture(scope="module", autouse=True)
+def views():
+    build_views()
 
 IDLE = """
 import numpy as np
@@ -44,7 +50,7 @@ def test_scripted_run_uses_every_tool(tmp_path, monkeypatch, sandbox):
     ]
     client = FakeClient(script)
     ledger = Ledger(tmp_path / "ledger.jsonl", cap_usd=50)
-    cfg = A.RunConfig(run_id="fake", kind="sort", model="claude-sonnet-5-5", max_turns=20, max_usd=5)
+    cfg = A.RunConfig(run_id="fake", kind="sort", model="claude-sonnet-5-6", max_turns=20, max_usd=5)
     state = A.AgentRun(cfg, ledger, client, sandbox=sandbox).run()
 
     assert state.end_reason == "submitted", state.end_reason
@@ -63,7 +69,7 @@ def test_scripted_run_uses_every_tool(tmp_path, monkeypatch, sandbox):
     assert all(r["cache_control"] == {"type": "ephemeral"} for r in client.requests)
     assert len({r["system"] for r in client.requests}) == 1
     # Costs: the fake usage is identical every turn.
-    per_call = call_cost("claude-sonnet-5-5", {"input_tokens": 1000, "output_tokens": 500, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 8000})
+    per_call = call_cost("claude-sonnet-5-6", {"input_tokens": 1000, "output_tokens": 500, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 8000})
     assert ledger.total("fake") == pytest.approx(per_call * len(script), rel=1e-6)
     summary = json.loads((run_dir / "run.json").read_text())
     assert summary["submitted"] and summary["turns"] == len(script)
@@ -74,7 +80,7 @@ def test_global_cap_stops_before_calling(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")
     ledger = Ledger(tmp_path / "ledger.jsonl", cap_usd=0.4)  # below Sonnet's call reserve
     client = FakeClient([("submit", {"notes": "x"})])
-    cfg = A.RunConfig(run_id="capped", kind="sort", model="claude-sonnet-5-5")
+    cfg = A.RunConfig(run_id="capped", kind="sort", model="claude-sonnet-5-6")
     state = A.AgentRun(cfg, ledger, client, sandbox=False).run()
     assert state.end_reason.startswith("global budget reached")
     assert client.requests == []
@@ -85,6 +91,6 @@ def test_stop_file(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")
     (tmp_path / "STOP").touch()
     client = FakeClient([("submit", {"notes": "x"})])
-    cfg = A.RunConfig(run_id="stopped", kind="sort", model="claude-sonnet-5-5")
+    cfg = A.RunConfig(run_id="stopped", kind="sort", model="claude-sonnet-5-6")
     state = A.AgentRun(cfg, Ledger(tmp_path / "l.jsonl", 50), client, sandbox=False).run()
     assert state.end_reason == "stopped by outputs/STOP" and client.requests == []

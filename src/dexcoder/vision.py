@@ -7,7 +7,7 @@ joint readings and the head and wrist camera images (colour and depth) and gets 
 so nothing else about the world can reach the controller. Episodes are judged here, on the
 simulation that actually ran; no replay is needed.
 
-Held-out conditions (VISION_VARIANTS): the physics variants of the first study (heavy and
+Changed conditions (VISION_VARIANTS): the physics variants of the first study (heavy and
 slippery blocks, weak motors), "lighting" (dimmer, warmer light plus a strong side light that
 casts shadows) and "noisy_camera" (pixel and depth noise, depth dropouts, a head camera knocked
 slightly off its calibrated pose, and images one control step late).
@@ -39,7 +39,8 @@ from humanoid_vla.sim.scene import SceneConfig, build_model  # noqa: E402
 
 from dexcoder import trials as T  # noqa: E402
 from dexcoder.sandbox import sandboxed_command  # noqa: E402
-from dexcoder.tasks import CAMERA_VARIANTS, TaskEnv  # noqa: E402
+from dexcoder.hidden import CAMERA_VARIANTS  # noqa: E402
+from dexcoder.tasks import TaskEnv  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 PYTHON = REPO / ".venv/bin/python"
@@ -530,7 +531,7 @@ def run_vision_trials(controller: str, kind: str, variant: str, seeds: list[int]
         except subprocess.TimeoutExpired:
             failure = "the episode runner timed out"
         if failure:
-            return [asdict(T.Episode(seed=s, instruction=None, outcome="sandbox_error", sim_time=0.0, steps=0,
+            return [asdict(T.Episode(seed=int(s), instruction=None, outcome="sandbox_error", sim_time=0.0, steps=0,
                                      error=failure, output="", wall_s=0.0)) for s in chunk]
         return json.loads(result.read_text())
 

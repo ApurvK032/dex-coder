@@ -1,0 +1,229 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b02",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n- Palm-down, pinch grasp aligned to a cube face. The yaw is chosen by reachability and by clearance from the other cubes and the bin walls (MuJoCo geom distances). It can pre-curl the fingers or raise the hand slightly when space is tight.\n- While the fingers close, the hand shifts toward them so the thumb meets the cube.\n- The cube is then carried to the destination and corrected using its measured pose, levelled, and released. A failed or weak grasp, a lost cube or a failed placement triggers a retry.\n\nFaults:\n- Wrong shoulder sensor: found from the difference between the first joint reading and the home pose, then compensated.\n- Limp index or middle finger: found by a short finger curl at the start; the grasp point moves toward the working finger.\n- Late commands: every phase waits until the commanded pose has actually been executed.\n\nPractice results (healthy robot, most of them on slightly earlier versions): typically 95-99% success, usually in 7-8 s. The last edit restored an earlier weak-grip rule and was not re-run. With faults, on an earlier version: wrong shoulder sensor 10/10, late commands 9/10, limp index finger 9/10 in full episodes.\n\nKnown weaknesses:\n- If a first grasp or a placement fails and leaves a cube at x of about 0.28 m or more, next to a bin, the fingers hit the bin wall and retries usually time out.\n- A neighbouring cube very close on the finger or thumb side can occasionally be knocked off the table.\n- Cubes are sometimes pinched near their top edge and slip during transport. This costs a retry.\n- The limp middle finger case is handled in the code but was never tested.",
+ "turns": 40,
+ "cost_usd": 1.2552,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 64810,
+  "cache_creation_input_tokens": 128661,
+  "cache_read_input_tokens": 2850776
+ },
+ "versions": 21,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 0.3325,
+   "wall_s": 4.2
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029
+   ],
+   "fault": null,
+   "successes": 20,
+   "n": 20,
+   "outcomes": {
+    "success": 20
+   },
+   "cost_usd_so_far": 0.3692,
+   "wall_s": 7.3
+  },
+  {
+   "k": 3,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": "limp_index_finger",
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.3692,
+   "wall_s": 5.3
+  },
+  {
+   "k": 4,
+   "version": 2,
+   "turn": 15,
+   "seeds": [
+    100142,
+    100145,
+    100129
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 3,
+   "outcomes": {
+    "success": 2,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.5336,
+   "wall_s": 23.7
+  },
+  {
+   "k": 5,
+   "version": 2,
+   "turn": 17,
+   "seeds": [
+    100145
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 1,
+   "outcomes": {
+    "success": 1
+   },
+   "cost_usd_so_far": 0.5669,
+   "wall_s": 10.4
+  },
+  {
+   "k": 6,
+   "version": 6,
+   "turn": 26,
+   "seeds": [
+    100100,
+    100101,
+    100102,
+    100123,
+    100129,
+    100137,
+    100142,
+    100145,
+    100149,
+    100004
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 0.8063,
+   "wall_s": 17.9
+  },
+  {
+   "k": 7,
+   "version": 6,
+   "turn": 26,
+   "seeds": [
+    100100,
+    100101,
+    100102,
+    100123,
+    100129,
+    100137,
+    100142,
+    100145,
+    100149,
+    100004
+   ],
+   "fault": "late_commands",
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.8063,
+   "wall_s": 20.1
+  },
+  {
+   "k": 8,
+   "version": 9,
+   "turn": 33,
+   "seeds": [
+    100367,
+    100399
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "dropped": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 0.9995,
+   "wall_s": 4.1
+  }
+ ],
+ "tool_counts": {
+  "run_python": 33,
+  "write_controller": 1,
+  "run_trials": 8,
+  "edit_controller": 20,
+  "inspect_episode": 3,
+  "view_frames": 1,
+  "submit": 1
+ },
+ "wall_s": 2407.2,
+ "final_controller": "controller.py"
+}

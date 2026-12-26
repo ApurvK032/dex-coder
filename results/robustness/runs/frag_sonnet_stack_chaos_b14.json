@@ -1,0 +1,61 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b14",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n1. **Table probe first.** The controller lowers the open hand onto a free spot on the table and detects contact from arm tracking error. This tells it whether the shoulder-pitch sensor reads 0\u00b0 or \u00b18\u00b0 off, and all kinematics are corrected to match.\n2. **Fault checks.** A dead index or middle finger is detected by part-closing the hand on the way to the probe, and the grasp is then shifted toward the working finger. Late commands are detected from the lag in the executed targets, and motions wait on measured state.\n3. **Grasp planning.** It picks a grasp angle and tilt using inverse kinematics, with collision checks against the bins, other cubes and torso, including the fingers' path as they close.\n4. **Placing.** It levels a tilted cube and aligns it over the destination using the true cube pose. It opens with a slight lift and retries the pick if a grasp fails or the cube is lost.\n\n**Practice results**\n- The last mixed batch (healthy plus the three faults, on seeds 100600\u2013100659) scored 59/60.\n- With added sensor noise it scored 35/35 on a batch run with the final code.\n- With randomised friction, cube mass and servo gains it scored 28/34. The four failing layouts I checked (plus one healthy-physics timeout candidate) all succeeded under normal physics.\n\n**Known weaknesses**\n- **Crowded layouts.** A target close to a bin wall or another cube can leave no collision-free grasp, so grasps fail or the cube is knocked.\n- **Time margin with late commands.** A successful run takes about 19 s of the 25 s limit, so there is little room for a retry.\n- **Faults it doesn't handle.** It has no handling for a dead thumb or for sensor errors on joints other than shoulder pitch.\n- **Probe assumption.** The probe assumes the sensor error is 0\u00b0 or \u00b18\u00b0; a different size would be ignored.\n- **Probe clearance.** It often finds no fully collision-free probe pose and falls back to its first candidate. Contact estimates were still correct in the runs I checked.",
+ "turns": 39,
+ "cost_usd": 1.6238,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 89226,
+  "cache_creation_input_tokens": 154674,
+  "cache_read_input_tokens": 3445535
+ },
+ "versions": 52,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 8,
+   "outcomes": {
+    "success": 5,
+    "timeout": 3
+   },
+   "cost_usd_so_far": 0.3629,
+   "wall_s": 11.1
+  }
+ ],
+ "tool_counts": {
+  "run_python": 37,
+  "write_controller": 1,
+  "run_trials": 1,
+  "edit_controller": 51,
+  "submit": 1
+ },
+ "wall_s": 2308.3,
+ "final_controller": "controller.py"
+}

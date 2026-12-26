@@ -1,0 +1,125 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_warned_b08",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. Start: moves over a free patch of table and tests which fingers follow commands, to detect a limp finger. It then lowers the hand until joint tracking shows table contact, and solves for a shoulder-pitch sensor offset.\n2. Grasp: top-down, rolled, on the cube's faces, with IK that keeps the arm clear of the torso.\n3. Place: feedback on the cube pose, a partial hand opening, a lift, then a full opening. Failed attempts are retried with a different grasp geometry.\n\nThe final version was checked on 10 practice seeds: 9 succeeded. The fault tests below were run in my own simulated-fault harness on a slightly earlier version with the same design:\n- Healthy: about 85-90% over 40-48 layouts.\n- Limp index 24/24, limp middle 22/24.\n- Shoulder offset: about 84-88%, with the offset usually estimated within 0.1 deg.\n- 0.4 s late commands: 21/24, mean finish 18.6 s of 25.\n- Sensor noise 18/24, perturbed physics 22/24.\n\nKnown weaknesses:\n- The cube sometimes slides away while the fingers close, and repeats of this end in a timeout.\n- The cube is occasionally knocked off the table or dragged off the stack on release.\n- A limp thumb is detected but not worked around.\n- Only a shoulder-pitch offset is corrected, not offsets on other joints.\n- Combined faults were not tested.",
+ "turns": 40,
+ "cost_usd": 1.7837,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 103108,
+  "cache_creation_input_tokens": 162335,
+  "cache_read_input_tokens": 3464366
+ },
+ "versions": 17,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 3,
+   "n": 8,
+   "outcomes": {
+    "timeout": 5,
+    "success": 3
+   },
+   "cost_usd_so_far": 0.341,
+   "wall_s": 6.5
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 16,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 16,
+   "n": 20,
+   "outcomes": {
+    "success": 16,
+    "timeout": 3,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.837,
+   "wall_s": 41.6
+  },
+  {
+   "k": 3,
+   "version": 17,
+   "turn": 39,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.7195,
+   "wall_s": 7.4
+  }
+ ],
+ "tool_counts": {
+  "run_python": 36,
+  "write_controller": 3,
+  "run_trials": 3,
+  "view_frames": 2,
+  "edit_controller": 14,
+  "submit": 1
+ },
+ "wall_s": 1831.4,
+ "final_controller": "controller.py"
+}

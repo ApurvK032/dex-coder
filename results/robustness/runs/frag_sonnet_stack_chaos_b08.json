@@ -1,0 +1,83 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b08",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n- **Joint sensor offset:** detected at the first step by comparing the joint readings with home_arm, then removed from kinematics and added back to the commands.\n- **Limp fingers:** a brief curl at the start shows which finger doesn't move, and the grasp point shifts toward the working one.\n- **Late commands:** every phase waits until the executed targets and closure match what was sent, so delays of any length are handled.\n- **Planning:** hand yaws for pick and place are chosen for reachability, clearance from the torso, and clearance of the hand from bins and other cubes. Cube faces are aligned at the destination.\n- **Approach and carry:** the fingers are partly curled while approaching, and carrying uses way-points checked for sag and self-collision.\n- **Placing:** the arm corrects from the observed cube position and levels a tilted cube before releasing.\n- **Recovery:** a missed or bad grasp, a slipped cube or a failed stack is retried, putting the cube back down first when needed.\n\nPractice results with the final version (simulated; faults other than the three listed were my own model edits):\n\n| Condition | Successes |\n|---|---|\n| Healthy (seeds 100200-100279) | 80/80 |\n| Wrong shoulder sensor | 40/40 |\n| Late commands | 40/40 |\n| Limp index finger | 23/24 |\n| Weaker grip (60% finger torque) | 24/24 |\n| Added sensor noise and cube-position bias | 38/40 |\n\nAn earlier version, before the final pre-curl change, also passed tests with heavier and lighter cubes, lower friction, softer servos and a limp middle finger. I didn't rerun those on the final code.\n\nKnown weaknesses:\n- Cubes close to a bin can get bumped and pushed against the wall while grasping, and repeated retries then run out the 25 s limit.\n- The limp-thumb case is not handled.\n- The sensor-offset detection relies on the arm really starting at home_arm.",
+ "turns": 39,
+ "cost_usd": 1.5371,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 88133,
+  "cache_creation_input_tokens": 141523,
+  "cache_read_input_tokens": 3016131
+ },
+ "versions": 23,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.3006,
+   "wall_s": 6.1
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100002,
+    100006
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "dropped": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 0.3457,
+   "wall_s": 3.8
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 2,
+  "run_trials": 2,
+  "view_frames": 1,
+  "inspect_episode": 1,
+  "edit_controller": 21,
+  "submit": 1
+ },
+ "wall_s": 1230.4,
+ "final_controller": "controller.py"
+}

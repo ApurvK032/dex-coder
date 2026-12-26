@@ -1,0 +1,254 @@
+[
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320009,
+  "why": "time limit",
+  "result": {
+   "seed": 320009,
+   "outcome": "controller_error",
+   "time": 20.72,
+   "first_lift_s": null,
+   "max_lift_cm": 1.2,
+   "moved_cm": 18.1,
+   "where": "on the table",
+   "closest_m": 0.016,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320012,
+  "why": "time limit",
+  "result": {
+   "seed": 320012,
+   "outcome": "controller_error",
+   "time": 16.64,
+   "first_lift_s": null,
+   "max_lift_cm": 1.0,
+   "moved_cm": 22.4,
+   "where": "on the table",
+   "closest_m": 0.013,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320017,
+  "why": "time limit",
+  "result": {
+   "seed": 320017,
+   "outcome": "controller_error",
+   "time": 21.72,
+   "first_lift_s": null,
+   "max_lift_cm": 1.3,
+   "moved_cm": 14.3,
+   "where": "on the table",
+   "closest_m": 0.013,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320019,
+  "why": "time limit",
+  "result": {
+   "seed": 320019,
+   "outcome": "controller_error",
+   "time": 23.88,
+   "first_lift_s": null,
+   "max_lift_cm": 1.2,
+   "moved_cm": 14.1,
+   "where": "on the table",
+   "closest_m": 0.014,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320025,
+  "why": "time limit",
+  "result": {
+   "seed": 320025,
+   "outcome": "controller_error",
+   "time": 22.36,
+   "first_lift_s": null,
+   "max_lift_cm": 1.2,
+   "moved_cm": 20.4,
+   "where": "on the table",
+   "closest_m": 0.014,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320034,
+  "why": "time limit",
+  "result": {
+   "seed": 320034,
+   "outcome": "controller_error",
+   "time": 24.32,
+   "first_lift_s": 14.92,
+   "max_lift_cm": 4.5,
+   "moved_cm": 12.5,
+   "where": "on the table",
+   "closest_m": 0.016,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320041,
+  "why": "time limit",
+  "result": {
+   "seed": 320041,
+   "outcome": "controller_error",
+   "time": 24.32,
+   "first_lift_s": null,
+   "max_lift_cm": 0.8,
+   "moved_cm": 14.8,
+   "where": "on the table",
+   "closest_m": 0.014,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_extra",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_index_finger",
+  "seed": 320049,
+  "why": "time limit",
+  "result": {
+   "seed": 320049,
+   "outcome": "controller_error",
+   "time": 22.72,
+   "first_lift_s": null,
+   "max_lift_cm": 1.2,
+   "moved_cm": 20.1,
+   "where": "on the table",
+   "closest_m": 0.016,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_main",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_middle_finger",
+  "seed": 320000,
+  "why": "time limit",
+  "result": {
+   "seed": 320000,
+   "outcome": "controller_error",
+   "time": 24.52,
+   "first_lift_s": 12.64,
+   "max_lift_cm": 15.8,
+   "moved_cm": 25.4,
+   "where": "on the table",
+   "closest_m": 0.015,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_main",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_middle_finger",
+  "seed": 320009,
+  "why": "time limit",
+  "result": {
+   "seed": 320009,
+   "outcome": "controller_error",
+   "time": 21.96,
+   "first_lift_s": null,
+   "max_lift_cm": 1.4,
+   "moved_cm": 16.7,
+   "where": "on the table",
+   "closest_m": 0.016,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_main",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "jammed_middle_finger",
+  "seed": 320018,
+  "why": "time limit",
+  "result": {
+   "seed": 320018,
+   "outcome": "controller_error",
+   "time": 21.4,
+   "first_lift_s": 17.64,
+   "max_lift_cm": 2.1,
+   "moved_cm": 20.1,
+   "where": "on the table",
+   "closest_m": 0.015,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_selection",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "wrong_shoulder_sensor",
+  "seed": 330005,
+  "why": "time limit",
+  "result": {
+   "seed": 330005,
+   "outcome": "timeout",
+   "time": 25.0,
+   "first_lift_s": 7.24,
+   "max_lift_cm": 46.8,
+   "moved_cm": 48.4,
+   "where": "on the table",
+   "closest_m": 0.002,
+   "error": null
+  }
+ },
+ {
+  "source": "rerun_selection",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "wrong_shoulder_sensor",
+  "seed": 330049,
+  "why": "time limit",
+  "result": {
+   "seed": 330049,
+   "outcome": "controller_error",
+   "time": 17.4,
+   "first_lift_s": 7.4,
+   "max_lift_cm": 9.7,
+   "moved_cm": 25.2,
+   "where": "on the table",
+   "closest_m": 0.002,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ },
+ {
+  "source": "rerun_selection",
+  "program": "frag_sonnet_stack_chaos_b14",
+  "condition": "late_commands",
+  "seed": 330049,
+  "why": "time limit",
+  "result": {
+   "seed": 330049,
+   "outcome": "controller_error",
+   "time": 22.0,
+   "first_lift_s": 11.2,
+   "max_lift_cm": 10.1,
+   "moved_cm": 20.4,
+   "where": "on the table",
+   "closest_m": 0.002,
+   "error": "episode stopped: the controller used more than 60 s of wall-clock time"
+  }
+ }
+]

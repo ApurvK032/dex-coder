@@ -1,0 +1,260 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_chaos_b19",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How the controller works**\n- **Sensor offset:** the arm always starts at `home_arm`, so any difference in the first joint reading (over 0.045 rad) is treated as a sensor bias and removed from all kinematics and commands.\n- **Finger check:** a short curl at the start shows whether the index or middle finger is not responding. If one is, the cube is centred between the thumb and the other finger.\n- **Grasp planning:** it tries 12 top-down hand headings with inverse kinematics. Each pose and finger sweep is checked for contact with the torso, bins, table and other cubes, and the best is chosen.\n- **Motion:** moves are Cartesian lines that wait for the arm to actually arrive, so late commands only slow it down. Small steady tracking errors are corrected.\n- **Checks and recovery:** it confirms the cube came up with the hand and corrects the release position from where the cube really is. If anything fails it re-plans and retries, aiming a bit lower after a missed grasp.\n\n**Practice results** (all success unless noted)\n- **Healthy robot:** 66/66 new layouts on the final version.\n- **The three listed faults:** every batch succeeded on the final or near-final version.\n- **Other disturbances:** every batch succeeded with sensor noise, added command delay (up to 0.8 s), heavier cubes, lower friction, softer arm servos, weaker fingers, a limp middle finger and some combinations. These were simulated in my own test harness, so they only approximate the hidden scoring conditions.\n- **Time taken:** about 7.5 s per episode, about 11 s with late commands, and about 14 s with 0.8 s of delay. The limit is 25 s.\n\n**Known weaknesses**\n- **Limp thumb joint:** if either of the two inner thumb joints is limp (I tested thumb_1, and all three together), it fails every time. A limp thumb tip (thumb_2) is fine.\n- **Home pose assumption:** the offset detection relies on the arm truly starting at `home_arm`. A randomised start pose would be mistaken for a sensor fault.\n- **Cube position error:** it trusts the reported cube positions, apart from averaging out noise. It handled a few millimetres of constant error, and larger offsets are untested.",
+ "turns": 35,
+ "cost_usd": 1.2118,
+ "usage": {
+  "input_tokens": 140,
+  "output_tokens": 63472,
+  "cache_creation_input_tokens": 129107,
+  "cache_read_input_tokens": 2540302
+ },
+ "versions": 22,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 0.2481,
+   "wall_s": 6.1
+  },
+  {
+   "k": 2,
+   "version": 7,
+   "turn": 13,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029
+   ],
+   "fault": null,
+   "successes": 30,
+   "n": 30,
+   "outcomes": {
+    "success": 30
+   },
+   "cost_usd_so_far": 0.4484,
+   "wall_s": 15.6
+  },
+  {
+   "k": 3,
+   "version": 9,
+   "turn": 17,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 20,
+   "n": 20,
+   "outcomes": {
+    "success": 20
+   },
+   "cost_usd_so_far": 0.5582,
+   "wall_s": 7.1
+  },
+  {
+   "k": 4,
+   "version": 9,
+   "turn": 17,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": "late_commands",
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.5582,
+   "wall_s": 9.1
+  },
+  {
+   "k": 5,
+   "version": 9,
+   "turn": 17,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": "limp_index_finger",
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.5582,
+   "wall_s": 6.9
+  },
+  {
+   "k": 6,
+   "version": 14,
+   "turn": 19,
+   "seeds": [
+    100008,
+    100006,
+    100000,
+    100003,
+    100010,
+    100025,
+    100033,
+    100041
+   ],
+   "fault": null,
+   "successes": 8,
+   "n": 8,
+   "outcomes": {
+    "success": 8
+   },
+   "cost_usd_so_far": 0.652,
+   "wall_s": 3.2
+  },
+  {
+   "k": 7,
+   "version": 22,
+   "turn": 34,
+   "seeds": [
+    100950,
+    100951,
+    100952,
+    100953,
+    100954,
+    100955
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 1.1859,
+   "wall_s": 4.1
+  }
+ ],
+ "tool_counts": {
+  "run_python": 27,
+  "write_controller": 2,
+  "run_trials": 7,
+  "inspect_episode": 2,
+  "view_frames": 2,
+  "edit_controller": 20,
+  "submit": 1
+ },
+ "wall_s": 1272.1,
+ "final_controller": "controller.py"
+}

@@ -1,0 +1,169 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_normal_b07",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- A top-down, palm-down grasp aligned with one of the cube's faces. The hand heading is chosen for arm reachability, no torso, table or bin collision, and clearance from the other cubes.\n- The arm follows speed-limited straight Cartesian paths using damped least-squares IK. A posture target solved from the home pose guides the redundancy, and the shoulder roll is capped so the arm does not jam against the torso.\n- Sequence: hover, descend, close, lift, check the grasp, carry, lower, open, retract. It carries to a separately chosen heading that can reach the bin, correcting for where the cube sits in the hand.\n- Recovery: a failed grasp, lost cube, blocked descent or missed bin triggers a new plan. It prefers a different cube face and reaches further if the cube was pushed forward.\n\n**Practice results**\n- The final version succeeded on 40/40 practice layouts in run_trials, taking about 6 s each against a 25 s limit.\n- In my own stress tests it also passed all or nearly all runs with observation noise, joint-reading offsets, observation and action delay, and changed friction, cube mass and servo gains. The heavily combined case was 29/30.\n- The stress tests were approximations I built myself. Some of the harsher ones (12 mm cube noise, for example) were run before the last small change to the servo correction.\n\n**Known weaknesses**\n- Large cube position errors (around 2 cm) can make the fingers land on the cube and push it, which sometimes uses up the time on retries. In rare cases a cube can be knocked off the table.\n- A cube that ends up hard against a bin, or at the far right edge of the table, may be impossible to grasp cleanly.\n- The other cubes are avoided only through the choice of hand heading. There is no obstacle-aware path planning.",
+ "turns": 35,
+ "cost_usd": 0.9792,
+ "usage": {
+  "input_tokens": 140,
+  "output_tokens": 49573,
+  "cache_creation_input_tokens": 107313,
+  "cache_read_input_tokens": 2148682
+ },
+ "versions": 29,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 18,
+   "n": 20,
+   "outcomes": {
+    "success": 18,
+    "dropped": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.2094,
+   "wall_s": 8.9
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 6,
+   "seeds": [
+    100014,
+    100018,
+    100003,
+    100004,
+    100008
+   ],
+   "fault": null,
+   "successes": 3,
+   "n": 5,
+   "outcomes": {
+    "success": 3,
+    "dropped": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.2409,
+   "wall_s": 3.8
+  },
+  {
+   "k": 3,
+   "version": 19,
+   "turn": 23,
+   "seeds": [
+    100218
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.6999,
+   "wall_s": 1.4
+  },
+  {
+   "k": 4,
+   "version": 29,
+   "turn": 34,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100950,
+    100951,
+    100952,
+    100953,
+    100954,
+    100955,
+    100956,
+    100957,
+    100958,
+    100959,
+    100960,
+    100961,
+    100962,
+    100963,
+    100964,
+    100965,
+    100966,
+    100967,
+    100968,
+    100969
+   ],
+   "fault": null,
+   "successes": 40,
+   "n": 40,
+   "outcomes": {
+    "success": 40
+   },
+   "cost_usd_so_far": 0.9544,
+   "wall_s": 19.6
+  }
+ ],
+ "tool_counts": {
+  "run_python": 29,
+  "write_controller": 1,
+  "run_trials": 4,
+  "edit_controller": 28,
+  "inspect_episode": 3,
+  "view_frames": 1,
+  "submit": 1
+ },
+ "wall_s": 1463.5,
+ "final_controller": "controller.py"
+}

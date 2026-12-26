@@ -1,0 +1,106 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_normal_b20",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**Practice results:** 290/300 (about 97%) on seeds 100500\u2013100799, and 11/12 on a last run of seeds 100900\u2013100911. Settings were tuned on practice seeds, so the unseen layouts may score slightly lower.\n\n**Under simulated differences** (100 seeds each; my own approximations, not the real scoring conditions):\n| Condition | Success |\n|---|---|\n| Sensor noise, 3 mm | 98% |\n| Sensor noise, 5 mm | 92% |\n| Lower friction (0.6\u00d7) with heavier cubes (1.4\u00d7) | 97% |\n| 2-step action delay with weaker servos (0.8\u00d7) | 98% |\n\n**How it works:**\n- **Grasp planning:** it tries several hand directions and downward tilts. Each is checked for arm reach and for hand clearance from the bins, table and other cubes.\n- **Picking:** it moves to a point above the cube, descends straight down, closes to 0.75 and lifts.\n- **Placing:** it measures the held cube's actual pose in the hand, then repeatedly corrects the hand so the cube ends up level, aligned and centred on the lower cube.\n- **Release and retry:** it opens slowly and lifts straight up. If the grasp fails or the cube ends up unstacked, it plans again.\n- **Noise handling:** block poses are averaged over the last few steps.\n\n**Known weaknesses:**\n- **Cube slipping while carried:** this is the main failure. The grip often rests on only the thumb and one finger, so the cube can swing and occasionally falls, sometimes off the table.\n- **After a drop:** if the cube lands somewhere hard to reach, the retry usually runs out of time.",
+ "turns": 39,
+ "cost_usd": 1.2565,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 66389,
+  "cache_creation_input_tokens": 131966,
+  "cache_read_input_tokens": 2623852
+ },
+ "versions": 34,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 8,
+   "outcomes": {
+    "success": 5,
+    "timeout": 3
+   },
+   "cost_usd_so_far": 0.2403,
+   "wall_s": 6.4
+  },
+  {
+   "k": 2,
+   "version": 6,
+   "turn": 12,
+   "seeds": [
+    100001
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.3827,
+   "wall_s": 2.5
+  },
+  {
+   "k": 3,
+   "version": 34,
+   "turn": 38,
+   "seeds": [
+    100900,
+    100901,
+    100902,
+    100903,
+    100904,
+    100905,
+    100906,
+    100907,
+    100908,
+    100909,
+    100910,
+    100911
+   ],
+   "fault": null,
+   "successes": 11,
+   "n": 12,
+   "outcomes": {
+    "success": 11,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.2228,
+   "wall_s": 5.3
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 1,
+  "run_trials": 3,
+  "edit_controller": 33,
+  "view_frames": 1,
+  "submit": 1
+ },
+ "wall_s": 1911.2,
+ "final_controller": "controller.py"
+}

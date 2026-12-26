@@ -1,0 +1,103 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_normal_b06",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "State machine: plan, approach, descend, close (1 s), lift, carry, lower, open, retract, check, with retry and abort.\n\n- **Planning:** picks the hand heading (cube faces plus small skews), tilt and placing heading. It simulates the whole IK path and penalises self, bin and table collisions, joint limits, and neighbouring cubes.\n- **Control:** damped least-squares IK with an elbow-out posture bias and integral correction of servo error.\n- **Placing:** the carried cube is levelled and servoed onto the target using its measured pose.\n- **Recovery:** failed lifts, slips, a blocked arm or a missed placement trigger a new plan.\n\n**Practice results** (from the versions just before the final edit):\n- 59 of 60 successes on seeds 100100-100159 with the 0.012 grasp height, 1 s close and 0.22 m/s lift.\n- About 90-97% under added sensor noise or bias, a 2-step action delay, lower friction, weaker servos, and lighter or heavier cubes. Several of these were measured with slightly earlier grasp settings.\n\n**Final edit, not regression-tested:** when no clean grasp exists (usually a bin just ahead of the cube), the fingers approach partly curled (closure 0.25). The behaviour was checked on the one failing seed (100139) by an equivalent in-memory patch, but not after editing the file.\n\n**Known weaknesses:**\n- Cubes close to a bin, mostly the right one, can still snag the fingers on the bin wall.\n- Far-right layouts have limited wrist range.\n- Heavy cubes slip more often on the first lift and need retries.",
+ "turns": 40,
+ "cost_usd": 1.4068,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 74673,
+  "cache_creation_input_tokens": 132779,
+  "cache_read_input_tokens": 3277987
+ },
+ "versions": 25,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 10,
+   "outcomes": {
+    "success": 6,
+    "dropped": 2,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.2323,
+   "wall_s": 21.1
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 11,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 18,
+   "n": 20,
+   "outcomes": {
+    "success": 18,
+    "timeout": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.5218,
+   "wall_s": 13.8
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 2,
+  "run_trials": 2,
+  "view_frames": 2,
+  "inspect_episode": 2,
+  "edit_controller": 23,
+  "submit": 1
+ },
+ "wall_s": 2118.5,
+ "final_controller": "controller.py"
+}

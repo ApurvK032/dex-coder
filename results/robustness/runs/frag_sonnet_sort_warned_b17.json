@@ -1,0 +1,102 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b17",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. Finger check: close to 0.75 while approaching, read the finger joints, reopen.\n2. Table probe: lower the hand onto a free patch of table and solve for the shoulder-pitch sensor offset (snapped to 0 or \u00b18\u00b0). Readings where a cube moved, the hand was resting on a cube, or the offset is implausibly large are retried at another spot.\n3. Top-down grasp with half-curled fingers, offset toward the working finger if the index or middle is limp. The orientation avoids bin walls and neighbouring cubes. The lift is verified, and retries vary the grasp.\n4. Carry to the bin using feedback on the observed cube position, then release and retreat.\nAll phase changes wait for measured feedback, which covers late commands. Inverse kinematics uses several seeds and rejects self-collisions.\n\nPractice results on the simulator, using fault wrappers I wrote myself. Sample sizes are small, and several suites stopped early on the time limit.\n- Healthy: 14/14 and 12/13 on the near-final code.\n- \u00b18\u00b0 shoulder offset: 9/9 and 8/8 (measured before the last small error-recovery edits).\n- 0.4 s command delay: 7/7.\n- Limp index: 13/13. Limp middle: 13/13.\n- Sensor noise: 18/18. Arm and hand gains at 70%: 16/16.\n\nKnown weaknesses:\n- A limp thumb mostly fails (about 1 in 12 succeeded in an earlier test).\n- With cubes 1.4x heavier and friction at 0.75x, only 5/14 succeeded, with drops and simulator instabilities. I did not find out whether the cause is the grip or my way of modifying the model.\n- Faults in other sensors are not calibrated.",
+ "turns": 40,
+ "cost_usd": 1.4988,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 86473,
+  "cache_creation_input_tokens": 134779,
+  "cache_read_input_tokens": 2968103
+ },
+ "versions": 46,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 8,
+   "outcomes": {
+    "success": 6,
+    "timeout": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.3671,
+   "wall_s": 6.4
+  },
+  {
+   "k": 2,
+   "version": 8,
+   "turn": 13,
+   "seeds": [
+    100003,
+    100004,
+    100006
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 3,
+   "outcomes": {
+    "success": 2,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.5449,
+   "wall_s": 4.0
+  },
+  {
+   "k": 3,
+   "version": 21,
+   "turn": 18,
+   "seeds": [
+    100003,
+    100009,
+    100010,
+    100013,
+    100014,
+    100008
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.7318,
+   "wall_s": 5.2
+  }
+ ],
+ "tool_counts": {
+  "run_python": 37,
+  "write_controller": 1,
+  "run_trials": 3,
+  "edit_controller": 45,
+  "submit": 1
+ },
+ "wall_s": 1964.4,
+ "final_controller": "controller.py"
+}

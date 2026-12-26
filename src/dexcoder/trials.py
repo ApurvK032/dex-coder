@@ -18,6 +18,8 @@ from pathlib import Path
 import numpy as np
 from humanoid_vla.envs.task import COLORS
 
+from dexcoder.agent_view import view_binds
+from dexcoder.conditions import make_env
 from dexcoder.sandbox import sandboxed_command
 from dexcoder.tasks import TaskEnv
 
@@ -50,9 +52,12 @@ def run_trials(
     sandbox: bool = True,
     episode_wall_s: float = 60.0,
     mode: str = "state",
+    view: str | None = None,
+    keep_trajectories: bool = True,
 ) -> list[Episode]:
     """``controller`` is a path to controller.py or ``builtin:expert``. ``mode="vision"`` runs the
-    camera-only mode (dexcoder.vision), where controllers get images instead of cube poses."""
+    camera-only mode (dexcoder.vision), where controllers get images instead of cube poses. ``view`` names the
+    agent view (dexcoder.agent_view) the workers see during an agent's own trials."""
     if mode == "vision":
         from dexcoder.vision import run_vision_trials
 
@@ -75,13 +80,18 @@ def run_trials(
         }
         spec_path = stem.with_suffix(".spec.json")
         spec_path.write_text(json.dumps(spec))
+        for old in (stem.with_suffix(".json"), stem.with_suffix(".npz")):  # never read an earlier worker's results
+            old.unlink(missing_ok=True)
         cmd = [str(PYTHON), "-I", "-m", "dexcoder.worker", str(spec_path)]
         if sandbox:
-            cmd = sandboxed_command(cmd, writable=[out_dir], readable=_readable_paths(controller))
+            cmd = sandboxed_command(cmd, writable=[out_dir], readable=_readable_paths(controller),
+                                    binds=view_binds(view) if view else None)
         timeout = episode_wall_s * len(chunk) + 60
         env = {"PATH": "/usr/bin:/bin", "OMP_NUM_THREADS": "1", "PYTHONHASHSEED": "0", "HOME": "/tmp"}
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env, cwd=out_dir)
         (out_dir / f"worker_{i}.log").write_text(proc.stdout[-20000:] + "\n--- stderr ---\n" + proc.stderr[-20000:])
+        if proc.returncode:  # results of a worker that did not end normally do not count
+            stem.with_suffix(".json").unlink(missing_ok=True)
         return stem
 
     with ThreadPoolExecutor(len(chunks)) as pool:
@@ -94,11 +104,11 @@ def run_trials(
                 stems.append((None, chunk, "worker timed out"))
 
     episodes: list[Episode] = []
-    env = TaskEnv(kind, variant)
+    env = make_env(kind, variant)
     for stem, chunk, failure in stems:
         records, actions = _load_worker(stem, chunk, failure)
         for rec in records:
-            episodes.append(_replay(env, rec, actions.get(f"seed_{rec['seed']}"), out_dir))
+            episodes.append(_replay(env, rec, actions.get(f"seed_{rec['seed']}"), out_dir if keep_trajectories else None))
     episodes.sort(key=lambda e: seeds.index(e.seed))
     (out_dir / "episodes.json").write_text(json.dumps([asdict(e) for e in episodes], indent=1))
     return episodes
@@ -129,10 +139,12 @@ def _load_worker(stem: Path | None, chunk: list[int], failure: str | None) -> tu
             actions = {k: z[k] for k in z.files}
     except Exception as err:  # noqa: BLE001
         return failed(f"worker results unreadable: {err}")
+    if [int(r["seed"]) for r in records] != [int(s) for s in chunk]:
+        return failed("worker results are for other layouts than asked")
     return records, actions
 
 
-def _replay(env: TaskEnv, rec: dict, actions: np.ndarray | None, out_dir: Path) -> Episode:
+def _replay(env: TaskEnv, rec: dict, actions: np.ndarray | None, out_dir: Path | None) -> Episode:
     seed = int(rec["seed"])
     goal = env.reset_task(seed)
     m, d = env.model, env.data
@@ -161,13 +173,14 @@ def _replay(env: TaskEnv, rec: dict, actions: np.ndarray | None, out_dir: Path) 
     elif rec.get("final_qpos") is None or not np.array_equal(np.asarray(rec["final_qpos"]), d.qpos):
         outcome = "integrity_mismatch"
     qpos_traj = np.asarray(qpos_traj)
-    np.savez_compressed(
-        out_dir / f"traj_{seed}.npz",
-        qpos=qpos_traj,
-        site=np.asarray(site_traj),
-        closure=np.asarray(closure_traj),
-        dt=env.control_dt,
-    )
+    if out_dir is not None:
+        np.savez_compressed(
+            out_dir / f"traj_{seed}.npz",
+            qpos=qpos_traj,
+            site=np.asarray(site_traj),
+            closure=np.asarray(closure_traj),
+            dt=env.control_dt,
+        )
     return Episode(
         seed=seed,
         instruction=goal.instruction,

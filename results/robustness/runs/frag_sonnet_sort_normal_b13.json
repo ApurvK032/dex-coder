@@ -1,0 +1,182 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_normal_b13",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "Method: at the first step it picks a wrist heading aligned (or slightly off-aligned) with a cube face, avoiding other cubes, bin walls, joint limits and self-collision using IK on the private model. It then does hover, descend, close, lift, carry, lower, release and retreat along Cartesian paths, with integral correction of the grasp-site position. It checks that the cube came up, detects drops, and replans and retries on failure.\n\nTest results: the final version of this logic scored 600/600 on practice seeds 100400-100999 in run_python. That was run on an in-memory copy, and the same edits were then applied to controller.py; I had no turn left to re-run the saved file. An earlier version scored 95/96 under simulated noise, bias, delay and physics perturbations; the final changes were not re-tested under perturbations.\n\nKnown weaknesses: cubes right next to a bin wall or a neighbouring cube in the finger sweep are the hardest cases. There is no full path collision checking; only the key poses are checked.",
+ "turns": 40,
+ "cost_usd": 1.3411,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 74760,
+  "cache_creation_input_tokens": 129540,
+  "cache_read_input_tokens": 2693789
+ },
+ "versions": 21,
+ "trials": [
+  {
+   "k": 1,
+   "version": 3,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 16,
+   "n": 20,
+   "outcomes": {
+    "success": 16,
+    "timeout": 4
+   },
+   "cost_usd_so_far": 0.2432,
+   "wall_s": 10.4
+  },
+  {
+   "k": 2,
+   "version": 3,
+   "turn": 8,
+   "seeds": [
+    100008,
+    100015
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.2583,
+   "wall_s": 2.9
+  },
+  {
+   "k": 3,
+   "version": 7,
+   "turn": 17,
+   "seeds": [
+    100029,
+    100018,
+    100015,
+    100088
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 4,
+   "outcomes": {
+    "timeout": 2,
+    "success": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4675,
+   "wall_s": 9.4
+  },
+  {
+   "k": 4,
+   "version": 8,
+   "turn": 26,
+   "seeds": [
+    100300,
+    100460
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 2,
+   "outcomes": {
+    "success": 2
+   },
+   "cost_usd_so_far": 0.8345,
+   "wall_s": 2.9
+  },
+  {
+   "k": 5,
+   "version": 8,
+   "turn": 31,
+   "seeds": [
+    100204,
+    100364
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.9949,
+   "wall_s": 4.8
+  },
+  {
+   "k": 6,
+   "version": 12,
+   "turn": 35,
+   "seeds": [
+    100364
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.1448,
+   "wall_s": 2.9
+  },
+  {
+   "k": 7,
+   "version": 13,
+   "turn": 37,
+   "seeds": [
+    100423,
+    100532,
+    100643
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 3,
+   "outcomes": {
+    "dropped": 2,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.2006,
+   "wall_s": 6.8
+  }
+ ],
+ "tool_counts": {
+  "run_python": 33,
+  "write_controller": 2,
+  "edit_controller": 19,
+  "run_trials": 7,
+  "view_frames": 3,
+  "inspect_episode": 2,
+  "submit": 1
+ },
+ "wall_s": 1254.7,
+ "final_controller": "controller.py"
+}

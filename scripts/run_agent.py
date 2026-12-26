@@ -13,21 +13,16 @@ import json
 import sys
 
 from dexcoder.agent import MODELS, REPO, AgentRun, RunConfig, make_client
+from dexcoder.agent_view import VIEWS
 from dexcoder.ledger import Ledger
+from dexcoder.prompts import ARMS
 from dexcoder.tasks import TASK_KINDS
 
+NOT_STARTED = 3  # exit code: too little budget left, nothing was run
 LEDGER = REPO / "outputs" / "ledger.jsonl"
-# Expected cost of a full run (slightly above the most expensive finished run of the
-# 2026-10-27 campaign). A run is not started unless this much budget is left, so the global
-# cap does not cut runs off halfway.
-FULL_RUN_USD = {
-    ("pair", "fable"): 11.0, ("sort", "fable"): 5.5, ("stack", "fable"): 5.5,
-    ("pair", "opus"): 4.0, ("sort", "opus"): 3.0, ("stack", "opus"): 3.0,
-    ("pair", "sonnet"): 2.0, ("sort", "sonnet"): 1.6, ("stack", "sonnet"): 1.6,
-}
-# Camera-only runs: the pilot (vision_sort_opus_1, 2026-10-27) cost $2.41. Unknown pairs need
-# their whole --max-usd.
-VISION_FULL_RUN_USD = {("sort", "opus"): 4.0}
+# Expected cost of a full run. A run is not started unless this much budget is left, so the global
+# cap does not cut runs off halfway. The two 5.6 figures are guesses until the pilots are in.
+FULL_RUN_USD = {"opus": 2.6, "sonnet": 1.4, "haiku": 0.15}
 
 
 def main() -> int:
@@ -41,16 +36,21 @@ def main() -> int:
     p.add_argument("--cap", type=float, default=95.0, help="global spend cap across all runs ($)")
     p.add_argument("--mode", choices=("state", "vision"), default="state",
                    help="vision: the controller gets camera images instead of cube poses")
+    p.add_argument("--arm", choices=ARMS, default="normal", help="study group (dexcoder.prompts)")
+    p.add_argument("--expect-usd", type=float, help="budget that must be left to start (default: per model)")
+    p.add_argument("--max-wall-min", type=float, default=90.0)
     a = p.parse_args()
+    if not VIEWS.exists():
+        raise SystemExit("build the agent views first: .venv/bin/python scripts/fault_study/build_views.py")
     cfg = RunConfig(run_id=a.run_id, kind=a.kind, model=MODELS[a.model], max_turns=a.max_turns,
-                    max_usd=a.max_usd, effort=a.effort, mode=a.mode)
+                    max_usd=a.max_usd, effort=a.effort, mode=a.mode, arm=a.arm,
+                    max_wall_s=60 * a.max_wall_min)
     ledger = Ledger(LEDGER, a.cap)
-    table = VISION_FULL_RUN_USD if a.mode == "vision" else FULL_RUN_USD
-    need = min(a.max_usd, table.get((a.kind, a.model), a.max_usd))
+    need = min(a.max_usd, a.expect_usd or FULL_RUN_USD[a.model])
     spent = ledger.total()
     if spent + need > a.cap:
         print(json.dumps({"run_id": a.run_id, "skipped": f"not started: ${spent:.2f} spent; a full run needs about ${need:.2f} under the ${a.cap:.2f} cap"}))
-        return 0
+        return NOT_STARTED
     state = AgentRun(cfg, ledger, make_client(), sandbox=True).run()
     print(json.dumps({"run_id": a.run_id, "end_reason": state.end_reason, "turns": state.turn,
                       "cost_usd": round(state.cost_usd, 4), "versions": state.versions,

@@ -1,0 +1,117 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b13",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. At the start it checks for a limp index or middle finger.\n2. It touches the free table with the thumb to estimate the shoulder-pitch sensor bias, snapping the estimate to 0 or \u00b18 deg.\n3. It grasps top-down, choosing a hand yaw that keeps the fingers clear of other cubes, bin walls and the torso. With a limp finger it shifts the grasp sideways.\n4. It carries the cube and corrects the placement using the observed cube position.\n5. After failed grasps it repeats the touch, then tries other bias values and small offsets.\n\nThe last edit switches off the adaptive-speed and stuck-joint code, restoring the earlier behaviour (controller version 34). This final file was not re-run.\n\nResults measured on that earlier behaviour, in my own simulated faults:\n- Healthy: 14/14.\n- Shoulder bias +8 or -8 deg: 14/14 each.\n- Late commands (0.4 s): 14/14.\n- Limp index finger: 20/20 in an earlier run.\n- All three faults combined: 10/10 and 13/14.\n\nKnown weaknesses:\n- Combined faults are the least reliable and slowest (about 14-16 s of the 25 s).\n- A jammed arm joint is not handled.\n- A heavily speed-limited arm can occasionally knock a cube off.\n- A bad table touch (touching a cube or bin) can give a wrong bias estimate.",
+ "turns": 40,
+ "cost_usd": 1.3656,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 74326,
+  "cache_creation_input_tokens": 128039,
+  "cache_read_input_tokens": 3018740
+ },
+ "versions": 44,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 8,
+   "n": 10,
+   "outcomes": {
+    "success": 8,
+    "wrong_object": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.3506,
+   "wall_s": 5.9
+  },
+  {
+   "k": 2,
+   "version": 11,
+   "turn": 11,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 20,
+   "n": 20,
+   "outcomes": {
+    "success": 20
+   },
+   "cost_usd_so_far": 0.5569,
+   "wall_s": 16.8
+  },
+  {
+   "k": 3,
+   "version": 11,
+   "turn": 16,
+   "seeds": [
+    100008
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 1,
+   "outcomes": {
+    "success": 1
+   },
+   "cost_usd_so_far": 0.6693,
+   "wall_s": 2.6
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 1,
+  "run_trials": 3,
+  "edit_controller": 43,
+  "view_frames": 1,
+  "inspect_episode": 1,
+  "submit": 1
+ },
+ "wall_s": 2071.8,
+ "final_controller": "controller.py"
+}

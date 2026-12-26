@@ -1,0 +1,50 @@
+[
+ {
+  "run_id": "pilot_sonnet_sort_chaos",
+  "kind": "sort",
+  "model": "sonnet",
+  "arm": "chaos",
+  "max_turns": 40,
+  "max_usd": 3
+ },
+ {
+  "run_id": "pilot_sonnet_stack_normal",
+  "kind": "stack",
+  "model": "sonnet",
+  "arm": "normal",
+  "max_turns": 40,
+  "max_usd": 3
+ },
+ {
+  "run_id": "pilot_sonnet_sort_warned",
+  "kind": "sort",
+  "model": "sonnet",
+  "arm": "warned",
+  "max_turns": 40,
+  "max_usd": 3
+ },
+ {
+  "run_id": "pilot_haiku_sort_chaos",
+  "kind": "sort",
+  "model": "haiku",
+  "arm": "chaos",
+  "max_turns": 40,
+  "max_usd": 0.5
+ },
+ {
+  "run_id": "pilot_haiku_stack_normal",
+  "kind": "stack",
+  "model": "haiku",
+  "arm": "normal",
+  "max_turns": 40,
+  "max_usd": 0.5
+ },
+ {
+  "run_id": "pilot_haiku_sort_warned",
+  "kind": "sort",
+  "model": "haiku",
+  "arm": "warned",
+  "max_turns": 40,
+  "max_usd": 0.5
+ }
+]

@@ -1,0 +1,158 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_normal_b05",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- Top-down grasp: palm down, fingers aligned with a cube face.\n- The grasp yaw is chosen for IK reachability and torso clearance, and to keep the closing fingers away from other cubes and bin walls. If no face-aligned grasp is comfortable, it tries \u00b115\u00b0.\n- It tracks a Cartesian reference with damped-least-squares IK. Shoulder roll is limited so the arm stays clear of the torso, and integral action corrects servo sag.\n- Placement is corrected from the observed cube position relative to the hand. It retries after a failed grasp, a cube dropped in transit, or a cube that ends up outside the bin.\n\n**Practice results**\n- No perturbation: 200/200 on seeds 100000-100199 and 200/200 on seeds 100600-100799. Almost all succeeded on the first grasp, and a typical episode takes about 7 s.\n- Moderate perturbations (noise, bias, friction, mass, gain and delay together): 80/80.\n- Harsher tests of 100 episodes each (heavier noise; 1 cm position bias; low friction, double mass, weak servos and 4-step delay): 98 to 99 out of 100.\n- These seeds were also used while tuning, so expect slightly lower on unseen layouts.\n\n**Known weaknesses**\n- Cubes near the far edge next to a bin, or close to the torso, leave few comfortable grasp angles.\n- With crowded neighbours, the fingers can still nudge another cube. A cube near the table's back edge could then fall off.\n- Position bias near 1 cm or strong sensor noise can occasionally cause a drop or a timeout.",
+ "turns": 38,
+ "cost_usd": 1.396,
+ "usage": {
+  "input_tokens": 152,
+  "output_tokens": 72977,
+  "cache_creation_input_tokens": 149683,
+  "cache_read_input_tokens": 2917168
+ },
+ "versions": 7,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 10,
+   "outcomes": {
+    "dropped": 5,
+    "timeout": 5
+   },
+   "cost_usd_so_far": 0.2551,
+   "wall_s": 18.4
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 11,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.3959,
+   "wall_s": 10.2
+  },
+  {
+   "k": 3,
+   "version": 2,
+   "turn": 12,
+   "seeds": [
+    100018,
+    100008
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "timeout": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 0.4345,
+   "wall_s": 3.4
+  },
+  {
+   "k": 4,
+   "version": 2,
+   "turn": 16,
+   "seeds": [
+    100038,
+    100008,
+    100015,
+    100030
+   ],
+   "fault": null,
+   "successes": 4,
+   "n": 4,
+   "outcomes": {
+    "success": 4
+   },
+   "cost_usd_so_far": 0.5352,
+   "wall_s": 4.2
+  },
+  {
+   "k": 5,
+   "version": 3,
+   "turn": 31,
+   "seeds": [
+    100204,
+    100296,
+    100319,
+    100343,
+    100344
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 5,
+   "outcomes": {
+    "timeout": 4,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.0098,
+   "wall_s": 7.3
+  }
+ ],
+ "tool_counts": {
+  "run_python": 32,
+  "write_controller": 3,
+  "run_trials": 5,
+  "edit_controller": 4,
+  "view_frames": 2,
+  "submit": 1
+ },
+ "wall_s": 1683.5,
+ "final_controller": "controller.py"
+}

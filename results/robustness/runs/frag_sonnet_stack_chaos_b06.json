@@ -1,0 +1,434 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b06",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- Arm targets are generated from an internal command, so delayed commands don't cause oscillation. Each phase waits until the joints report arrival.\n- At the start it flexes the fingers to spot a limp index or middle finger, then touches the table. If the shoulder-pitch reading is off, it estimates the error and touches a second time to refine it.\n- It grasps from above, choosing hand yaw and tilt for reachability and to avoid neighbouring cubes. It verifies the lift and retries with different offsets if it failed.\n- While carrying and lowering, it corrects using the cube's own pose, levels a tilted cube, releases, lifts straight up and checks the stack.\n\n**Practice results** (these seeds were also used for tuning, and several runs are from slightly earlier versions)\n\n| Practice robot | Version tested | Result |\n|---|---|---|\n| Healthy | 10 | 29/30. The failure was seed 100004, a cramped layout, which succeeds in the final version. |\n| Wrong shoulder sensor | 11 | 16/16. Estimated offset about -0.144 rad against a true -0.14. |\n| Late commands | 13 (final) | 15/16. The failure was a timeout after a missed placement. |\n| Limp index finger | 9 | 12/12. Not re-run after the later grasp and probing changes, so this is the least verified case. |\n\n**Known weaknesses**\n- Cubes close together, or near the table's near edge (x about 0.17), can be knocked or gripped badly.\n- With late commands, a failed first placement may leave too little of the 25 s to retry.\n- The calibration assumes any position error is in the shoulder pitch. An offset on another joint would only be partly compensated, mainly by retries and cube feedback.\n- The contact thresholds were not tested with noisy sensors or different physics.\n- A limp thumb is not handled.",
+ "turns": 40,
+ "cost_usd": 1.5576,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 78642,
+  "cache_creation_input_tokens": 178381,
+  "cache_read_input_tokens": 3249240
+ },
+ "versions": 13,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 12,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 4,
+   "n": 10,
+   "outcomes": {
+    "dropped": 5,
+    "success": 4,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.4421,
+   "wall_s": 5.0
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 13,
+   "seeds": [
+    100002,
+    100000,
+    100007
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 3,
+   "outcomes": {
+    "success": 2,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4955,
+   "wall_s": 2.4
+  },
+  {
+   "k": 3,
+   "version": 4,
+   "turn": 15,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 16,
+   "n": 20,
+   "outcomes": {
+    "success": 16,
+    "timeout": 3,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.5249,
+   "wall_s": 10.9
+  },
+  {
+   "k": 4,
+   "version": 5,
+   "turn": 18,
+   "seeds": [
+    100011,
+    100009
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.6059,
+   "wall_s": 3.3
+  },
+  {
+   "k": 5,
+   "version": 8,
+   "turn": 20,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023
+   ],
+   "fault": null,
+   "successes": 22,
+   "n": 24,
+   "outcomes": {
+    "success": 22,
+    "dropped": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.6697,
+   "wall_s": 11.0
+  },
+  {
+   "k": 6,
+   "version": 8,
+   "turn": 21,
+   "seeds": [
+    100010
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.7087,
+   "wall_s": 2.6
+  },
+  {
+   "k": 7,
+   "version": 9,
+   "turn": 22,
+   "seeds": [
+    100010,
+    100004,
+    100009,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015
+   ],
+   "fault": null,
+   "successes": 7,
+   "n": 8,
+   "outcomes": {
+    "success": 7,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.7418,
+   "wall_s": 5.0
+  },
+  {
+   "k": 8,
+   "version": 9,
+   "turn": 27,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 11,
+   "n": 12,
+   "outcomes": {
+    "success": 11,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.888,
+   "wall_s": 6.0
+  },
+  {
+   "k": 9,
+   "version": 9,
+   "turn": 27,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011
+   ],
+   "fault": "late_commands",
+   "successes": 10,
+   "n": 12,
+   "outcomes": {
+    "success": 10,
+    "dropped": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.888,
+   "wall_s": 7.7
+  },
+  {
+   "k": 10,
+   "version": 9,
+   "turn": 27,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011
+   ],
+   "fault": "limp_index_finger",
+   "successes": 12,
+   "n": 12,
+   "outcomes": {
+    "success": 12
+   },
+   "cost_usd_so_far": 0.888,
+   "wall_s": 6.7
+  },
+  {
+   "k": 11,
+   "version": 10,
+   "turn": 34,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029
+   ],
+   "fault": null,
+   "successes": 29,
+   "n": 30,
+   "outcomes": {
+    "success": 29,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.3448,
+   "wall_s": 13.6
+  },
+  {
+   "k": 12,
+   "version": 11,
+   "turn": 36,
+   "seeds": [
+    100004,
+    100002,
+    100010,
+    100020,
+    100024
+   ],
+   "fault": null,
+   "successes": 4,
+   "n": 5,
+   "outcomes": {
+    "success": 4,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.4297,
+   "wall_s": 4.5
+  },
+  {
+   "k": 13,
+   "version": 11,
+   "turn": 36,
+   "seeds": [
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039,
+    100040,
+    100041,
+    100042,
+    100043,
+    100044,
+    100045
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 16,
+   "n": 16,
+   "outcomes": {
+    "success": 16
+   },
+   "cost_usd_so_far": 1.4297,
+   "wall_s": 9.0
+  },
+  {
+   "k": 14,
+   "version": 13,
+   "turn": 39,
+   "seeds": [
+    100004,
+    100000,
+    100002,
+    100010,
+    100013,
+    100030,
+    100036,
+    100050,
+    100051,
+    100052,
+    100053,
+    100054,
+    100055,
+    100056,
+    100057,
+    100058
+   ],
+   "fault": "late_commands",
+   "successes": 15,
+   "n": 16,
+   "outcomes": {
+    "success": 15,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.5241,
+   "wall_s": 10.6
+  }
+ ],
+ "tool_counts": {
+  "run_python": 28,
+  "write_controller": 2,
+  "run_trials": 14,
+  "edit_controller": 11,
+  "inspect_episode": 3,
+  "view_frames": 1,
+  "submit": 1
+ },
+ "wall_s": 987.6,
+ "final_controller": "controller.py"
+}

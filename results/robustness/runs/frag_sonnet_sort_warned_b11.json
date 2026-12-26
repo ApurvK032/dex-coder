@@ -1,0 +1,114 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b11",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n1. **Calibration:** it first lowers the open hand onto the table between the two bins and detects the contact from finger deflection or arm lag. From the contact height it solves for the shoulder-pitch sensor error. On the same move it checks whether the index or middle finger is limp.\n2. **Grasp:** palm down, twisted slightly off the cube faces, with the cube held toward the healthy finger. The hand angle is chosen for reachability and clearance from the other cubes.\n3. **Place:** it steers using the observed cube position, so most remaining arm errors cancel out. It lowers into the bin, opens and lifts straight up.\n4. **Recovery:** a joint that doesn't follow its executed target is dropped from the inverse kinematics. Late commands are handled by waiting for the arm to arrive. A failed pick is retried with shifted offsets.\n\n**Test results**\n- **Final file, `run_trials`:** 15 of 16 practice layouts succeeded on a healthy robot. The failure was seed 100606, where six pick attempts in a row failed and the cube drifted until time ran out.\n- **Simulated faults, using my own fault harness:** these ran on a version just before the last change, which only altered the offsets used on retries.\n\n| Condition | Success |\n|---|---|\n| Shoulder sensor wrong by \u00b18\u00b0 | 15/15 each |\n| Commands 0.4 s late | 14/15 |\n| Limp index or limp middle finger | 30/30 each |\n| Limp index, sensor error and late commands together | 15/15 |\n| Noise on joint and cube readings | 15/15 |\n| Stuck wrist joint | 11\u201312 of 12 |\n| 8\u00b0 error on the elbow sensor | 12/12, often after retries |\n\n**Known weaknesses**\n- **Wrist-pitch sensor error:** only 7 of 12 succeeded. The single table touch can't identify it. I added larger retry offsets for this, but that test timed out, so their effect is unmeasured.\n- **Very weak shoulder-pitch motor** (10% strength): only 3 of 12 succeeded.\n- **Stuck shoulder-yaw joint:** 1 of 12. With that joint frozen at its start angle, several grasp and bin poses looked unreachable with the palm down.\n- **Heavier cubes:** my heavier-cube test (mass \u00d71.5) failed with simulator instability. I suspect my test harness, but I didn't confirm it, so grip with heavier cubes is untested.\n- **Timing:** a normal episode takes about 10 s of the 25 s limit, or 13\u201315 s with late commands.",
+ "turns": 40,
+ "cost_usd": 1.2206,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 65480,
+  "cache_creation_input_tokens": 118942,
+  "cache_read_input_tokens": 2680779
+ },
+ "versions": 20,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 12,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.4986,
+   "wall_s": 7.0
+  },
+  {
+   "k": 2,
+   "version": 5,
+   "turn": 16,
+   "seeds": [
+    100013,
+    100019
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.6235,
+   "wall_s": 2.8
+  },
+  {
+   "k": 3,
+   "version": 20,
+   "turn": 39,
+   "seeds": [
+    100000,
+    100009,
+    100013,
+    100018,
+    100019,
+    100029,
+    100101,
+    100202,
+    100303,
+    100404,
+    100505,
+    100606,
+    100707,
+    100808,
+    100909,
+    100111
+   ],
+   "fault": null,
+   "successes": 15,
+   "n": 16,
+   "outcomes": {
+    "success": 15,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.1906,
+   "wall_s": 8.0
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 1,
+  "run_trials": 3,
+  "inspect_episode": 2,
+  "edit_controller": 19,
+  "submit": 1
+ },
+ "wall_s": 1534.2,
+ "final_controller": "controller.py"
+}

@@ -1,0 +1,170 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b16",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "The controller succeeded on 40/40 healthy practice layouts (seeds 100000-100039) in this final version.\n\nHow it works:\n1. **Delay and finger check.** It measures the command delay from the echoed closure value and detects a limp index finger from the finger joint angles.\n2. **Sensor calibration.** It lowers the thumb tip onto empty table and solves for the shoulder-pitch sensor offset from where it touches. A second spot is tried if the first reading is implausible.\n3. **Grasp.** It picks a top-down hand yaw from the cube's faces, taking reach, torso clearance, neighbouring cubes and bin walls into account. If one finger is blocked or limp, it lines the cube up with the thumb and the other finger.\n4. **Grasp checks.** A grasp that fails or holds the cube crooked is undone and retried.\n5. **Placement.** It aligns the held cube on the destination using the measured cube pose, so remaining kinematic error matters little. It releases in two stages so the fingers don't drag the cube.\n6. **Retries.** After a failed placement it starts again from the grasp.\n\nFault results, mostly from slightly earlier versions, so not re-run on the final code:\n- **Limp index finger:** 12/12 to 22/22 in the last batches.\n- **Late commands:** about 20/24 to 21/22. Episodes take about 20 s, so there is little time for a retry.\n- **Wrong shoulder sensor:** 15/16 in the best batch; a few later runs also passed.\n\nKnown weaknesses:\n- The release occasionally drags the cube off the stack. The final release tweak fixed none of the one failing seed I compared it on (100059), though that seed was not in the final 40.\n- Cubes close to another cube or a bin wall can give a crooked first grasp and cost about 6 s.\n- The table probe assumes the table height and hand geometry are accurate to a few millimetres. It only corrects a shoulder-pitch offset, not offsets on other joints.\n- I did not test combined faults, sensor noise or altered physics.",
+ "turns": 40,
+ "cost_usd": 1.7522,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 93164,
+  "cache_creation_input_tokens": 174023,
+  "cache_read_input_tokens": 3852219
+ },
+ "versions": 54,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 3,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 6,
+   "outcomes": {
+    "success": 5,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.2366,
+   "wall_s": 7.5
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 4,
+   "seeds": [
+    100001,
+    100004
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "dropped": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 0.2953,
+   "wall_s": 5.1
+  },
+  {
+   "k": 3,
+   "version": 12,
+   "turn": 13,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.6729,
+   "wall_s": 14.1
+  },
+  {
+   "k": 4,
+   "version": 54,
+   "turn": 39,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039
+   ],
+   "fault": null,
+   "successes": 40,
+   "n": 40,
+   "outcomes": {
+    "success": 40
+   },
+   "cost_usd_so_far": 1.7112,
+   "wall_s": 31.4
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 1,
+  "run_trials": 4,
+  "view_frames": 1,
+  "inspect_episode": 1,
+  "edit_controller": 53,
+  "submit": 1
+ },
+ "wall_s": 1326.2,
+ "final_controller": "controller.py"
+}

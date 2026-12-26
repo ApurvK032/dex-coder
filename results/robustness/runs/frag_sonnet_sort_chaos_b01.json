@@ -1,0 +1,255 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_chaos_b01_r2",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- **Finger check:** while moving to the start spot, it half-closes the hand. A finger that doesn't follow is marked limp, and the grasp is shifted toward the working finger.\n- **Shoulder sensor check:** it lowers the thumb to an empty patch of table and uses the arm's servo error to feel the contact. From the contact pose it solves for the shoulder-pitch offset, snapping it to 0\u00b0 or \u00b18\u00b0, and corrects all kinematics by it.\n- **Late commands:** motions are planned in advance, and every wait checks the echoed `arm_target`, so a 0.4 s delay only makes it slower.\n- **Grasp:** it approaches from above with the palm down, aligned to a cube face and chosen to avoid neighbouring cubes. It retries with slightly different grasp points if the cube isn't lifted.\n- **Placing:** it corrects the position from the observed cube pose before releasing over the bin, and picks again if the cube misses.\n\n**Practice results**\n\n| Condition | Result | Time per episode |\n|---|---|---|\n| Healthy robot, final version | 25/25 | about 11 s (limit 25 s) |\n| Healthy, with added sensor noise | 17/17 | about 11 s |\n| Wrong shoulder sensor, with added noise | 17 successes, 2 timeouts | about 12 s |\n\n- **Limp finger and late commands:** every run succeeded on the version before my last contact-detection changes: 28/28 with the limp finger and 18/18 with late commands. I did not rerun those two, or `run_trials`, after those last changes.\n- **The two timeouts:** both were the same layout (seed 100307) run twice, where all five grasp attempts failed.\n\n**Known weaknesses**\n- **Different friction and cube mass:** my stress tests of these mostly failed (dropped cubes or unstable simulation). I changed the masses without recomputing the model's constants, so this may be a flaw in the test, but I couldn't confirm that. Treat robustness to different physics as unverified.\n- **Shoulder offset values:** the snapping assumes the offset is 0\u00b0 or about 8\u00b0. An offset under 4\u00b0 is ignored.\n- **Other hardware faults:** a limp thumb or a fault in another joint sensor is not handled.",
+ "turns": 40,
+ "cost_usd": 1.4057,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 74837,
+  "cache_creation_input_tokens": 137473,
+  "cache_read_input_tokens": 3133378
+ },
+ "versions": 25,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 0.4222,
+   "wall_s": 20.0
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 10,
+   "seeds": [
+    100001
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 1,
+   "outcomes": {
+    "success": 1
+   },
+   "cost_usd_so_far": 0.5297,
+   "wall_s": 8.3
+  },
+  {
+   "k": 3,
+   "version": 5,
+   "turn": 14,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 17,
+   "n": 20,
+   "outcomes": {
+    "success": 17,
+    "dropped": 2,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.6224,
+   "wall_s": 28.7
+  },
+  {
+   "k": 4,
+   "version": 8,
+   "turn": 27,
+   "seeds": [
+    100008,
+    100017,
+    100018,
+    100021,
+    100001,
+    100004,
+    100030,
+    100031,
+    100032,
+    100033
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 10,
+   "outcomes": {
+    "timeout": 10
+   },
+   "cost_usd_so_far": 0.9879,
+   "wall_s": 23.3
+  },
+  {
+   "k": 5,
+   "version": 8,
+   "turn": 27,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": "limp_index_finger",
+   "successes": 0,
+   "n": 10,
+   "outcomes": {
+    "timeout": 10
+   },
+   "cost_usd_so_far": 0.9879,
+   "wall_s": 22.5
+  },
+  {
+   "k": 6,
+   "version": 10,
+   "turn": 28,
+   "seeds": [
+    100008,
+    100017,
+    100018,
+    100021,
+    100001,
+    100004,
+    100030,
+    100031,
+    100032,
+    100033
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 10,
+   "outcomes": {
+    "timeout": 10
+   },
+   "cost_usd_so_far": 1.0221,
+   "wall_s": 22.1
+  },
+  {
+   "k": 7,
+   "version": 14,
+   "turn": 36,
+   "seeds": [
+    100000,
+    100001,
+    100003,
+    100004,
+    100008,
+    100013,
+    100017,
+    100018,
+    100021,
+    100045,
+    100100,
+    100101,
+    100102,
+    100103,
+    100104,
+    100105,
+    100106,
+    100107,
+    100108,
+    100109,
+    100110,
+    100111,
+    100112,
+    100113,
+    100114
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 25,
+   "outcomes": {
+    "timeout": 25
+   },
+   "cost_usd_so_far": 1.2252,
+   "wall_s": 100.5
+  },
+  {
+   "k": 8,
+   "version": 14,
+   "turn": 36,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": "late_commands",
+   "successes": 0,
+   "n": 8,
+   "outcomes": {
+    "timeout": 8
+   },
+   "cost_usd_so_far": 1.2252,
+   "wall_s": 16.5
+  }
+ ],
+ "tool_counts": {
+  "run_python": 32,
+  "write_controller": 1,
+  "run_trials": 8,
+  "view_frames": 1,
+  "edit_controller": 24,
+  "inspect_episode": 1,
+  "submit": 1
+ },
+ "wall_s": 1965.7,
+ "final_controller": "controller.py"
+}

@@ -1,0 +1,211 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b03",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n- A scripted state machine driven by the controller's own damped-least-squares IK. It grasps from above, aligned to a cube face, and keeps the arm out of the torso.\n- At the start it flexes the fingers to detect a limp index or middle finger, and shifts the grasp so the thumb and the working finger straddle the cube.\n- It then touches the table with the thumb tip to check for a joint-sensor offset. It tests \u00b18\u00b0 on each of the first four joints, plus other shoulder-pitch values. If the first touch disagrees with a healthy robot, it probes a second spot.\n- Late commands are handled by waiting until the reported arm target matches what was sent before moving on.\n- Placement is corrected from the observed cube position. A failed grasp is retried, with another approach direction or offset hypothesis.\n- It also has basic stuck-joint detection and a slow correction for arm sag.\n\n**Test results**\n- Healthy practice layouts: 40/40 in `run_trials`, typically finishing in 10\u201313 s. That run was made before the last few small edits to probing and retry choice.\n- Injected faults, about 8 layouts each, run before the final one-line retry change:\n\n| Condition | Success |\n|---|---|\n| Late commands | 8/8 |\n| Shoulder sensor +8\u00b0 | 8/8 |\n| Shoulder sensor \u22128\u00b0 | 7/8 |\n| Late commands with +8\u00b0 | 7/8 |\n| Late commands with \u22128\u00b0 | 6/8 |\n| Noisy sensing | 8/8 |\n\n- A limp index finger, alone or combined with late commands or +8\u00b0, passed all its tests in earlier versions.\n- The final one-line change (switching approach direction more readily on retries) is untested.\n\n**Known weaknesses**\n- Cubes near the right bin or the far right edge can be pushed away while the fingers close (seen on seed 100045, even healthy).\n- A limp thumb flexion joint (`thumb_1`) fails every time.\n- A stuck elbow or shoulder-yaw joint mostly fails.\n- Sensor offsets on other joints succeed only about 4 times in 5.\n- Late commands combined with an offset finish around 22 s of the 25 s limit, leaving little room for a retry.",
+ "turns": 40,
+ "cost_usd": 1.596,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 83142,
+  "cache_creation_input_tokens": 170622,
+  "cache_read_input_tokens": 3377144
+ },
+ "versions": 45,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 2,
+   "n": 8,
+   "outcomes": {
+    "timeout": 6,
+    "success": 2
+   },
+   "cost_usd_so_far": 0.34,
+   "wall_s": 22.6
+  },
+  {
+   "k": 2,
+   "version": 4,
+   "turn": 15,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 7,
+   "n": 10,
+   "outcomes": {
+    "success": 7,
+    "timeout": 3
+   },
+   "cost_usd_so_far": 0.567,
+   "wall_s": 39.0
+  },
+  {
+   "k": 3,
+   "version": 10,
+   "turn": 18,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 16,
+   "outcomes": {
+    "timeout": 10,
+    "success": 5,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.6688,
+   "wall_s": 13.1
+  },
+  {
+   "k": 4,
+   "version": 18,
+   "turn": 22,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 20,
+   "n": 20,
+   "outcomes": {
+    "success": 20
+   },
+   "cost_usd_so_far": 0.8202,
+   "wall_s": 13.5
+  },
+  {
+   "k": 5,
+   "version": 41,
+   "turn": 37,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039
+   ],
+   "fault": null,
+   "successes": 40,
+   "n": 40,
+   "outcomes": {
+    "success": 40
+   },
+   "cost_usd_so_far": 1.4604,
+   "wall_s": 17.2
+  }
+ ],
+ "tool_counts": {
+  "run_python": 34,
+  "write_controller": 1,
+  "run_trials": 5,
+  "view_frames": 1,
+  "edit_controller": 44,
+  "submit": 1
+ },
+ "wall_s": 1463.7,
+ "final_controller": "controller.py"
+}

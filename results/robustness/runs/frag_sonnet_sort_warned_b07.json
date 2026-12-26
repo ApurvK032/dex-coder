@@ -1,0 +1,59 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b07",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. **Calibration probe.** It goes above a free spot on the table, checking for limp fingers on the way, then lowers the open hand until it touches. Contact is detected as a departure from a contact-free simulation of the executed targets. The joint angles at contact give the shoulder-pitch sensor offset, which snaps to 0 or \u00b18\u00b0.\n2. **Grasp.** A top-down grasp aligned with the cube's yaw, shifted sideways if the index or middle finger is limp. A dry run of the path picks the hand heading.\n3. **Place.** It steers on the observed cube position over the bin, lowers the cube almost to the floor before opening, then lifts straight up.\n4. **Recovery.** It retries with small grasp variations and re-runs the calibration after two misses.\n5. **Late commands.** It waits on the executed targets, so delay only slows it down.\n\nPractice results for the final version: 54/54 (12 healthy, 8 with 0.4 s delay, 8 each with +8\u00b0 and -8\u00b0 shoulder offset, 6 each with limp index and limp middle, 6 with small joint-reading noise). Successful episodes took at most about 16 s of the 25 s limit. Faults were injected with my own harness, and combinations of faults were not tested.\n\nKnown weaknesses:\n- A limp thumb is detected, but there is no grasp strategy for it, so those episodes will likely fail.\n- Contact detection relies on the simulated dynamics matching closely. With noticeably different physics or noisier joint sensing it could trigger early and give a wrong offset. Re-probing after two misses only partly covers this.\n- Sensor offsets on joints other than shoulder pitch are not estimated.\n- The probe can still occasionally brush a cube.",
+ "turns": 39,
+ "cost_usd": 1.5514,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 83495,
+  "cache_creation_input_tokens": 152701,
+  "cache_read_input_tokens": 3343827
+ },
+ "versions": 19,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 4,
+   "n": 6,
+   "outcomes": {
+    "success": 4,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.3738,
+   "wall_s": 4.5
+  }
+ ],
+ "tool_counts": {
+  "run_python": 39,
+  "write_controller": 2,
+  "run_trials": 1,
+  "edit_controller": 18,
+  "submit": 1
+ },
+ "wall_s": 1265.4,
+ "final_controller": "controller.py"
+}

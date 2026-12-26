@@ -1,0 +1,125 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b04",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**What it does**\n1. **Calibration:** lowers the open thumb tip onto a clear spot on the table and detects contact from the arm falling behind its command. From this it solves for a shoulder-pitch sensor offset, snapping to 0 or \u00b18\u00b0. During the approach it also curls the fingers to detect a limp index or middle finger.\n2. **Grasp:** top-down grasp aligned with a cube face, with the hand heading chosen to avoid bins and neighbouring cubes. It shifts the grip if a finger is limp, and retries if the lift fails or the cube comes up badly tilted.\n3. **Placement:** picks a hand heading that can reach the destination, then corrects position and tilt from the observed cube pose and sets it down. It opens the hand in one step and retries if the cube is not stacked.\n4. **Late commands:** it measures the action delay and waits for it before each measurement.\n\n**Practice results** (earlier versions; the last few small safeguards were only spot-checked)\n\n| Robot | Success |\n|---|---|\n| Healthy, unseen seeds 100060-100099 plus four previously failing ones | 39/44 (about 89%) |\n| Limp index finger | 13/13 |\n| Wrong shoulder sensor | 36/40 |\n| Late commands | 14/14, then 9/10 on the final version |\n\n**Known weaknesses**\n- **Lopsided grips:** sometimes only one finger and the thumb catch the cube, which can then swing, drop, or cost a retry.\n- **Failed placements:** if the first placement fails, the retry can run past the 25 s limit.\n- **Other faults:** the calibration assumes any position error comes from the shoulder-pitch sensor. A wrong sensor on another joint would only be partly corrected during placement, not during the grasp.\n- **Noisy sensing:** contact detection has only been tested without sensor noise, so noise could cause false table contacts.\n- **Limp thumb:** this is not handled.\n",
+ "turns": 40,
+ "cost_usd": 1.6563,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 93875,
+  "cache_creation_input_tokens": 152552,
+  "cache_read_input_tokens": 3358469
+ },
+ "versions": 54,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 8,
+   "outcomes": {
+    "success": 6,
+    "dropped": 1,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.4193,
+   "wall_s": 7.3
+  },
+  {
+   "k": 2,
+   "version": 12,
+   "turn": 13,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 14,
+   "n": 20,
+   "outcomes": {
+    "success": 14,
+    "timeout": 4,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.6394,
+   "wall_s": 13.4
+  },
+  {
+   "k": 3,
+   "version": 54,
+   "turn": 39,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": "late_commands",
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 1.6224,
+   "wall_s": 18.7
+  }
+ ],
+ "tool_counts": {
+  "run_python": 37,
+  "write_controller": 1,
+  "run_trials": 3,
+  "edit_controller": 53,
+  "submit": 1
+ },
+ "wall_s": 1646.6,
+ "final_controller": "controller.py"
+}

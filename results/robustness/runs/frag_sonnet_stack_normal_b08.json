@@ -1,0 +1,139 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_normal_b08",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**Results in my own simulation tests with the final controller:**\n- Clean conditions: 63 of 64 layouts succeeded (seeds 100000\u2013100063).\n- Perturbed conditions: 120 of 128 succeeded (94%, seeds 100200\u2013100327). I changed friction, cube mass and servo gains, added 0\u20132 steps of action delay, and added noise and bias to sensing. These ranges are my own guess at the hidden test conditions.\n\n**How it works:**\n- **Grasp:** palm-down pinch across two opposite cube faces, slightly below the cube's center. It picks the face direction and a hand roll about the pinch axis to suit reachability, neighbouring cubes and the placement pose. It checks for the arm hitting the torso.\n- **Motion:** its own inverse kinematics with a small integral correction for servo error.\n- **Placement:** it rotates the cube level during transport, then lowers it while steering on the measured cube position.\n- **Release and recovery:** it opens while backing away, and retries from the current cube positions if a grasp, carry or stack fails.\n\n**Known weaknesses:**\n- **Far-left placements** (cube near y = -0.11): the upper arm can press on the torso, or the thumb can rest on the lower cube. Retries then tend to get stuck; this was the one clean failure (seed 100053).\n- **Perturbed failures:** most of the 8 ended with a cube pushed off the table (\"dropped\"), the rest timed out. In earlier traces, causes included the cube slipping or rotating in the grip and release dragging it.\n- **Practice-seed risk:** grasp height and the other settings were tuned in simulation on practice seeds, so real-world-like conditions may score lower than these figures.",
+ "turns": 39,
+ "cost_usd": 1.2589,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 66164,
+  "cache_creation_input_tokens": 127538,
+  "cache_read_input_tokens": 2781046
+ },
+ "versions": 29,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 10,
+   "outcomes": {
+    "success": 6,
+    "timeout": 3,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.2025,
+   "wall_s": 12.3
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 14,
+   "n": 20,
+   "outcomes": {
+    "success": 14,
+    "timeout": 3,
+    "dropped": 3
+   },
+   "cost_usd_so_far": 0.3565,
+   "wall_s": 17.0
+  },
+  {
+   "k": 3,
+   "version": 2,
+   "turn": 10,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 15,
+   "n": 20,
+   "outcomes": {
+    "success": 15,
+    "timeout": 4,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4533,
+   "wall_s": 13.3
+  }
+ ],
+ "tool_counts": {
+  "run_python": 34,
+  "write_controller": 2,
+  "run_trials": 3,
+  "inspect_episode": 2,
+  "edit_controller": 27,
+  "submit": 1
+ },
+ "wall_s": 1602.6,
+ "final_controller": "controller.py"
+}

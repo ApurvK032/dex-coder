@@ -18,8 +18,9 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from dexcoder import trials as T
+from dexcoder.agent_view import view_binds
 from dexcoder.ledger import Ledger
-from dexcoder.prompts import KICKOFF, system_prompt, tools_for
+from dexcoder.prompts import FAULT_PARAMETER, KICKOFF, system_prompt, tools_for
 from dexcoder.sandbox import check_sandbox, sandboxed_command
 from dexcoder.tasks import PRACTICE_SEEDS, TIME_LIMIT_S
 
@@ -28,11 +29,13 @@ RUNS_DIR = REPO / "outputs" / "runs"
 STOP_FILE = REPO / "outputs" / "STOP"
 KEY_FILE = Path.home() / ".config" / "dexcoder" / "anthropic_api_key"
 
-MODELS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "fable": "claude-fable-5-1"}
-MAX_TOKENS = 32000
+MODELS = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}
+MAX_TOKENS = 64000  # thinking counts toward it
 # Worst case for one more call, kept free under the global cap before each call.
-CALL_RESERVE_USD = {"claude-fable-5-1": 2.5, "claude-opus-5-5": 1.0, "claude-sonnet-5-5": 0.5}
+CALL_RESERVE_USD = {"claude-opus-5-6": 1.5, "claude-sonnet-5-6": 0.75, "claude-haiku-5-5": 0.05}
 MAX_CODE_CHARS = 80_000
+# Endings that say nothing about the agent. Such a run is void: it is repeated, never scored.
+VOID_ENDINGS = ("harness error", "stopped by outputs/STOP", "global budget reached", "wall-clock limit")
 PYTHON_OUTPUT_CHARS = 10_000
 
 
@@ -47,6 +50,11 @@ class RunConfig:
     max_wall_s: float = 3 * 3600
     workers: int = 4
     mode: str = "state"  # "vision": camera-only (dexcoder.vision)
+    arm: str = "normal"  # study group: "normal", "warned" or "chaos" (dexcoder.prompts)
+
+    @property
+    def view(self) -> str:
+        return "chaos" if self.arm == "chaos" else "plain"
 
 
 @dataclass
@@ -84,8 +92,8 @@ class AgentRun:
         self.dir.mkdir(parents=True)
         self.controller = self.dir / "controller.py"
         self.state = RunState()
-        self.system = system_prompt(cfg.kind, cfg.max_turns, cfg.max_usd, TIME_LIMIT_S[cfg.kind], cfg.mode)
-        self.tools = tools_for(cfg.mode)
+        self.system = system_prompt(cfg.kind, cfg.max_turns, cfg.max_usd, TIME_LIMIT_S[cfg.kind], cfg.mode, cfg.arm)
+        self.tools = tools_for(cfg.mode, cfg.arm)
         self.latest_trials: Path | None = None
         self.latest_seeds: list[int] = []
         (self.dir / "config.json").write_text(json.dumps(asdict(cfg), indent=1))
@@ -137,6 +145,9 @@ class AgentRun:
                 messages.append({"role": "user", "content": [*results, footer]})
         except Exception as err:  # noqa: BLE001 - record and end the run, never crash the campaign
             self.state.end_reason = f"harness error: {type(err).__name__}: {err}"
+            if "credit balance" in str(err).lower() or type(err).__name__ in ("AuthenticationError", "PermissionDeniedError"):
+                STOP_FILE.parent.mkdir(parents=True, exist_ok=True)
+                STOP_FILE.write_text(f"{self.cfg.run_id}: {err}\n")  # every other run would fail too
             (self.dir / "harness_error.txt").write_text(traceback.format_exc())
         self._finish()
         return self.state
@@ -177,6 +188,9 @@ class AgentRun:
                     time.sleep(30 * (attempt + 1))
                     continue
                 raise
+        served = getattr(response, "model", None) or self.cfg.model
+        if served != self.cfg.model:
+            raise RuntimeError(f"asked for {self.cfg.model}, got {served}")
         usage = {k: int(getattr(response.usage, k, 0) or 0) for k in self.state.usage}
         cost = self.ledger.record(self.cfg.run_id, self.cfg.model, usage, getattr(response, "_request_id", None), note=f"turn {self.state.turn}")
         self.state.cost_usd += cost
@@ -236,7 +250,10 @@ class AgentRun:
             raise ValueError(f"old_str must occur exactly once in controller.py; it occurs {n} times")
         return self._save_controller(code.replace(old_str, new_str))
 
-    def _tool_run_trials(self, num_episodes: int = 10, seeds: list[int] | None = None) -> str:
+    def _tool_run_trials(self, num_episodes: int = 10, seeds: list[int] | None = None,
+                         fault: str | None = None) -> str:
+        if fault is not None and (self.cfg.arm != "chaos" or fault not in FAULT_PARAMETER["enum"]):
+            raise ValueError(f"unknown fault {fault!r}")
         if not self.controller.exists():
             raise FileNotFoundError("controller.py does not exist yet")
         if seeds:
@@ -252,16 +269,19 @@ class AgentRun:
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(self.controller, snapshot)
         start = time.time()
-        episodes = T.run_trials(str(snapshot), self.cfg.kind, "nominal", seeds, out, workers=self.cfg.workers,
-                                sandbox=self.sandbox, mode=self.cfg.mode)
+        episodes = T.run_trials(str(snapshot), self.cfg.kind, f"fault:{fault}" if fault else "nominal",
+                                seeds, out, workers=self.cfg.workers, sandbox=self.sandbox, mode=self.cfg.mode,
+                                view=self.cfg.view if self.cfg.mode == "state" else None)
+        if self.latest_trials is not None:
+            _drop_trajectories(self.latest_trials)  # only the latest trials can be inspected
         self.latest_trials, self.latest_seeds = out, seeds
         self.state.trials.append({
-            "k": k, "version": self.state.versions, "turn": self.state.turn, "seeds": seeds,
+            "k": k, "version": self.state.versions, "turn": self.state.turn, "seeds": seeds, "fault": fault,
             "successes": sum(e.outcome == "success" for e in episodes), "n": len(episodes),
             "outcomes": T.outcome_counts(episodes), "cost_usd_so_far": round(self.state.cost_usd, 4),
             "wall_s": round(time.time() - start, 1),
         })
-        return T.summarize_for_agent(episodes)
+        return (f"Practice robot with fault: {fault}.\n" if fault else "") + T.summarize_for_agent(episodes)
 
     def _require_latest(self, seed: int) -> Path:
         if self.latest_trials is None:
@@ -320,7 +340,7 @@ class AgentRun:
         # the sandbox is what confines the script.
         cmd = [str(REPO / ".venv/bin/python"), "-E", "-s", str(script)]
         if self.sandbox:
-            cmd = sandboxed_command(cmd, writable=[scratch])
+            cmd = sandboxed_command(cmd, writable=[scratch], binds=view_binds(self.cfg.view) if self.cfg.mode == "state" else None)
         env = {"PATH": "/usr/bin:/bin", "OMP_NUM_THREADS": "1", "HOME": "/tmp", "MUJOCO_GL": "disable"}
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env, cwd=scratch)
@@ -383,4 +403,19 @@ class AgentRun:
             "wall_s": round(time.time() - st.started, 1),
             "final_controller": "controller.py" if self.controller.exists() else None,
         }
+        if self.latest_trials is not None:
+            _drop_trajectories(self.latest_trials)
         (self.dir / "run.json").write_text(json.dumps(summary, indent=1))
+
+
+def finished(run_id: str) -> dict | None:
+    """The summary of a run that ended by itself; None if it is missing, cut off or void."""
+    path = RUNS_DIR / run_id / "run.json"
+    summary = json.loads(path.read_text()) if path.exists() else None
+    return None if summary is None or str(summary["end_reason"]).startswith(VOID_ENDINGS) else summary
+
+
+def _drop_trajectories(trial_dir: Path) -> None:
+    """Replayed trajectories are large and can be recomputed from the saved controller."""
+    for f in [*trial_dir.glob("traj_*.npz"), *trial_dir.glob("worker_*.npz")]:
+        f.unlink()

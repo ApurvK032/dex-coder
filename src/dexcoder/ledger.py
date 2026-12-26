@@ -1,6 +1,6 @@
 """Every API call's tokens and cost, shared by parallel runs through a locked JSONL file.
 
-Costs use list prices (2026-10-06, $ per million tokens). Cache writes cost 1.25x input (5-minute
+Costs use list prices (checked 2026-12-24, $ per million tokens). Cache writes cost 1.25x input (5-minute
 TTL); cache reads use each model's cache-read price. The Anthropic Console spend limit on the
 workspace is the hard backstop; this ledger is what stops runs before it.
 """
@@ -14,15 +14,23 @@ from pathlib import Path
 PRICES = {  # input, output, cache read
     "claude-fable-5-1": (10.0, 50.0, 0.25),
     "claude-opus-5-5": (4.0, 20.0, 0.20),
-    "claude-sonnet-5-5": (2.0, 10.0, 0.20),
+    "claude-opus-5-6": (4.0, 20.0, 0.20),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10),
+    "claude-sonnet-5-6": (2.0, 10.0, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
 CACHE_WRITE_FACTOR = 1.25
+# Haiku 5.5 costs five times as much for prompts above 100,000 tokens.
+LONG_PROMPT = {"claude-haiku-5-5": (100_000, 5.0)}
 
 
 def call_cost(model: str, usage: dict) -> float:
     p_in, p_out, p_read = PRICES[model]
-    return (
+    limit, factor = LONG_PROMPT.get(model, (float("inf"), 1.0))
+    prompt = sum(usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    if prompt <= limit:
+        factor = 1.0
+    return factor * (
         usage.get("input_tokens", 0) * p_in
         + usage.get("cache_creation_input_tokens", 0) * p_in * CACHE_WRITE_FACTOR
         + usage.get("cache_read_input_tokens", 0) * p_read

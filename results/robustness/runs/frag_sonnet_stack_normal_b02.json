@@ -1,0 +1,202 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_normal_b02",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "normal"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works** (top-down pick and place with a state machine):\n- **Planning:** the grasp heading is chosen from the headings aligned with the cube's faces, with small offsets. Each candidate is checked by running inverse kinematics along the actual path and testing for collisions with the torso, bins and other cubes. The finger pre-shape, and a higher grasp when hemmed in, are options too. The placing heading is chosen the same way.\n- **Execution:** approach, descend, close, lift, transport, lower, release, retreat. Lowering is steered by the measured position of the held cube.\n- **Release:** the hand opens only far enough to clear the cube, rises, then opens fully.\n- **Recovery:** it re-plans if a cube moves, the grasp fails, the arm can't follow its target, or the stack doesn't count.\n\n**Practice results with the final code** (my own test harness):\n\n| Condition | Success |\n|---|---|\n| Unperturbed layouts (seeds 100300\u2013100443) | 144/144 |\n| Changed friction, cube mass and arm gains, plus 2-step action delay | 64/64 |\n| Cube position noise (4 mm) and per-cube bias (5 mm) | 62/64 |\n\nThe mean time to success was about 6\u20137 s of the 25 s limit.\n\n**Known weaknesses** (the first two were seen with earlier versions and not re-tested on the final one):\n- **Stale cube readings:** a 3-step (120 ms) delay in cube observations caused some drops and timeouts, roughly 8 in 96.\n- **Cube against a bin wall:** if a cube falls there after a failed placement, the controller may not manage to regrasp it before time runs out.\n- **Tilt in the grip:** the fingers hold the cube with only the thumb squeezing hard, so it can creep or tilt. Lowering the grasp height cut this sharply but did not remove it.",
+ "turns": 39,
+ "cost_usd": 1.4226,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 76995,
+  "cache_creation_input_tokens": 139829,
+  "cache_read_input_tokens": 3027395
+ },
+ "versions": 29,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 14,
+   "n": 20,
+   "outcomes": {
+    "success": 14,
+    "timeout": 4,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.2205,
+   "wall_s": 10.2
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 7,
+   "seeds": [
+    100003,
+    100006,
+    100010,
+    100013,
+    100017
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 5,
+   "outcomes": {
+    "timeout": 3,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.2492,
+   "wall_s": 6.0
+  },
+  {
+   "k": 3,
+   "version": 3,
+   "turn": 13,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4869,
+   "wall_s": 25.4
+  },
+  {
+   "k": 4,
+   "version": 6,
+   "turn": 19,
+   "seeds": [
+    100043,
+    100052,
+    100002,
+    100013,
+    100036
+   ],
+   "fault": null,
+   "successes": 3,
+   "n": 5,
+   "outcomes": {
+    "success": 3,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.6638,
+   "wall_s": 21.9
+  },
+  {
+   "k": 5,
+   "version": 21,
+   "turn": 27,
+   "seeds": [
+    100276
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.0212,
+   "wall_s": 17.9
+  },
+  {
+   "k": 6,
+   "version": 21,
+   "turn": 28,
+   "seeds": [
+    100276
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.0387,
+   "wall_s": 15.1
+  },
+  {
+   "k": 7,
+   "version": 26,
+   "turn": 30,
+   "seeds": [
+    100252,
+    100276
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 1.1392,
+   "wall_s": 7.3
+  }
+ ],
+ "tool_counts": {
+  "run_python": 32,
+  "write_controller": 2,
+  "run_trials": 7,
+  "edit_controller": 27,
+  "view_frames": 1,
+  "submit": 1
+ },
+ "wall_s": 1596.6,
+ "final_controller": "controller.py"
+}

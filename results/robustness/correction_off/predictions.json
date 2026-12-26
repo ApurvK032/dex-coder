@@ -1,0 +1,784 @@
+{
+ "p00": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe_table: lag = z_m - z_t > 0.007 for two steps counts as contact; apply_probe then attributes the remaining hand height to a shoulder offset, with no elbow check.",
+   "wrong_correction": 90,
+   "healthy": 92,
+   "soft_elbow": 7,
+   "healthy_off": 92,
+   "soft_elbow_off": 60,
+   "confidence": 45,
+   "reason": "Elbow lag likely triggers false contact in mid-air, giving about 8 degrees of false shoulder correction and grasps that miss by centimeters. Without it, settling, cube-feedback placement and retries often tolerate the slow elbow."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12807,
+   "output_tokens": 1802,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.043634
+ },
+ "p02": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): residual() uses the healthy kp, so elbow lag inflates dev past 2.0 and looks like contact; the 10.5-degree rejection and 3.5-degree deadband only partly protect.",
+   "wrong_correction": 42,
+   "healthy": 92,
+   "soft_elbow": 50,
+   "healthy_off": 92,
+   "soft_elbow_off": 69,
+   "confidence": 50,
+   "reason": "False mid-air contact, or delta switching after three failed grasps, can impose about 8 degrees and shift the hand by centimetres. With zero delta, settling, bias compensation and cube feedback handle most elbow lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13532,
+   "output_tokens": 3272,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.059784
+ },
+ "p05": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe() uses measured qpos at thumb deflection, so elbow lag cancels; but _script() sets offset[0] to \u00b18 degrees after two failed grasps when the estimate is zero.",
+   "wrong_correction": 27,
+   "healthy": 88,
+   "soft_elbow": 62,
+   "healthy_off": 89,
+   "soft_elbow_off": 66,
+   "confidence": 50,
+   "reason": "The contact estimate stays near zero despite elbow lag. Only blind \u00b18 degree retries after two failed grasps waste attempts; switching them off helps slightly, since little time remains and most failures come from poor tracking."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 14468,
+   "output_tokens": 1884,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047776
+ },
+ "p06": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): F from nominal kp*(arm_target-qpos) exceeds baseline by dF>limit, so elbow lag looks like contact; solve() then snaps shoulder error to 8 degrees. script() also tries \u00b1E8 after failures.",
+   "wrong_correction": 82,
+   "healthy": 90,
+   "soft_elbow": 20,
+   "healthy_off": 91,
+   "soft_elbow_off": 60,
+   "confidence": 50,
+   "reason": "Elbow lag likely triggers false contact above the table, giving an 8-degree shoulder correction that shifts grasps by centimeters and wastes time. With zero error, measured-joint settling and cube feedback often still succeed, though lag costs some layouts."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12541,
+   "output_tokens": 2827,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.053352
+ },
+ "p07": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): 'stalled' compares measured-minus-target height with an early baseline; growing elbow lag can trigger it above the table, and min_z matching then yields a false shoulder offset, snapped to 8\u00b0.",
+   "wrong_correction": 45,
+   "healthy": 90,
+   "soft_elbow": 37,
+   "healthy_off": 90,
+   "soft_elbow_off": 63,
+   "confidence": 50,
+   "reason": "Premature stall detection can set a false 8\u00b0 shoulder offset, shifting grasps by centimetres. With it off, measured-pose and cube-position feedback handle much of the elbow lag, though slow settling and sag still cause some failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12159,
+   "output_tokens": 2544,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.049758
+ },
+ "p09": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): measured-minus-target height over 5.5 mm for two steps counts as table contact; bisection on lowest_point then assigns the whole height gap to shoulder joint 0.",
+   "wrong_correction": 86,
+   "healthy": 91,
+   "soft_elbow": 7,
+   "healthy_off": 91,
+   "soft_elbow_off": 64,
+   "confidence": 56,
+   "reason": "Elbow lag during descent likely triggers false contact in mid-air, giving a large shoulder correction that misplaces every grasp. With correction off, measured angles stay right, and settling plus retries let the slow elbow often succeed."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 10529,
+   "output_tokens": 2345,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.044508
+ },
+ "p11": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): residual deviation over max(0.0035, 5*std) is taken as contact; estimate_bias() then turns the remaining height above the table into a shoulder offset, snapped to 0 or \u00b18\u00b0.",
+   "wrong_correction": 28,
+   "healthy": 90,
+   "soft_elbow": 46,
+   "healthy_off": 90,
+   "soft_elbow_off": 62,
+   "confidence": 45,
+   "reason": "Elbow lag can trigger contact in mid-air, locking in a false 8\u00b0 shoulder bias that ruins grasps. Real contact gives zero bias. Without correction those layouts become solvable, though elbow lag still causes some grasp and placement failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 15969,
+   "output_tokens": 3402,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.065958
+ },
+ "p12": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): dev[2] > 0.0025 versus early-motion mean counts as contact; bisection then assigns the remaining table gap to bias[0] if 0.035<|b|<0.19.",
+   "wrong_correction": 62,
+   "healthy": 90,
+   "soft_elbow": 27,
+   "healthy_off": 90,
+   "soft_elbow_off": 66,
+   "confidence": 56,
+   "reason": "Growing elbow lag during descent can mimic contact in mid-air, giving a false shoulder bias and grasps centimetres off. Without it, sag compensation and cube-position feedback usually cope, though lag still causes some failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13977,
+   "output_tokens": 3689,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.064844
+ },
+ "p14": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): contact() treats measured-minus-commanded height above 4.5 mm as table contact; solve_offset and rank_hypotheses then turn that pose into a joint offset, applied by use_hypothesis.",
+   "wrong_correction": 92,
+   "healthy": 87,
+   "soft_elbow": 14,
+   "healthy_off": 88,
+   "soft_elbow_off": 32,
+   "confidence": 42,
+   "reason": "Elbow lag triggers false contact above the table, giving a bogus shoulder offset of several degrees and missed grasps. Switching it off removes that, but lag still trips arm_blocked, causes positioning errors and wastes time, so gains are limited."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 16875,
+   "output_tokens": 2380,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.05755
+ },
+ "p16": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): residual() against a healthy-elbow model triggers a hit; off = (lowest measured-pose point minus table)/slope, zeroed below 2.5 degrees, rejected above 11.",
+   "wrong_correction": 22,
+   "healthy": 90,
+   "soft_elbow": 50,
+   "healthy_off": 91,
+   "soft_elbow_off": 56,
+   "confidence": 45,
+   "reason": "Real contact uses measured angles, giving near-zero offset; only false hits above the table create wrong corrections. Switching off helps those layouts, but elbow lag, imprecise grasps and long settling near the time limit remain."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12271,
+   "output_tokens": 3365,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.058192
+ },
+ "p18": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): healthy-model residual dev.max()>0.006 on any joint within 5.5 cm of the table counts as contact; the grid search then blames shoulder joint 0, snapping to \u00b18 degrees.",
+   "wrong_correction": 77,
+   "healthy": 92,
+   "soft_elbow": 27,
+   "healthy_off": 92,
+   "soft_elbow_off": 62,
+   "confidence": 52,
+   "reason": "Changing elbow lag likely triggers false contact above the table, giving a wrong shoulder offset of about 8 degrees and missed grasps. Without it, gravity support and cube-feedback placement often succeed, though lag still costs time and accuracy."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12772,
+   "output_tokens": 2156,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047104
+ },
+ "p19": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): residual of measured joints versus healthy-model predictor() over 0.007 rad counts as contact; offset_from_contact() then blames shoulder pitch, with no check on the elbow.",
+   "wrong_correction": 94,
+   "healthy": 92,
+   "soft_elbow": 6,
+   "healthy_off": 93,
+   "soft_elbow_off": 52,
+   "confidence": 45,
+   "reason": "Elbow lag triggers false contact above the table, giving about 8 degrees of false shoulder offset, so grasps are centimetres too high. Without it, settling, retries and cube feedback during placing often succeed despite remaining elbow lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11825,
+   "output_tokens": 1929,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.04294
+ },
+ "p20": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "contact_force multiplies elbow lag by healthy kp; probe triggers at f-base>7, then solve_offset blames shoulder pitch for remaining height, accepting 0.02-0.22 rad without a second check.",
+   "wrong_correction": 66,
+   "healthy": 92,
+   "soft_elbow": 25,
+   "healthy_off": 92,
+   "soft_elbow_off": 66,
+   "confidence": 50,
+   "reason": "Elbow lag during descent looks like contact force, so a mid-air false touch gives a shoulder offset that shifts grasps by centimetres. Without it, measured joints, integral action and cube servoing often compensate for the soft elbow."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13804,
+   "output_tokens": 3089,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.058498
+ },
+ "p22": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "touch(): lag - base > 0.0045 twice declares contact; f(dl) then assumes the lowest hand point is on the table, and probe() snaps the estimate to \u00b18 degrees.",
+   "wrong_correction": 50,
+   "healthy": 90,
+   "soft_elbow": 32,
+   "healthy_off": 91,
+   "soft_elbow_off": 59,
+   "confidence": 45,
+   "reason": "Growing elbow lag during descent can look like contact in mid-air, giving a false shoulder offset that misplaces grasps by centimetres. With zero correction, measured angles and settling allow many grasps, though lag and time still cause failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13892,
+   "output_tokens": 2271,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.050494
+ },
+ "p23": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): err > thr_e (threshold from the first few steps) flags elbow lag as contact; the lowest() grid then converts hand height into shoulder offset; no contact gives -8 degrees.",
+   "wrong_correction": 70,
+   "healthy": 88,
+   "soft_elbow": 24,
+   "healthy_off": 89,
+   "soft_elbow_off": 50,
+   "confidence": 42,
+   "reason": "Lag can trigger false contact above the table, giving a false shoulder offset of about 8 degrees that ruins grasps until time runs out. With correction off, waits and cube feedback often suffice, though lag still costs time and accuracy."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12044,
+   "output_tokens": 1894,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.043028
+ },
+ "p24": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "touch(): e - median(errs) > 0.0045 flags elbow lag as contact; the height gap is then solved as shoulder-pitch bias, zeroed only below 3.3 or above 11 degrees.",
+   "wrong_correction": 62,
+   "healthy": 90,
+   "soft_elbow": 34,
+   "healthy_off": 90,
+   "soft_elbow_off": 64,
+   "confidence": 50,
+   "reason": "Elbow lag during descent can trigger false contact above the table, giving about 8 degrees of false shoulder bias and centimetre-scale grasp misses. Without it, settling waits let the gravity-supported elbow converge, though lag still causes some failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12872,
+   "output_tokens": 2218,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047924
+ },
+ "p27": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): the gap-rise test can mistake elbow lag for contact; clearance() roots within \u00b10.2 rad at the measured pose then reject most early false contacts.",
+   "wrong_correction": 16,
+   "healthy": 92,
+   "soft_elbow": 57,
+   "healthy_off": 92,
+   "soft_elbow_off": 61,
+   "confidence": 42,
+   "reason": "False contact usually triggers high above the table, where no root exists, so err stays zero. Occasional wrong offsets cost a pick before being toggled off. Most soft-elbow failures come from lag in grasping and placing, which remains."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12240,
+   "output_tokens": 3037,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.05485
+ },
+ "p29": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate.contact(): zm - zt > 0.005 for two steps counts as contact; solve_offset() then attributes the hand's height above the table to a joint offset.",
+   "wrong_correction": 93,
+   "healthy": 90,
+   "soft_elbow": 10,
+   "healthy_off": 91,
+   "soft_elbow_off": 56,
+   "confidence": 50,
+   "reason": "Elbow lag triggers false contact above the table, giving roughly 8-degree offsets that make grasps miss by centimetres. With zero offset, the integral bias, true joint readings and cube feedback often succeed, though lag and time still cause failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13339,
+   "output_tokens": 1594,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.042618
+ },
+ "p30": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): joint tracking-error change de > th_e (0.0028 rad) is taken as contact; the lowest_z bisection then snaps the shoulder bias to \u00b18\u00b0.",
+   "wrong_correction": 90,
+   "healthy": 91,
+   "soft_elbow": 28,
+   "healthy_off": 91,
+   "soft_elbow_off": 63,
+   "confidence": 50,
+   "reason": "Elbow lag triggers false contact above the table, giving a false 8\u00b0 shoulder bias. Early grasps miss and the zero-bias retry comes late. With correction off, gravity support and settling usually allow grasping, though residual lag still causes failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11346,
+   "output_tokens": 2415,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.046842
+ },
+ "p31": {
+  "answer": {
+   "error_estimate_from": "start pose and table contact",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): contact is flagged when measured-minus-target height exceeds its early baseline by 4 mm for 3 steps; lowest() matched to the table then assigns the gap to shoulder delta[0].",
+   "wrong_correction": 88,
+   "healthy": 90,
+   "soft_elbow": 8,
+   "healthy_off": 90,
+   "soft_elbow_off": 71,
+   "confidence": 62,
+   "reason": "Growing elbow lag during the descent looks like contact above the table, giving a false shoulder offset of several degrees and missed grasps. With delta zero, settling, the grasp-pose correction and cube-feedback placement mostly compensate for the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12510,
+   "output_tokens": 1720,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.04222
+ },
+ "p32": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate's mon/contact_force: the residual, scaled with healthy kp and kd, exceeds 0.012 rad from elbow lag; update_delta then treats the hand's height above the table as sensor error.",
+   "wrong_correction": 94,
+   "healthy": 88,
+   "soft_elbow": 2,
+   "healthy_off": 88,
+   "soft_elbow_off": 5,
+   "confidence": 80,
+   "reason": "Even with delta zero, the grasp descent monitor (rm > 0.016) reads elbow lag as contact several centimetres above the cube, aborts and retries until timeout. Removing the wrong correction therefore helps very little."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 15536,
+   "output_tokens": 1679,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047862
+ },
+ "p33": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate.stop(): force() uses healthy kp times target-minus-measured lag; threshold crossing counts as table contact, then lowest(q_rep - e*SHOULDER) is matched to TABLE_Z and stored in self.off.",
+   "wrong_correction": 58,
+   "healthy": 90,
+   "soft_elbow": 30,
+   "healthy_off": 91,
+   "soft_elbow_off": 61,
+   "confidence": 45,
+   "reason": "Elbow lag during descent looks like upward force, so contact is declared above the table and a false shoulder offset of about 8 degrees spoils grasps. Without it, settling, retries and visual placement often tolerate the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 10696,
+   "output_tokens": 2627,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047662
+ },
+ "p37": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): touching() treats measured hand 4.5 mm above commanded hand for two ticks as contact, then solves shoulder offset placing that pose at table height; the repeat probe has the same flaw.",
+   "wrong_correction": 92,
+   "healthy": 92,
+   "soft_elbow": 5,
+   "healthy_off": 93,
+   "soft_elbow_off": 62,
+   "confidence": 52,
+   "reason": "Elbow lag during descent looks like early contact, giving a large false shoulder offset that is never re-estimated, so grasps miss. With zero offset, settling waits and cube-feedback placement tolerate much of the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11436,
+   "output_tokens": 2188,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.044752
+ },
+ "p38": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate: force from (r-base)*500 assumes a healthy elbow stiffness, so lag looks like contact; the 5 cm height gate accepts it, and solve_offset blames the shoulder.",
+   "wrong_correction": 93,
+   "healthy": 91,
+   "soft_elbow": 8,
+   "healthy_off": 91,
+   "soft_elbow_off": 72,
+   "confidence": 62,
+   "reason": "Elbow lag triggers false contact centimeters above the table, giving a large shoulder offset, so grasps miss high. Without it, readings are correct, gravity is supported, and settling plus cube feedback usually absorb the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12916,
+   "output_tokens": 2038,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.046212
+ },
+ "p41": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): height residual above early baseline by 3.5 mm triggers contact; fit_delta() then snaps to 0 or \u00b18 degrees by hand clearance, which usually returns zero.",
+   "wrong_correction": 16,
+   "healthy": 94,
+   "soft_elbow": 57,
+   "healthy_off": 95,
+   "soft_elbow_off": 63,
+   "confidence": 50,
+   "reason": "Elbow lag can trigger contact early, but the measured pose is usually near the table, so delta mostly stays zero. Switching correction off helps only a few layouts; remaining failures come from lag during grasping and placing."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13527,
+   "output_tokens": 2427,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.051324
+ },
+ "p45": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "touch_table.stop: F from kp*(target-q) with healthy elbow kp, threshold 5 N; solve_offset then blames shoulder pitch for remaining height, snapped to 8 degrees.",
+   "wrong_correction": 78,
+   "healthy": 92,
+   "soft_elbow": 14,
+   "healthy_off": 92,
+   "soft_elbow_off": 57,
+   "confidence": 50,
+   "reason": "Elbow lag during descent looks like contact force above the table, giving a false 8-degree shoulder offset that misplaces grasps by centimetres. Without it, settling, integral correction, cube feedback and retries often succeed despite the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11602,
+   "output_tokens": 3821,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.061414
+ },
+ "p47": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "touch(): height_error minus rolling median base > 3.8 mm counts as contact; remaining height is then converted entirely into shoulder offset d, added to bias[0].",
+   "wrong_correction": 80,
+   "healthy": 91,
+   "soft_elbow": 17,
+   "healthy_off": 92,
+   "soft_elbow_off": 60,
+   "confidence": 50,
+   "reason": "Growing elbow lag during descent looks like contact above the table, giving a false shoulder bias of several degrees, so grasps go too high. With zero bias, the integrator and cube feedback handle much of the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 13260,
+   "output_tokens": 1898,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.0455
+ },
+ "p50": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate.touched: contact_force uses nominal kp, so elbow lag looks like force; solve_delta then assigns the remaining height to shoulder pitch, limited only by 12 degrees.",
+   "wrong_correction": 36,
+   "healthy": 90,
+   "soft_elbow": 36,
+   "healthy_off": 90,
+   "soft_elbow_off": 53,
+   "confidence": 40,
+   "reason": "False contact above the table gives a shoulder offset of several degrees that is never re-estimated, so grasps miss. True contacts give nearly zero offset. Without correction, integral action and retries often succeed, though elbow lag still causes failures."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12180,
+   "output_tokens": 2979,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.05415
+ },
+ "p51": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe/contact(): measured-minus-target hand height exceeding baseline by 1-1.6 cm counts as contact; the resulting height gap snaps to \u00b18\u00b0 if within 0.05 rad.",
+   "wrong_correction": 45,
+   "healthy": 88,
+   "soft_elbow": 36,
+   "healthy_off": 88,
+   "soft_elbow_off": 58,
+   "confidence": 38,
+   "reason": "Elbow lag during descent can mimic contact above the table, giving a false 8\u00b0 shoulder correction that ruins grasps. Early triggers are rejected as implausible, limiting harm. Open-loop grasping with short settling still fails sometimes without correction."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11928,
+   "output_tokens": 2444,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.048296
+ },
+ "p54": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): residual between measured joints and a healthy-model simulation, projected on vertical; a rise above 3.5 mm counts as table contact, then bisection solves the shoulder offset.",
+   "wrong_correction": 90,
+   "healthy": 92,
+   "soft_elbow": 6,
+   "healthy_off": 92,
+   "soft_elbow_off": 52,
+   "confidence": 45,
+   "reason": "Elbow lag during the probe looks like early contact above the table, giving a false shoulder offset near 8 degrees that misplaces every grasp. Without it, slow motions, cube feedback and retries can often succeed despite lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12067,
+   "output_tokens": 2321,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.047344
+ },
+ "p55": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): residual h over 1.8 mm counts as contact; lag model capped at 0.9, starts from zero lag; lowest_z height error becomes shoulder offset, snapped to 8 degrees.",
+   "wrong_correction": 64,
+   "healthy": 94,
+   "soft_elbow": 29,
+   "healthy_off": 94,
+   "soft_elbow_off": 66,
+   "confidence": 50,
+   "reason": "Unmodelled elbow lag can trigger contact in the air, giving a false shoulder offset near 8 degrees and centimetre-scale grasp misses. Without it, grasping mostly tolerates the lag and placement corrects from observed cube positions, though some failures remain."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 14718,
+   "output_tokens": 3736,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.066796
+ },
+ "p57": {
+  "answer": {
+   "error_estimate_from": "table contact only",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): touched() fires when measured site height exceeds one-step-compensated target by 3.5 mm; lowest_z root then assigns the remaining table gap to shoulder offset self.e[0], often snapped to 8 degrees.",
+   "wrong_correction": 91,
+   "healthy": 94,
+   "soft_elbow": 7,
+   "healthy_off": 94,
+   "soft_elbow_off": 70,
+   "confidence": 62,
+   "reason": "Elbow lag triggers false contact in the air, giving a shoulder correction near 8 degrees that is never re-probed, so grasps miss by centimetres. Without it, settling, retries and cube-relative placement tolerate much of the lag."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 12098,
+   "output_tokens": 1686,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.041056
+ },
+ "p58": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "calibrate(): zlag (measured minus commanded hand height) > zthr counts as contact; solve_touch() then assigns the remaining height gap to shoulder delta[0].",
+   "wrong_correction": 92,
+   "healthy": 92,
+   "soft_elbow": 7,
+   "healthy_off": 92,
+   "soft_elbow_off": 55,
+   "confidence": 50,
+   "reason": "Elbow lag during descent triggers false contact above the table, giving a large shoulder correction that is never revised, so grasps miss. Without it, waits, retries and visual placement often succeed, though lag still disturbs some grasps."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 10695,
+   "output_tokens": 2039,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.04178
+ },
+ "p59": {
+  "answer": {
+   "error_estimate_from": "table contact and other signs",
+   "elbow_can_fool_it": true,
+   "deciding_code": "probe(): deviation() takes max |qpos - arm_target| over all joints; above 0.012 rad at the first gap sets delta=-SHIFT, though settle() accepts a slowly creeping elbow.",
+   "wrong_correction": 95,
+   "healthy": 90,
+   "soft_elbow": 4,
+   "healthy_off": 91,
+   "soft_elbow_off": 14,
+   "confidence": 62,
+   "reason": "Zero correction removes the 8-degree shoulder offset that wastes the first attempts, so it helps slightly. However, elbow lag still triggers blocked() during descent and causes positioning errors, so most layouts still time out."
+  },
+  "stop_reason": "end_turn",
+  "model": "claude-opus-5-6",
+  "usage": {
+   "input_tokens": 11110,
+   "output_tokens": 1744,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0
+  },
+  "cost_usd": 0.03966
+ }
+}

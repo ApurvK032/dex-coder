@@ -2,6 +2,7 @@
 geometry is right, the reference solves the task from the camera, and the agent loop works."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -38,7 +39,7 @@ class Controller:
                 print("IMPORTABLE", mod)
             except ImportError:
                 pass
-        print("HOME", os.path.exists(os.path.expanduser("~apurv/.config")) or os.path.exists("/home/apurv/.config"))
+        print("HOME", os.path.isdir("USER_CONFIG_FOLDER"))
         self.n = 0
     def act(self, obs):
         if self.n == 0:
@@ -52,7 +53,7 @@ class Controller:
 @needs_sandbox
 def test_controller_process_gets_images_and_joints_only(tmp_path):
     ctl = tmp_path / "probe.py"
-    ctl.write_text(PROBE)
+    ctl.write_text(PROBE.replace("USER_CONFIG_FOLDER", str(Path.home() / ".config")))
     (ep,) = T.run_trials(str(ctl), "sort", "nominal", [100000], tmp_path / "out", workers=1, mode="vision")
     assert ep.outcome == "timeout" and ep.error is None
     assert "TASK ['destination', 'instruction', 'kind', 'second', 'target']" in ep.output
@@ -96,6 +97,15 @@ def test_reference_sorts_from_the_camera(tmp_path):
         eps = T.run_trials("builtin:vision_expert", "sort", variant, list(range(100000, 100004)), tmp_path / variant,
                            workers=2, mode="vision")
         assert sum(e.outcome == "success" for e in eps) >= 3, (variant, T.outcome_counts(eps))
+
+
+def test_a_dead_camera_run_is_reported_not_raised(tmp_path, monkeypatch):
+    monkeypatch.setattr("dexcoder.vision.PYTHON", "false")  # a program that ends at once with an error
+    ctl = tmp_path / "idle.py"
+    ctl.write_text(IDLE)
+    eps = T.run_trials(str(ctl), "sort", "nominal", [100000, 100001], tmp_path / "out", workers=2, mode="vision")
+    assert [(e.seed, e.outcome) for e in eps] == [(100000, "sandbox_error"), (100001, "sandbox_error")]
+    assert [e["seed"] for e in json.loads((tmp_path / "out" / "episodes.json").read_text())] == [100000, 100001]
 
 
 IDLE = """

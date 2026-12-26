@@ -1,0 +1,76 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_warned_b06",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. While travelling to a free spot, it measures command latency and tests for limp fingers.\n2. It touches the table with the thumb and, from the measured pose at contact, solves for a shoulder-pitch sensor offset.\n3. It grasps top-down, choosing a hand heading that keeps the fingers clear of bins and other cubes. With a limp index or middle finger it turns and offsets the hand for a two-point pinch.\n4. It carries the cube by servoing the measured cube pose over the destination, levels the cube, and picks a comfortable heading for setting it down.\n5. It releases, verifies the stack, and retries if it failed.\n\nResults on practice layouts, with faults simulated by my own test harness:\n- Healthy robot: 98/100, mean about 12 s.\n- 0.4 s command latency: 12/12, about 18 s.\n- 8\u00b0 shoulder sensor error: 12/12 at -8\u00b0; 10/10 at +8\u00b0 in an earlier version.\n- Limp index or middle finger: all passed in the last runs.\n- Latency and offset combined, and with a limp index added: 8/8 each.\n- Sensing noise: 11/12.\n\nKnown weaknesses:\n- Occasionally the cube is grasped crooked (tilted in the hand) and the put-back and retry can lose it.\n- A stuck wrist joint only succeeds about half the time (4/8).\n- A limp thumb is not handled.\n- Heavier cubes (1.3x mass, changed in my harness) caused drops and some unstable runs, possibly partly an artefact of how I changed the mass.\n- Sensor offsets on joints other than shoulder pitch are not calibrated.",
+ "turns": 39,
+ "cost_usd": 1.4946,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 78786,
+  "cache_creation_input_tokens": 145177,
+  "cache_read_input_tokens": 3434828
+ },
+ "versions": 31,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 4,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 6,
+   "outcomes": {
+    "timeout": 3,
+    "dropped": 3
+   },
+   "cost_usd_so_far": 0.2855,
+   "wall_s": 6.0
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 5,
+   "seeds": [
+    100000,
+    100001
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.3546,
+   "wall_s": 3.4
+  }
+ ],
+ "tool_counts": {
+  "run_python": 37,
+  "write_controller": 2,
+  "run_trials": 2,
+  "edit_controller": 29,
+  "submit": 1
+ },
+ "wall_s": 1375.3,
+ "final_controller": "controller.py"
+}

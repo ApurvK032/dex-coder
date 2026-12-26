@@ -1,0 +1,61 @@
+program	label	unsure	evidence_in_stripped_program_1_based
+p00	B	no	probe_table 238–285 passes contact to apply_probe 288–308, which updates shoulder offset.
+p01	D	no	act 290–305 initializes from arm_target and integrates tracking error. home_arm at 63,85 is for IK.
+p02	B	no	calibrate 272–274 calls probe 278–365. Contact estimate becomes self.delta.
+p03	D	no	act 326–335,419–426 integrates previous command minus q. update_estimates 140–150 tracks cubes.
+p04	A	no	act 52–61 thresholds first qpos minus self.home at 0.045 rad to set bias.
+p05	B	no	probe 281–363 uses descent contact to set self.offset. The later guesses at 580–585 are retries.
+p06	C	no	act 547–551 thresholds first qpos minus home. calibrate 337–382 fits contact height and writes err[joint].
+p07	B	no	calibrate 334–356 fits minimum height to the table. No contact defaults to -FAULT_OFF at 349.
+p08	D	no	command 98–101 integrates tracking error. home_arm initializes q_des at 58 and seeds IK at 231,250.
+p09	B	no	probe 240–296 uses contact geometry to estimate and set shoulder delta.
+p10	D	no	s_init 237–239 takes arm_target. servo 214–217 corrects site position and update_offset 319–324 tracks the cube.
+p11	B	no	probe 387–476 calls estimate_bias at 462 from contact readings and sets self.bias.
+p12	B	no	probe 413–473 infers bias[0] from a hit. act 178–180 separately estimates tracking sag.
+p13	A	no	act 57–63 thresholds home minus first qpos at 0.02 rad and sets delta.
+p14	B	no	calibrate 273–342 calls solve_offset on touch readings and TABLE_Z at 331.
+p15	D	no	act 191–204,302 uses q_meas for tracking. offset at 255,264 is cube relative to site.
+p16	B	no	calibrate 229–311 converts contact and lowest hand height to self.off. Called by script 458–463.
+p17	D	no	act 303–310 initializes FK from arm_target. No joint bias estimate from home or contact.
+p18	B	no	calibrate 365–392 fits shoulder offset at contact. q_first at 153–166 detects locked joints only.
+p19	B	no	calibrate 313–343 passes probe onset to offset_from_contact at 326, using a reference surface.
+p20	B	no	probe 332–392 takes the median solve_offset from contact samples and updates off[0].
+p21	D	no	observe_blocks 196–205 estimates cube height bias. step 385–389 integrates site error only.
+p22	B	no	_policy 560–562 calls probe 305–335. touch 337–423 fits the shoulder offset from contact.
+p23	B	no	probe 319–340 fits hand height to the table and sets self.off. No contact defaults to -OFF8 at 323.
+p24	B	no	touch 293–350 estimates bias from the hit. Home comparison at 183 times the first command only.
+p25	D	no	act 259–273 initializes a planned grasp. hand_offset 241,299,307 tracks the held cube.
+p26	A	yes	start 82–94 compares mean of initial qpos and arm_target to home. next_hypothesis 394–395,420–431 uses generic failed-grasp contact, with no table-specific observation.
+p27	B	no	calibrate 292–360 solves a clearance root at contact and sets shoulder err at 355.
+p28	A	no	calibrate 248–253, called at 273, thresholds initial qpos minus home at 0.05 rad.
+p29	B	no	calibrate 294–367 passes hit to solve_offset 375–405, which fits sensor offsets from table height.
+p30	B	no	probe 231–259 fits lowest_z to table and calls set_bias 265–271. No contact also triggers a fallback bias.
+p31	C	no	calibrate 236–248 checks first qpos against home. Only if inconclusive, the tap at 267–299 fits delta[0] to table height.
+p32	B	no	calibrate 344–398 uses contact. update_delta 400–422 fits a vector of joint offsets from the lowest vertex versus TABLE.
+p33	B	no	calibrate 196–266 fits hand height at contact to TABLE_Z and sets off at 264.
+p34	D	no	act 456–459 integrates joint tracking error. home_arm at 116,433 is for posture and return.
+p35	D	no	act 237–252 passes measured joints to plan_grasp. Home seeds IK at 173,188. offset at 297,314 tracks the cube.
+p36	D	no	act 214,358 uses q_ref minus measured joints as continuous tracking feedback.
+p37	B	no	calibrate 195–215 uses probe 218–261, sometimes twice, to infer shoulder offset at table contact.
+p38	B	no	calibrate 282–328 passes contact_q to solve_offset 340–361, which sets offset[0].
+p39	D	no	act 303–306 filters arm_target minus measured joints. offset at 255 is a grasp transform.
+p40	D	no	act 203–211,321–322 initializes from the grasp site and integrates site position error.
+p41	B	no	probe 252–302 sets delta from fit_delta(contact_q), using the table height model at 340–359.
+p42	D	no	act 213–219 starts with arm_target. Home at 93–99,152,180 is a posture or IK seed.
+p43	D	no	act 258,370–373 integrates tracking error. offset at 304,314 tracks cube minus site.
+p44	A	no	act 72–78 thresholds home minus initial q0 at 0.035 rad. Probe at 341–343 checks fingers only.
+p45	B	no	calibrate 279 calls touch_table 315–366, which uses solve_offset and sets the snapped bias b.
+p46	D	no	act 289,303–308 returns toward home and integrates q_ref minus qpos as tracking feedback.
+p47	B	no	calibrate 323–334 takes the shoulder correction from touch 338–388 and adds it to bias[0].
+p48	D	no	Lines 202–206 integrate desired minus measured joints, suppressing large tracking errors. No home or table calibration.
+p49	D	no	action 166–175 integrates tracking error. touch at 450–455 checks placement height.
+p50	B	no	calibrate 305–344 calls solve_delta at contact and writes offset[0].
+p51	B	no	probe 244–284 infers delta from lowest hand height at contact and quantizes to SENSOR_STEP.
+p52	D	no	act 265–267 uses home to initialize FK. Lines 357–362 integrate tracking error against the current IK target.
+p53	A	no	act 67–77 thresholds first qpos minus home at 0.04 rad. probe_fingers 316–331 tests finger motion.
+p54	B	no	calibrate 256–308 detects a hit via prediction error and solves a shoulder offset from contact.
+p55	B	no	calibrate 322–420 uses contact height to fit a shoulder offset and writes delta at 420.
+p56	D	no	act 373–378 integrates IK tracking error. touch at 345–346 adjusts closure only.
+p57	B	no	probe 266–315 solves lowest_z minus TABLE at contact and updates e[0] and qc.
+p58	B	no	calibrate 242–252 uses solve_touch to set delta[0]. Initial q_start at 418–423 is for stuck-joint detection.
+p59	B	no	probe 258–294 tests arm deflection at three table-relative gaps to pick delta. deviation 242–247 supplies the signal.

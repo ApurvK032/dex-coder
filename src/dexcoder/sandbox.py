@@ -21,9 +21,11 @@ class SandboxUnavailable(RuntimeError):
 
 
 def sandboxed_command(cmd: list[str], writable: list[Path], readable: list[Path] = (),
-                      base_readonly: list[Path] | None = None) -> list[str]:
+                      base_readonly: list[Path] | None = None,
+                      binds: list[tuple[Path, Path]] | None = None) -> list[str]:
     """``base_readonly`` replaces the default read-only paths (the project's Python environment,
-    src/ and the simulator); camera-only workers get only the Python environment and one file."""
+    src/ and the simulator); camera-only workers get only the Python environment and one file.
+    ``binds`` replaces them with (source, destination) mounts: an agent's view (dexcoder.agent_view)."""
     bwrap = shutil.which("bwrap")
     if bwrap is None:
         raise SandboxUnavailable("bubblewrap (bwrap) is not installed")
@@ -45,8 +47,10 @@ def sandboxed_command(cmd: list[str], writable: list[Path], readable: list[Path]
         "--dev", "/dev",
         "--tmpfs", "/tmp",
     ]
-    for path in [*(READ_ONLY if base_readonly is None else base_readonly), *readable]:
-        args += ["--ro-bind", str(path), str(path)]
+    if binds is None:
+        binds = [(p, p) for p in (READ_ONLY if base_readonly is None else base_readonly)]
+    for source, destination in [*binds, *((p, p) for p in readable)]:
+        args += ["--ro-bind", str(source), str(destination)]
     for path in writable:
         args += ["--bind", str(path), str(path)]
     # The sandbox's own root (a throwaway tmpfs holding the mount points) becomes read-only;

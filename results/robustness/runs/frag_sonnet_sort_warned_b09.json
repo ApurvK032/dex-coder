@@ -1,0 +1,100 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b09",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. **Finger check:** during the first move it closes and reopens the hand to find a limp finger. If one is limp, the grasp shifts sideways so the cube sits against the working finger.\n2. **Height check:** it lowers the thumb onto a clear patch of table and uses the contact height to detect an 8-degree joint-sensor error, shoulder pitch in particular. Otherwise it keeps a ranked list of which other joint might be off, and tries them after misses.\n3. **Grasp:** it comes down behind the cube and slides forward until the cube first moves. That fixes the hand's position along the approach direction whatever the calibration. Near a bin, the fingers are angled up to clear the wall.\n4. **Placing:** it steers on the reported cube position, so arm sensor errors don't affect the drop point.\n5. **Late commands:** every phase waits for the observed arm and hand state, so a 0.4 s delay only costs time.\n\nPractice results with faults injected by my own test harness, on the final code:\n\n| Condition | Success |\n|---|---|\n| Healthy | 19/20 |\n| Shoulder pitch +8\u00b0, 0.4 s delay and limp index together | 8/8 |\n| Shoulder pitch \u22128\u00b0 | 8/8 |\n| Limp middle finger | 6/6 |\n| Sensor noise plus 80 ms delay | 7/8 |\n\nEarlier versions scored 24/24 healthy, 5/5 with an elbow sensor offset, 8/10 with a shoulder roll offset, and 6/6 each with friction \u00d70.6 or arm stiffness \u00d70.6. The delayed runs take about 16\u201318 s of the 25 s limit, against about 12 s healthy.\n\nKnown weaknesses:\n- **Limp thumb:** fails every time (0/6 when tested); I did not build a different grasp for it.\n- **Stuck wrist-yaw joint:** fails (0/3). A stuck shoulder-yaw joint also failed (0/7, tested on an earlier version).\n- **Heavier cubes:** at 1.15\u00d7 mass the one trial succeeded, but at 1.4\u00d7 or more the cube is dropped or the simulation goes unstable.\n- **Shoulder roll or yaw offsets:** these rely on trial-and-error retries, so they sometimes time out.",
+ "turns": 39,
+ "cost_usd": 1.4885,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 86082,
+  "cache_creation_input_tokens": 133982,
+  "cache_read_input_tokens": 2924121
+ },
+ "versions": 38,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 5,
+   "n": 10,
+   "outcomes": {
+    "success": 5,
+    "dropped": 3,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.4025,
+   "wall_s": 10.1
+  },
+  {
+   "k": 2,
+   "version": 10,
+   "turn": 15,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019
+   ],
+   "fault": null,
+   "successes": 19,
+   "n": 20,
+   "outcomes": {
+    "success": 19,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.6133,
+   "wall_s": 17.5
+  }
+ ],
+ "tool_counts": {
+  "run_python": 38,
+  "write_controller": 1,
+  "run_trials": 2,
+  "edit_controller": 37,
+  "submit": 1
+ },
+ "wall_s": 1639.5,
+ "final_controller": "controller.py"
+}

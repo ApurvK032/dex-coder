@@ -1,0 +1,173 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_chaos_b09",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "How it works:\n1. **Start-up checks.** It counts the steps until the first command shows up in arm_target, which gives the command delay. It also curls the fingers briefly to spot a limp index or middle finger.\n2. **Shoulder calibration.** It lowers the open hand onto a clear patch of table and detects contact from a change in servo lag or thumb deflection. The contact point gives the shoulder-pitch offset (0 or \u00b18 degrees).\n3. **Grasp.** It grasps from above with the palm down. The approach heading is chosen to suit the arm and to keep the fingers clear of other cubes and bin walls. With a limp index finger, the hand shifts so the cube sits between the thumb and middle finger.\n4. **Place and recover.** It steers the cube to the bin using the observed cube position, releases just above the rim and lifts away. It retries if the grasp or placement fails, and after repeated failures tries the other shoulder offsets.\n\nLast practice sweep of the final version: 103 of 104 succeeded.\n- healthy: 47/48\n- limp index finger: 16/16\n- late commands: 8/8\n- wrong shoulder sensor: 16/16\n- combined noise and physics changes: 16/16\n\nThe one failure was a cube dropped off the table late in the episode (healthy, seed 100319). I did not investigate it.\n\nKnown weaknesses:\n- The calibration only covers the shoulder-pitch sensor. A different sensor offset, or a dead thumb, would probably fail.\n- The probe assumes the table is at the stated height and that the patch near (0.24, -0.40) is clear.\n- A very long command delay, over about 0.8 s, leaves little time for a retry.\n- Very tightly clustered cubes may still get bumped.",
+ "turns": 40,
+ "cost_usd": 1.3992,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 74624,
+  "cache_creation_input_tokens": 131938,
+  "cache_read_input_tokens": 3227640
+ },
+ "versions": 14,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.4108,
+   "wall_s": 3.5
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.451,
+   "wall_s": 3.1
+  },
+  {
+   "k": 3,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": "late_commands",
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.451,
+   "wall_s": 4.2
+  },
+  {
+   "k": 4,
+   "version": 1,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": "limp_index_finger",
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.451,
+   "wall_s": 3.2
+  },
+  {
+   "k": 5,
+   "version": 2,
+   "turn": 24,
+   "seeds": [
+    100204,
+    100104
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "dropped": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 0.9723,
+   "wall_s": 3.1
+  },
+  {
+   "k": 6,
+   "version": 9,
+   "turn": 32,
+   "seeds": [
+    100309,
+    100364
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 2
+   },
+   "cost_usd_so_far": 1.1884,
+   "wall_s": 5.3
+  },
+  {
+   "k": 7,
+   "version": 9,
+   "turn": 32,
+   "seeds": [
+    100104
+   ],
+   "fault": "limp_index_finger",
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "timeout": 1
+   },
+   "cost_usd_so_far": 1.1884,
+   "wall_s": 5.9
+  }
+ ],
+ "tool_counts": {
+  "run_python": 33,
+  "write_controller": 2,
+  "run_trials": 7,
+  "view_frames": 2,
+  "edit_controller": 12,
+  "submit": 1
+ },
+ "wall_s": 920.1,
+ "final_controller": "controller.py"
+}

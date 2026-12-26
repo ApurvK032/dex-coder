@@ -1,0 +1,80 @@
+{
+ "config": {
+  "run_id": "pilot_sonnet_sort_warned",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n1. **Calibration:** it lowers a closed fist onto a clear patch of table at about (0.21, -0.41), which is away from the bins and the cube start area. It detects contact from servo tracking error and solves for the shoulder-pitch sensor offset. In simulation the estimate was within about 0.2\u00b0 of the true value for +8\u00b0, -8\u00b0 and healthy.\n2. **Limp fingers:** it checks during the probe whether each finger actually closed. If the index or middle finger is dead, it shifts the grasp toward the working one.\n3. **Late commands:** it measures the latency from the echoed arm targets and waits for the arm to arrive before moving on.\n4. **Pick:** it grasps top-down, aligned with a cube face, moving in joint space to the pose above the cube and then straight down.\n5. **Place:** it positions over the bin using the observed cube position, lowers the cube almost to the floor, opens the thumb and then the fingers, and lifts away.\n\n**Practice results before the last change** (the near-bin grasp adjustment)\n| Condition | Success |\n|---|---|\n| Healthy | 13/13 |\n| Shoulder +8\u00b0 | 12/13 |\n| 0.4 s latency | 11/13 |\n| Shoulder -8\u00b0, latency and limp index together | 11/13 |\n\n**After the last change**\n- Seeds 100022\u2013100033 (healthy): 9/9 of those run.\n- Noisy cube poses, lower friction and softer arm servos: 9/9.\n- Limp middle finger: 6/6.\n- The shoulder-offset conditions were not re-run after this change.\n\n**Known weaknesses**\n- **Cubes just in front of a bin:** this is the main remaining failure. The curling fingers catch the bin wall and push the cube away. Seeds 100006 and 100021 still timed out healthy, and 100006 also with latency. Grasping higher and preferring other headings only partly helps.\n- **Other faults:** offsets on joints other than shoulder pitch are not estimated. The table probe only corrects height, so sideways errors would cause misses.\n- **Limp thumb:** this was never tested.\n- **Time margin:** runs with latency often take 16\u201323 s of the 25 s limit, so a retry may not fit.",
+ "turns": 40,
+ "cost_usd": 1.7041,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 94559,
+  "cache_creation_input_tokens": 163895,
+  "cache_read_input_tokens": 3484788
+ },
+ "versions": 25,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 8,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 7,
+   "n": 10,
+   "outcomes": {
+    "success": 7,
+    "timeout": 2,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.424,
+   "wall_s": 19.9
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 9,
+   "seeds": [
+    100008
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 1,
+   "outcomes": {
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4845,
+   "wall_s": 2.1
+  }
+ ],
+ "tool_counts": {
+  "run_python": 38,
+  "write_controller": 2,
+  "run_trials": 2,
+  "edit_controller": 23,
+  "submit": 1
+ },
+ "wall_s": 1601.8,
+ "final_controller": "controller.py"
+}

@@ -1,0 +1,183 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b01",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "controller.py works as follows.\n\n1. **Calibration:** it opens and closes the fingers while moving to a clear spot, then lowers the hand until the joint torque residual shows contact. From that contact it solves for the shoulder-pitch sensor error. In tests with \u00b18\u00b0 or 5\u00b0 error the estimate was within about 0.2\u00b0 of the injected value; the 5\u00b0 error was injected on the elbow and absorbed as a shoulder correction of 5.2\u00b0.\n2. **Grasp:** it picks the hand yaw with inverse kinematics, keeping clear of the torso, bins and other cubes. It shifts the grip if the index or middle finger is limp, and closes to 0.77.\n3. **Place:** it moves the cube into the bin using the cube's measured position, opens quickly, then lifts.\n4. **Recovery:** a failed grasp is retried with a different yaw and small position offsets.\n\nResults on practice layouts:\n- **Healthy robot:** recent runs were all successes (20/20, 12/12 and 6/6 batches, several on earlier versions).\n- **8\u00b0 shoulder error plus 0.4 s delay:** 8/8.\n- **Limp middle finger:** 6/6.\n- **Sensor noise:** 6/6.\n\nKnown weaknesses:\n- **Some cube poses still fail to grasp** (seeds 100020 and 100008 under faults), mainly near the left bin, where the fingers catch the cube top or bin and every retry times out.\n- **Heavier, slipperier cubes:** 0/6 with 1.4\u00d7 mass and 0.7\u00d7 friction, ending in drops or simulator instability. Part of the instability may come from how my test changed the masses, but I did not check. This is the biggest risk under \"physics differ\" scoring.\n- **Limp index finger:** only lightly tested, with occasional timeouts on the harder layouts.\n- **Limp thumb:** not handled.",
+ "turns": 40,
+ "cost_usd": 1.5453,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 82097,
+  "cache_creation_input_tokens": 153575,
+  "cache_read_input_tokens": 3401201
+ },
+ "versions": 46,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 4,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005
+   ],
+   "fault": null,
+   "successes": 6,
+   "n": 6,
+   "outcomes": {
+    "success": 6
+   },
+   "cost_usd_so_far": 0.284,
+   "wall_s": 4.2
+  },
+  {
+   "k": 2,
+   "version": 16,
+   "turn": 20,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011
+   ],
+   "fault": null,
+   "successes": 8,
+   "n": 12,
+   "outcomes": {
+    "success": 8,
+    "timeout": 3,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.8028,
+   "wall_s": 65.5
+  },
+  {
+   "k": 3,
+   "version": 20,
+   "turn": 21,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 12,
+   "outcomes": {
+    "success": 9,
+    "timeout": 2,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.8518,
+   "wall_s": 18.3
+  },
+  {
+   "k": 4,
+   "version": 23,
+   "turn": 24,
+   "seeds": [
+    100000,
+    100001,
+    100003,
+    100004,
+    100006,
+    100009,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020
+   ],
+   "fault": null,
+   "successes": 10,
+   "n": 15,
+   "outcomes": {
+    "success": 10,
+    "timeout": 3,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.95,
+   "wall_s": 42.4
+  },
+  {
+   "k": 5,
+   "version": 27,
+   "turn": 32,
+   "seeds": [
+    100000,
+    100001,
+    100003,
+    100006,
+    100009,
+    100017,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032
+   ],
+   "fault": null,
+   "successes": 20,
+   "n": 20,
+   "outcomes": {
+    "success": 20
+   },
+   "cost_usd_so_far": 1.2294,
+   "wall_s": 18.0
+  }
+ ],
+ "tool_counts": {
+  "run_python": 35,
+  "write_controller": 1,
+  "run_trials": 5,
+  "edit_controller": 46,
+  "submit": 1
+ },
+ "wall_s": 1824.2,
+ "final_controller": "controller.py"
+}

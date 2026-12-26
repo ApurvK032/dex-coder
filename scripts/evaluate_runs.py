@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from dexcoder.evaluate import evaluate_controller, write_json
-from dexcoder.tasks import TEST_SEEDS
+from dexcoder.hidden import TEST_SEEDS
 from dexcoder.utils import provenance
 
 WORKERS = 8  # parallel episode workers per evaluation (--workers)

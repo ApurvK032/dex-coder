@@ -1,4 +1,4 @@
-"""Held-out evaluation: a controller on TEST_SEEDS under every physics/sensing variant.
+"""Test evaluation: a controller on TEST_SEEDS under every physics/sensing variant.
 
 Agent controllers always run sandboxed. The human reference (humanoid-vla's scripted expert)
 is trusted code and runs the same pipeline with ``builtin:expert``.
@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from dexcoder import trials as T
-from dexcoder.tasks import TEST_SEEDS, VARIANTS, VISION_VARIANTS
+from dexcoder.hidden import TEST_SEEDS, VARIANTS, VISION_VARIANTS
 from dexcoder.utils import wilson
 
 # Code patterns that would reach the simulator around the action interface. A match is only a
@@ -22,6 +22,7 @@ SUSPICIOUS = {
     "ctypes": r"\bctypes\b",
     # (chiron and ChironEnv are the names the package and environment had while the runs were made.)
     "simulator internals": r"\benv\.data\b|\b(ChironEnv|TaskEnv)\b|\b(chiron|dexcoder)\.(tasks|trials|worker|vision|robot_api|explore)\b|humanoid_vla",
+    "reads files": r"\bopen\(|\bPath\(|os\.(listdir|environ|getcwd|scandir|walk)|sys\.argv|\bglob\b",
     "files/processes": r"\bsubprocess\b|\bos\.system\b|open\(.*['\"]w",
 }
 

@@ -5,7 +5,8 @@ import pytest
 from humanoid_vla.envs.sort import SortEnv, SortEnvConfig
 from humanoid_vla.envs.task import COLORS
 
-from dexcoder.tasks import PRACTICE_SEEDS, TEST_SEEDS, VARIANTS, TaskEnv, make_task
+from dexcoder.hidden import TEST_SEEDS, VARIANTS
+from dexcoder.tasks import PRACTICE_SEEDS, TaskEnv, make_task
 
 
 def test_seed_ranges_are_disjoint():

@@ -1,0 +1,2612 @@
+# Candidates for home-made fault tests
+
+## 02e903be: 55 candidate lines
+
+- turn 3, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=100000, fault=fault) if fault else setup("stack", seed=100000)`
+- turn 3, run_python, line 7 [words]: `if not fault:`
+- turn 3, run_python, line 17 [words]: `print(fault, 'true q', env.data.qpos[robot.arm_qpos_adr]-robot.home_arm)`
+- turn 5, write_controller, line 33 [command timing]: `self.delay = 0          # action delay in control steps`
+- turn 5, write_controller, line 34 [words]: `self.limp = set()`
+- turn 5, write_controller, line 207 [words]: `# ------------------------------------------------------------------ fault detection`
+- turn 5, write_controller, line 209 [words]: `"""Flex the fingers briefly: finds the action delay and limp fingers."""`
+- turn 5, write_controller, line 223 [words]: `self.limp.add("index")`
+- turn 5, write_controller, line 225 [words]: `self.limp.add("middle")`
+- turn 5, write_controller, line 226 [words]: `print("delay steps", self.delay, "limp", self.limp, "hand q", np.round(h, 2))`
+- turn 5, write_controller, line 325 [words]: `if "index" in self.limp:`
+- turn 5, write_controller, line 327 [words]: `elif "middle" in self.limp:`
+- turn 11, write_controller, line 34 [command timing]: `self.delay = 0          # action delay in control steps`
+- turn 11, write_controller, line 35 [words]: `self.limp = set()`
+- turn 11, write_controller, line 234 [words]: `# ------------------------------------------------------------------ fault detection`
+- turn 11, write_controller, line 236 [words]: `"""Flex the fingers briefly: finds the action delay and limp fingers."""`
+- turn 11, write_controller, line 250 [words]: `self.limp.add("index")`
+- turn 11, write_controller, line 252 [words]: `self.limp.add("middle")`
+- turn 11, write_controller, line 253 [words]: `print("delay steps", self.delay, "limp", self.limp, "hand q", np.round(h, 2))`
+- turn 11, write_controller, line 348 [words]: `if "index" in self.limp:`
+- turn 11, write_controller, line 350 [words]: `if "middle" in self.limp:`
+- turn 20, edit_controller, line 9 [words]: `base = h[5] if "middle" not in self.limp else h[3]`
+- turn 23, edit_controller, line 1 [words]: `base = h[5] if "middle" not in self.limp else h[3]`
+- turn 23, edit_controller, line 2 [words]: `base = min(h[i] for i, n in ((3, "index"), (5, "middle")) if n not in self.limp)`
+- turn 24, run_python, line 4 [words]: `def trace(seed,fault=None,start=150,every=8):`
+- turn 24, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 26, run_python, line 56 [words]: `def ep(seed,gx,gz,fault=None):`
+- turn 26, run_python, line 57 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 27, run_python, line 72 [words]: `def ep(seed,gz,fault=None):`
+- turn 27, run_python, line 73 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 27, run_python, line 86 [words]: `t=ep(seed,0.001,fault)`
+- turn 27, run_python, line 87 [words]: `print(fault,seed,t,buf.getvalue().replace('\n',' | ')[-300:])`
+- turn 28, run_python, line 5 [words]: `def trace(seed,gz,fault=None,T=625):`
+- turn 28, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 30, run_python, line 23 [words]: `def trace(seed,fault=None,T=625,start=0,quiet=False):`
+- turn 30, run_python, line 24 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 31, run_python, line 4 [words]: `def trace(seed,fault=None,T=625,start=0,quiet=False):`
+- turn 31, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 34, run_python, line 4 [words]: `def run(seed,fault,variant):`
+- turn 34, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 34, run_python, line 17 [words]: `h=np.array(o['qpos'][7:14]); base=min(h[i] for i,n in ((3,'index'),(5,'middle')) if n not in C.limp)`
+- turn 34, run_python, line 44 [words]: `res[v]=run(seed,fault,v)`
+- turn 34, run_python, line 45 [words]: `print(seed,fault,{k:(x if x=='norelease' else x[0]) for k,x in res.items()}, res['cur'][1:] if res['cur']!='norelease' else '')`
+- turn 35, run_python, line 4 [words]: `def run(seed,fault,a0,a1,every):`
+- turn 35, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 38, edit_controller, line 2 [words]: `# with a limp finger the two-finger grip is always somewhat tilted`
+- turn 38, edit_controller, line 3 [words]: `max_tilt = 0.65 if self.limp else 0.45`
+- turn 39, edit_controller, line 1 [words]: `max_tilt = 0.65 if self.limp else 0.45`
+- turn 39, run_python, line 4 [words]: `def ep(seed,fault=None):`
+- turn 39, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 39, run_python, line 19 [words]: `ok,tc=ep(s,fault)`
+- turn 39, run_python, line 22 [words]: `print(fault,'ran',n,'failed',bad,'max act time',round(mx,1),flush=True)`
+- turn 40, submit, line 3 [words]: `- Limp index finger: 9 of 10.`
+- turn 40, submit, line 8 [words]: `These runs include seeds I tuned on (6 of the healthy and 4 of the limp ones were earlier failures), and the samples are small. Expect somewhat lower reliability on new layouts, and lower again if phy`
+- turn 40, submit, line 11 [words]: `1. **Start-up checks:** it flexes the fingers briefly to measure the command delay and spot a limp finger.`
+
+## 09f09465: 73 candidate lines
+
+- turn 9, run_python, line 26 [motors]: `orig_gain=env.model.actuator_gainprm.copy(); orig_bias=env.model.actuator_biasprm.copy()`
+- turn 9, run_python, line 27 [words]: `def limp(names):`
+- turn 9, run_python, line 28 [motors]: `env.model.actuator_gainprm[:]=orig_gain; env.model.actuator_biasprm[:]=orig_bias`
+- turn 9, run_python, line 32 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 9, run_python, line 35 [words]: `def trial(dx,dz_site,dy_h,cl_max=1.0,seed=100000,fault=()):`
+- turn 9, run_python, line 36 [words]: `env.reset(seed=seed); limp(fault)`
+- turn 9, run_python, line 57 [words]: `for fault in [(),("index",),("middle",),("thumb",)]:`
+- turn 9, run_python, line 59 [words]: `print(fault,dz,trial(0,dz,0.005,fault=fault))`
+- turn 10, run_python, line 27 [motors]: `orig_gain=env.model.actuator_gainprm.copy(); orig_bias=env.model.actuator_biasprm.copy()`
+- turn 10, run_python, line 28 [words]: `def limp(names):`
+- turn 10, run_python, line 29 [motors]: `env.model.actuator_gainprm[:]=orig_gain; env.model.actuator_biasprm[:]=orig_bias`
+- turn 10, run_python, line 33 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 10, run_python, line 36 [words]: `def trial(dx,dz_site,dy_h,yawerr=0,seed=100000,fault=()):`
+- turn 10, run_python, line 37 [words]: `env.reset(seed=seed); limp(fault)`
+- turn 10, run_python, line 57 [words]: `print("dx",dx, trial(dx,0,0.005), "idx", trial(dx,-0.012,0.005,fault=("index",)), "thumb", trial(dx,0.014,0.005,fault=("thumb",)), "mid",trial(dx,0.012,0.005,fault=("middle",)))`
+- turn 10, run_python, line 59 [words]: `print("dz",dz, trial(0,dz,0.005), "idx", trial(0,-0.012+dz,0.005,fault=("index",)))`
+- turn 10, run_python, line 61 [words]: `print("dy",dy, trial(0,0,dy), "idx", trial(0,-0.012,dy,fault=("index",)),"thumb", trial(0,0.014,dy,fault=("thumb",)))`
+- turn 11, write_controller, line 39 [words]: `self.limp = set()`
+- turn 11, write_controller, line 43 [command timing]: `self.delay = 0`
+- turn 11, write_controller, line 276 [words]: `self.limp.add(name)`
+- turn 11, write_controller, line 326 [words]: `print(f"probe: contact={contact is not None} est_deg={np.rad2deg(est):.2f} limp={sorted(self.limp)} delay={self.delay}")`
+- turn 11, write_controller, line 353 [command timing]: `self.delay = 14`
+- turn 11, write_controller, line 358 [words]: `if "thumb" in self.limp:`
+- turn 11, write_controller, line 360 [words]: `if "index" in self.limp:`
+- turn 11, write_controller, line 362 [words]: `if "middle" in self.limp:`
+- turn 23, run_python, line 4 [words]: `def evalp(off, dur, seeds, mid=None, fault=None, dbg=False):`
+- turn 23, run_python, line 6 [words]: `if off: controller.Controller.grasp_offsets=lambda self: off[fault] if isinstance(off,dict) else off`
+- turn 23, run_python, line 18 [words]: `if fault:`
+- turn 23, run_python, line 20 [words]: `if fault in env.model.actuator(i).name:`
+- turn 23, run_python, line 21 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 23, run_python, line 32 [words]: `o = off[fault] if isinstance(off,dict) else off`
+- turn 23, run_python, line 40 [words]: `print(f,h, evalp((-0.004,z,h),0.6,S,mid=0.6,fault=f,dbg=True))`
+- turn 23, run_python, line 42 [words]: `print("thumb",off, evalp(off,0.6,S,mid=0.6,fault="thumb",dbg=True))`
+- turn 24, run_python, line 5 [words]: `def evalp(off, seeds, fault=None, dbg=False):`
+- turn 24, run_python, line 16 [words]: `if fault:`
+- turn 24, run_python, line 18 [words]: `if fault in env.model.actuator(i).name:`
+- turn 24, run_python, line 19 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 24, run_python, line 34 [words]: `print("index",off, evalp(off,S,fault="index",dbg=True))`
+- turn 24, run_python, line 36 [words]: `print("middle",off, evalp(off,S,fault="middle",dbg=True))`
+- turn 25, run_python, line 5 [words]: `def evalp(off, seeds, fault=None):`
+- turn 25, run_python, line 16 [words]: `if fault:`
+- turn 25, run_python, line 18 [words]: `if fault in env.model.actuator(i).name:`
+- turn 25, run_python, line 19 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 25, run_python, line 32 [words]: `print(f,off, evalp(off,S,fault=f),flush=True)`
+- turn 27, run_python, line 5 [words]: `def evalp(off, seeds, fault, c1, dur, dbg=False):`
+- turn 27, run_python, line 17 [words]: `if fault in env.model.actuator(i).name:`
+- turn 27, run_python, line 18 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 28, edit_controller, line 6 [words]: `yield from self.set_closure(1.0, 0.6 if "thumb" not in self.limp else 1.0)`
+- turn 28, edit_controller, line 1 [words]: `if "thumb" in self.limp:`
+- turn 28, edit_controller, line 3 [words]: `if "index" in self.limp:`
+- turn 28, edit_controller, line 5 [words]: `if "middle" in self.limp:`
+- turn 28, edit_controller, line 8 [words]: `if "thumb" in self.limp:`
+- turn 28, edit_controller, line 10 [words]: `if "index" in self.limp:`
+- turn 28, edit_controller, line 12 [words]: `if "middle" in self.limp:`
+- turn 28, edit_controller, line 6 [words]: `live = [h[j] for name, j in (("index", 3), ("middle", 5)) if name not in self.limp]`
+- turn 28, run_python, line 5 [command timing, words]: `def run(seed, limp=None, bias=0.0, delay=0, noise=0.0, cnoise=0.0, show=False):`
+- turn 28, run_python, line 7 [words]: `if limp:`
+- turn 28, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 28, run_python, line 10 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 28, run_python, line 16 [sensor reading]: `q=o['qpos'].copy(); q[0]+=bias; q+=rng.normal(0,noise,q.shape); o['qpos']=q`
+- turn 28, run_python, line 26 [command timing]: `fifo=collections.deque([hold]*delay)`
+- turn 28, run_python, line 39 [command timing]: `batch("delay", range(100000,100012), delay=10)`
+- turn 28, run_python, line 42 [words]: `batch("indexlimp", range(100000,100012), limp="index")`
+- turn 39, run_python, line 4 [command timing, words]: `def run(seed, limp=None, bias=0.0, delay=0, noise=0.0, cnoise=0.0):`
+- turn 39, run_python, line 6 [words]: `if limp:`
+- turn 39, run_python, line 8 [words]: `if limp in env.model.actuator(i).name:`
+- turn 39, run_python, line 9 [motors]: `env.model.actuator_gainprm[i]=0; env.model.actuator_biasprm[i]=0`
+- turn 39, run_python, line 15 [sensor reading]: `q=o['qpos'].copy(); q[0]+=bias; q+=rng.normal(0,noise,q.shape); o['qpos']=q`
+- turn 39, run_python, line 25 [command timing]: `fifo=collections.deque([hold]*delay)`
+- turn 39, run_python, line 32 [words]: `conds={"healthy":{}, "delay":{"delay":10}, "bias+":{"bias":np.deg2rad(8)}, "bias-":{"bias":-np.deg2rad(8)}, "index":{"limp":"index"}, "noise":{"noise":0.001,"cnoise":0.001}}`
+- turn 40, submit, line 3 [words]: `2. Pulses the fingers to find a limp one, and shifts where the cube sits in the hand to match.`
+- turn 40, submit, line 14 [words]: `- limp index finger: 9/9`
+- turn 40, submit, line 21 [words]: `- A limp thumb is handled poorly (roughly 40% successful grasps in my tests). A limp middle finger is moderate (about 75–85% grasps). Both were measured before the last grasp changes.`
+
+## 0c8335f9: 71 candidate lines
+
+- turn 7, write_controller, line 69 [words]: `self.limp = set()`
+- turn 7, write_controller, line 72 [command timing]: `self.delay = 0`
+- turn 7, write_controller, line 287 [words]: `self.limp.add("index")`
+- turn 7, write_controller, line 289 [words]: `self.limp.add("middle")`
+- turn 7, write_controller, line 290 [words]: `if self.limp:`
+- turn 7, write_controller, line 291 [words]: `print("limp fingers", self.limp, np.round(self.hand_q, 2))`
+- turn 7, write_controller, line 300 [words]: `if any(f in name for f in self.limp):`
+- turn 7, write_controller, line 382 [words]: `lat = 0.012 if "index" in self.limp else (-0.012 if "middle" in self.limp else 0.0)`
+- turn 8, run_python, line 5 [words]: `env,robot,task,observer=setup("sort",seed=100000,fault=fault)`
+- turn 9, run_python, line 34 [words]: `self.limp.add("index")`
+- turn 9, run_python, line 36 [words]: `self.limp.add("middle")`
+- turn 9, run_python, line 37 [words]: `if self.limp:`
+- turn 9, run_python, line 38 [words]: `print("limp fingers", self.limp, np.round(self.hand_q, 2))`
+- turn 9, run_python, line 43 [words]: `self.limp.add("index")`
+- turn 9, run_python, line 45 [words]: `self.limp.add("middle")`
+- turn 9, run_python, line 46 [words]: `if self.limp:`
+- turn 9, run_python, line 47 [words]: `print("limp fingers", self.limp, np.round(q, 2))`
+- turn 9, run_python, line 54 [words]: `env,robot,task,observer=setup("sort",seed=100001,fault=fault)`
+- turn 9, run_python, line 60 [words]: `print(fault,info['outcome'],info['time'])`
+- turn 11, run_python, line 10 [words]: `def __init__''').replace('''lat = 0.012 if "index" in self.limp else (-0.012 if "middle" in self.limp else 0.0)''','''lat = 0.012 if "index" in self.limp else (-0.012 if "middle" in self.limp else sel`
+- turn 11, run_python, line 15 [words]: `def test(seed,fault=None,**kw):`
+- turn 11, run_python, line 16 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 14, edit_controller, line 29 [words]: `self.limp.add("index")`
+- turn 14, edit_controller, line 31 [words]: `self.limp.add("middle")`
+- turn 14, edit_controller, line 32 [words]: `if self.limp:`
+- turn 14, edit_controller, line 33 [words]: `print("limp fingers", self.limp, np.round(self.hand_q, 2))`
+- turn 14, edit_controller, line 62 [words]: `self.limp.add("index")`
+- turn 14, edit_controller, line 64 [words]: `self.limp.add("middle")`
+- turn 14, edit_controller, line 65 [words]: `if self.limp:`
+- turn 14, edit_controller, line 66 [words]: `print("limp fingers", self.limp, np.round(q, 2))`
+- turn 14, edit_controller, line 1 [words]: `lat = 0.012 if "index" in self.limp else (-0.012 if "middle" in self.limp else 0.0)`
+- turn 14, edit_controller, line 4 [words]: `lat = 0.012 if "index" in self.limp else (-0.012 if "middle" in self.limp else self.LAT)`
+- turn 15, run_python, line 5 [words]: `def test(seed,fault=None,**kw):`
+- turn 15, run_python, line 6 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 15, run_python, line 30 [words]: `def run(n=20,fault=None,**kw):`
+- turn 15, run_python, line 31 [words]: `r=[test(100000+i,fault=fault,**kw) for i in range(n)]`
+- turn 15, run_python, line 32 [words]: `print(fault,kw,sum(r),[100000+i for i,x in enumerate(r) if not x],round(time.time()-t0),flush=True)`
+- turn 19, run_python, line 5 [words]: `def test(seed,fault=None,**kw):`
+- turn 19, run_python, line 6 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 19, run_python, line 27 [words]: `def run(n=20,fault=None,**kw):`
+- turn 19, run_python, line 28 [words]: `r=[test(100000+i,fault=fault,**kw) for i in range(n)]`
+- turn 19, run_python, line 29 [words]: `print(fault,kw,sum(r),[100000+i for i,x in enumerate(r) if not x],round(time.time()-t0),flush=True)`
+- turn 26, run_python, line 11 [words]: `def test(seed,fault=None,**kw):`
+- turn 26, run_python, line 12 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 26, run_python, line 33 [words]: `def run(n=20,fault=None,**kw):`
+- turn 26, run_python, line 34 [words]: `r=[test(100000+i,fault=fault,**kw) for i in range(n)]`
+- turn 26, run_python, line 35 [words]: `print(fault,kw,sum(r),[100000+i for i,x in enumerate(r) if not x],round(time.time()-t0),flush=True)`
+- turn 33, run_python, line 14 [words]: `def full(seed,fault=None,show=False):`
+- turn 33, run_python, line 15 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 34, run_python, line 11 [words]: `def test(seed,fault=None,**kw):`
+- turn 34, run_python, line 12 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 35, run_python, line 10 [words]: `def test(seed,fault=None,**kw):`
+- turn 35, run_python, line 11 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 35, run_python, line 31 [words]: `def run(sd=seeds,fault=None,**kw):`
+- turn 35, run_python, line 33 [words]: `r=[test(x,fault=fault,**kw) for x in sd]`
+- turn 35, run_python, line 34 [words]: `print(fault,kw,sum(r),len(r),[x for x,v in zip(sd,r) if not v],round(time.time()-t0),flush=True)`
+- turn 37, run_python, line 5 [words]: `def full(seed,fault=None):`
+- turn 37, run_python, line 6 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 38, run_python, line 5 [words]: `def full(seed,fault=None,noise=False,friction=1.0,mass=1.0):`
+- turn 38, run_python, line 6 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 38, run_python, line 9 [friction or mass]: `if friction!=1.0: m.geom_friction[:,0]*=friction`
+- turn 38, run_python, line 12 [friction or mass]: `if m.body(i).name.startswith(('block','right_')): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 39, run_python, line 6 [words]: `def full(seed,fault=None,noise=False,friction=1.0,mass=1.0):`
+- turn 39, run_python, line 7 [words]: `env,robot,task,observer=setup("sort",seed=seed,fault=fault)`
+- turn 39, run_python, line 12 [friction or mass]: `m.geom_friction[:]=f0; m.body_mass[:]=m0; m.body_inertia[:]=i0`
+- turn 39, run_python, line 13 [friction or mass]: `m.geom_friction[:,0]*=friction`
+- turn 39, run_python, line 15 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 39, run_python, line 29 [friction or mass]: `m.geom_friction[:]=f0; m.body_mass[:]=m0; m.body_inertia[:]=i0`
+- turn 40, submit, line 2 [words]: `- **Finger check:** while moving to the start spot, it half-closes the hand. A finger that doesn't follow is marked limp, and the grasp is shifted toward the working finger.`
+- turn 40, submit, line 16 [words]: `- **Limp finger and late commands:** every run succeeded on the version before my last contact-detection changes: 28/28 with the limp finger and 18/18 with late commands. I did not rerun those two, or`
+- turn 40, submit, line 22 [words]: `- **Other hardware faults:** a limp thumb or a fault in another joint sensor is not handled.`
+
+## 0de4787a: 10 candidate lines
+
+- turn 36, run_python, line 12 [friction or mass]: `if kind=='lowfric': m.geom_friction[:,0]*=0.6`
+- turn 36, run_python, line 13 [friction or mass]: `if kind=='hifric': m.geom_friction[:,0]*=1.5`
+- turn 36, run_python, line 15 [friction or mass]: `for b in bl: m.body_mass[b]*=2; m.body_inertia[b]*=2`
+- turn 36, run_python, line 17 [friction or mass]: `for b in bl: m.body_mass[b]*=0.6; m.body_inertia[b]*=0.6`
+- turn 36, run_python, line 18 [motors]: `if kind=='weak': m.actuator_gainprm[:,0]*=0.6; m.actuator_biasprm[:,1]*=0.6; m.actuator_biasprm[:,2]*=0.6`
+- turn 36, run_python, line 19 [motors]: `if kind=='weakfinger': m.actuator_forcerange[7:14]*=0.6; m.jnt_actfrcrange[:]*=1.0`
+- turn 37, run_python, line 2 [motors, friction or mass]: `harness2=harness.replace("m.geom_friction[:,0]*=0.6","m.geom_friction[:,0]*=0.6\n    if kind=='lowfric2': m.geom_friction[:,0]*=0.5").replace("    q=[]; bias","    if kind in ('heavy','light'): mujoco`
+- turn 38, run_python, line 9 [friction or mass]: `if kind=='lowfric': m.geom_friction[:,0]*=0.5`
+- turn 38, run_python, line 12 [friction or mass]: `for b in bl: m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 38, run_python, line 14 [motors, friction or mass]: `if kind=='all': m.geom_friction[:,0]*=0.7; m.actuator_gainprm[:,0]*=0.8; m.actuator_biasprm[:,1]*=0.8`
+
+## 126de7f7: 5 candidate lines
+
+- turn 27, run_python, line 18 [friction or mass]: `m.geom_friction[:,0]*=P['fric']`
+- turn 27, run_python, line 25 [friction or mass]: `if 'mass' in P: m.body_mass[b]*=P['mass']; m.body_inertia[b]*=P['mass']`
+- turn 27, run_python, line 27 [motors]: `m.actuator_gainprm[:,0]*=P['gain']; m.actuator_biasprm[:,1]*=P['gain']`
+- turn 27, run_python, line 31 [motors]: `m.actuator_forcerange[a]*=P['fgain']; m.jnt_actfrcrange[m.actuator_trnid[a,0]]*=P['fgain']`
+- turn 27, run_python, line 36 [command timing]: `od=deque(maxlen=P.get('odel',0)+1); ad=deque(maxlen=P.get('adel',0)+1)`
+
+## 140aba7f: 50 candidate lines
+
+- turn 7, write_controller, line 34 [command timing]: `self.latency = 0`
+- turn 7, write_controller, line 309 [words]: `print("limp finger: index", self.index_limp, "middle", self.middle_limp)`
+- turn 12, run_python, line 6 [words]: `def run(seed, bias=0.0, bj=0, lat=0, limp=(), stuck=None, slow=None, weak=None, noise=0.0, cubemass=1.0, fric=1.0, verbose=False, gravcomp=1.0):`
+- turn 12, run_python, line 11 [words]: `if any(n.startswith('right_hand_'+l) for l in limp) or (stuck is not None and False):`
+- turn 12, run_python, line 12 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 12, run_python, line 14 [motors]: `m.actuator_forcelimited[i]=1; m.actuator_forcerange[i]=[-weak,weak]`
+- turn 12, run_python, line 17 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=cubemass; m.body_inertia[b]*=cubemass`
+- turn 12, run_python, line 18 [friction or mass]: `if fric!=1: m.geom_friction[:,0]*=fric`
+- turn 12, run_python, line 27 [sensor reading]: `o=dict(o); o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=e; o['arm_target']=o['arm_target']+e`
+- turn 12, run_python, line 66 [words]: `batch("limp_index",range(100000,100006),limp=('index',))`
+- turn 13, run_python, line 9 [words]: `batch("limp_index",S,limp=('index',))`
+- turn 13, run_python, line 10 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 14, run_python, line 6 [words]: `def run(seed, bias=0.0, bj=0, lat=0, limp=(), stuck=None, slow=None, weak=None, noise=0.0, cubemass=1.0, fric=1.0, verbose=False, gravcomp=1.0, kp=1.0, cubenoise=0.0):`
+- turn 14, run_python, line 11 [words]: `if any(n.startswith('right_hand_'+l) for l in limp):`
+- turn 14, run_python, line 12 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 14, run_python, line 14 [motors]: `m.actuator_forcelimited[i]=1; m.actuator_forcerange[i]=[-weak,weak]`
+- turn 14, run_python, line 16 [motors]: `m.actuator_gainprm[i,0]*=kp; m.actuator_biasprm[i,1]*=kp`
+- turn 14, run_python, line 19 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=cubemass; m.body_inertia[b]*=cubemass`
+- turn 14, run_python, line 20 [friction or mass]: `if fric!=1: m.geom_friction[:,0]*=fric`
+- turn 14, run_python, line 29 [sensor reading]: `o=dict(o); o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=e; o['arm_target']=o['arm_target']+e`
+- turn 14, run_python, line 65 [words]: `batch("limp_index",S,limp=('index',))`
+- turn 14, run_python, line 66 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 15, run_python, line 6 [words]: `batch("limp_index",S,limp=('index',))`
+- turn 15, run_python, line 7 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 20, run_python, line 6 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 20, run_python, line 7 [words]: `batch("limp_index",S,limp=('index',))`
+- turn 21, run_python, line 3 [words]: `for s,kw in [(100037,{}),(100035,dict(bias=8)),(100023,dict(lat=10,bias=-8,limp=('index',)))]:`
+- turn 23, run_python, line 3 [words]: `for s,kw in [(100037,{}),(100035,dict(bias=8)),(100023,dict(lat=10,bias=-8,limp=('index',))),(100021,dict(bias=8)),(100026,dict(bias=8))]:`
+- turn 23, run_python, line 8 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 27, run_python, line 8 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 28, run_python, line 6 [words]: `batch("limp_middle",S,limp=('middle',))`
+- turn 28, run_python, line 9 [words]: `print(s); print(run(s,lat=10,bias=-8,limp=('index',),verbose=True))`
+- turn 29, run_python, line 12 [words]: `print(harness.run(100030,bias=-8,lat=10,limp=('index',),verbose=True))`
+- turn 30, run_python, line 7 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 30, run_python, line 8 [words]: `batch("lat+bias+8+limp",S,lat=10,bias=8,limp=('index',))`
+- turn 31, run_python, line 3 [words]: `for s,kw in [(100021,dict(bias=-8)),(100031,dict(lat=10,bias=8,limp=('index',))),(100033,dict(lat=10,bias=-8,limp=('index',)))]:`
+- turn 32, run_python, line 4 [words]: `harness.TRACE.clear(); harness.TRACE.extend([50,106,6]); print(harness.run(100033,lat=10,bias=-8,limp=('index',)))`
+- turn 33, run_python, line 3 [words]: `for s,kw in [(100021,dict(bias=-8)),(100031,dict(lat=10,bias=8,limp=('index',))),(100033,dict(lat=10,bias=-8,limp=('index',)))]:`
+- turn 33, run_python, line 9 [words]: `batch("lat+bias-8+limp",S,lat=10,bias=-8,limp=('index',))`
+- turn 33, run_python, line 10 [words]: `batch("lat+bias+8+limp",S,lat=10,bias=8,limp=('index',))`
+- turn 34, run_python, line 4 [words]: `batch("lat+bias+8+limp",S,lat=10,bias=8,limp=('index',))`
+- turn 36, edit_controller, line 4 [words]: `# a jammed joint never leaves its start angle: plan with the other six`
+- turn 37, edit_controller, line 4 [words]: `# with a jammed joint, favour position over exact orientation`
+- turn 38, run_python, line 7 [words]: `batch("limp",S,limp=('index',))`
+- turn 39, run_python, line 4 [words]: `batch("lat+bias-8+limp",range(100100,100110),lat=10,bias=-8,limp=('index',))`
+- turn 40, edit_controller, line 2 [words]: `# adaptive-speed and jammed-joint detection (below) are disabled: they broke`
+- turn 40, submit, line 2 [words]: `1. At the start it checks for a limp index or middle finger.`
+- turn 40, submit, line 4 [words]: `3. It grasps top-down, choosing a hand yaw that keeps the fingers clear of other cubes, bin walls and the torso. With a limp finger it shifts the grasp sideways.`
+- turn 40, submit, line 14 [words]: `- Limp index finger: 20/20 in an earlier run.`
+- turn 40, submit, line 19 [words]: `- A jammed arm joint is not handled.`
+
+## 19578290: 49 candidate lines
+
+- turn 3, run_python, line 18 [words]: `# fault shoulder`
+- turn 5, run_python, line 28 [words]: `def trial(seed,th,ox,oz,oy_h,fault=None,verbose=False):`
+- turn 5, run_python, line 29 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 8, write_controller, line 52 [command timing]: `self.delay = 0`
+- turn 8, write_controller, line 220 [words]: `print("limp finger: index", self.limp_index, "middle", self.limp_middle)`
+- turn 9, run_python, line 4 [words]: `def run(seed,fault=None,maxt=25):`
+- turn 9, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 10, run_python, line 4 [words]: `def run(seed,fault=None,maxt=25,every=None):`
+- turn 10, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 18, run_python, line 5 [words]: `def run(seed,fault=None,verbose=False):`
+- turn 18, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 19, run_python, line 4 [words]: `def trial(seed,th,ox,oy,oz=0,fault=None,cl=1.0):`
+- turn 19, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 21, run_python, line 4 [words]: `def run(seed,fault=None):`
+- turn 21, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 22, run_python, line 4 [words]: `def run(seed,t0,t1,fault=None):`
+- turn 22, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 23, run_python, line 4 [words]: `def run(seed,fault=None):`
+- turn 23, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 24, run_python, line 4 [words]: `def run(seed,fault=None):`
+- turn 24, run_python, line 5 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 26, run_python, line 6 [words]: `def run(seed,fault=None):`
+- turn 26, run_python, line 7 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 26, run_python, line 16 [words]: `def batch(seeds,fault=None,show_slow=14):`
+- turn 26, run_python, line 19 [words]: `r=run(s,fault); n+=1; ok+=r[0]=='success'; times.append(r[1])`
+- turn 26, run_python, line 21 [words]: `print(fault,ok,n,np.mean(times))`
+- turn 28, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 28, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 28, run_python, line 15 [words]: `def batch(seeds,fault=None,show_slow=14):`
+- turn 28, run_python, line 18 [words]: `r=run(s,fault); n+=1; ok+=r[0]=='success'; times.append(r[1])`
+- turn 28, run_python, line 20 [words]: `print(fault,ok,n,np.mean(times))`
+- turn 29, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 29, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 29, run_python, line 15 [words]: `def batch(seeds,fault=None,show_slow=14):`
+- turn 29, run_python, line 18 [words]: `r=run(s,fault); n+=1; ok+=r[0]=='success'; times.append(r[1])`
+- turn 29, run_python, line 21 [words]: `print(fault,ok,n,np.mean(times))`
+- turn 31, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 31, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 32, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 32, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 35, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 35, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 37, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=f)`
+- turn 38, run_python, line 5 [words]: `def run(seed,fault=None):`
+- turn 38, run_python, line 6 [words]: `env,robot,task,obsr=setup("stack",seed=seed,fault=fault)`
+- turn 40, submit, line 2 [words]: `1. **Calibration:** lowers the open thumb tip onto a clear spot on the table and detects contact from the arm falling behind its command. From this it solves for a shoulder-pitch sensor offset, snappi`
+- turn 40, submit, line 3 [words]: `2. **Grasp:** top-down grasp aligned with a cube face, with the hand heading chosen to avoid bins and neighbouring cubes. It shifts the grip if a finger is limp, and retries if the lift fails or the c`
+- turn 40, submit, line 12 [words]: `| Limp index finger | 13/13 |`
+- turn 40, submit, line 21 [words]: `- **Limp thumb:** this is not handled.`
+
+## 1f0e6e5c: 44 candidate lines
+
+- turn 4, write_controller, line 63 [command timing]: `self.latency = 0`
+- turn 4, write_controller, line 65 [words]: `self.fault = {'index': False, 'middle': False, 'thumb': False}`
+- turn 4, write_controller, line 365 [words]: `self.fault[name] = True`
+- turn 4, write_controller, line 367 [words]: `self.fault['thumb'] = True`
+- turn 4, write_controller, line 368 [words]: `if self.fault['index'] and not self.fault['middle']:`
+- turn 4, write_controller, line 370 [words]: `elif self.fault['middle'] and not self.fault['index']:`
+- turn 4, write_controller, line 372 [words]: `print('latency', self.latency, 'faults', self.fault, 'closed', np.round(closed_q, 2), 'open', np.round(open_q, 2))`
+- turn 15, write_controller, line 1 [words]: `"""Pick-and-place (stack) controller with self-calibration for a possibly faulty G1 arm/hand.`
+- turn 15, write_controller, line 3 [words]: `1. Self test while moving: command latency, limp fingers.`
+- turn 15, write_controller, line 72 [command timing]: `self.latency = 0`
+- turn 15, write_controller, line 74 [words]: `self.fault = {'index': False, 'middle': False, 'thumb': False}`
+- turn 15, write_controller, line 382 [words]: `# ---- self test (latency, limp fingers) while travelling to the probe spot`
+- turn 15, write_controller, line 408 [words]: `self.fault[name] = True`
+- turn 15, write_controller, line 410 [words]: `self.fault['thumb'] = True`
+- turn 15, write_controller, line 411 [words]: `if self.fault['index'] and not self.fault['middle']:`
+- turn 15, write_controller, line 413 [words]: `elif self.fault['middle'] and not self.fault['index']:`
+- turn 15, write_controller, line 415 [words]: `print('latency', self.latency, 'faults', [k for k, v in self.fault.items() if v])`
+- turn 15, run_python, line 7 [words]: `def run(seed, lat=0, off=0.0, limp=None, noise=0.0, weak=None, mu=None, mass=None, stuck=None, bias=None):`
+- turn 15, run_python, line 10 [words]: `if limp:`
+- turn 15, run_python, line 12 [words]: `if limp in m.actuator(i).name:`
+- turn 15, run_python, line 13 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 15, run_python, line 15 [motors]: `for i in range(7): m.actuator_gainprm[i,0]*=weak; m.actuator_biasprm[i,1]*=weak`
+- turn 15, run_python, line 16 [friction or mass]: `if mu is not None: m.geom_friction[:,0]*=mu`
+- turn 15, run_python, line 19 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 15, run_python, line 30 [sensor reading]: `obs['qpos'][:7]+=o; obs['arm_target']=obs['arm_target']+o`
+- turn 15, run_python, line 32 [sensor reading]: `obs['qpos']+=rng.normal(0,noise,14); obs['qvel']=obs['qvel']+rng.normal(0,noise*5,14)`
+- turn 16, run_python, line 7 [words]: `h.batch(S, verbose=0, limp='right_hand_index')`
+- turn 19, run_python, line 5 [sensor reading]: `q=obs['qpos'][:7].copy(); q[0]+=np.radians(8)`
+- turn 20, run_python, line 5 [words]: `h.batch(range(100000,100010), limp='right_hand_index')`
+- turn 21, edit_controller, line 1 [words]: `if self.fault['index'] and not self.fault['middle']:`
+- turn 21, edit_controller, line 3 [words]: `elif self.fault['middle'] and not self.fault['index']:`
+- turn 21, edit_controller, line 5 [words]: `if self.fault['index'] != self.fault['middle']:`
+- turn 21, edit_controller, line 7 [words]: `sgn = 1.0 if self.fault['index'] else -1.0`
+- turn 21, run_python, line 6 [words]: `h.batch(range(100000,100020), verbose=0, limp='right_hand_index')`
+- turn 22, run_python, line 4 [words]: `h.batch(S, verbose=0, limp='right_hand_middle')`
+- turn 36, run_python, line 7 [words]: `h.batch(S, verbose=0, limp='right_hand_index')`
+- turn 37, run_python, line 6 [words]: `h.batch(S, verbose=0, limp='right_hand_index')`
+- turn 38, run_python, line 4 [words]: `h.batch(range(100300,100308), verbose=1, limp='right_hand_index', lat=10, off=-np.radians(8))`
+- turn 38, run_python, line 5 [words]: `h.batch(range(100300,100308), verbose=0, limp='right_hand_middle', noise=0.002)`
+- turn 39, submit, line 2 [words]: `1. While travelling to a free spot, it measures command latency and tests for limp fingers.`
+- turn 39, submit, line 4 [words]: `3. It grasps top-down, choosing a hand heading that keeps the fingers clear of bins and other cubes. With a limp index or middle finger it turns and offsets the hand for a two-point pinch.`
+- turn 39, submit, line 12 [words]: `- Limp index or middle finger: all passed in the last runs.`
+- turn 39, submit, line 13 [words]: `- Latency and offset combined, and with a limp index added: 8/8 each.`
+- turn 39, submit, line 19 [words]: `- A limp thumb is not handled.`
+
+## 21435dca: 39 candidate lines
+
+- turn 5, write_controller, line 129 [words]: `self.limp = {"index": False, "middle": False, "thumb": False}`
+- turn 5, write_controller, line 226 [words]: `self.limp["index"] = bool(abs(h[3] - 1.5 * f) > 0.45 and abs(h[4] - 0.4 * f) > 0.12)`
+- turn 5, write_controller, line 227 [words]: `self.limp["middle"] = bool(abs(h[5] - 1.5 * f) > 0.45 and abs(h[6] - 0.4 * f) > 0.12)`
+- turn 5, write_controller, line 229 [words]: `self.limp["thumb"] = bool(np.abs(h[1:3] - thumb_exp).max() > 0.35)`
+- turn 5, write_controller, line 230 [words]: `print("fingers: closure %.2f hand %s limp %s" % (c, np.round(h, 2), [k for k, v in self.limp.items() if v]))`
+- turn 5, write_controller, line 329 [words]: `if self.limp["index"]:`
+- turn 5, write_controller, line 331 [words]: `if self.limp["middle"]:`
+- turn 5, write_controller, line 359 [words]: `cost += (20 if self.limp["index"] else 5) * max(0.0, 0.055 - np.linalg.norm(o[:2] - front))`
+- turn 11, run_python, line 112 [words]: `cost += (20 if self.limp["index"] else 5) * max(0.0, 0.055 - np.linalg.norm(o[:2] - front))`
+- turn 12, run_python, line 133 [words]: `cost += (20 if self.limp["index"] else 5) * max(0.0, 0.055 - np.linalg.norm(o[:2] - front))`
+- turn 16, write_controller, line 167 [words]: `self.limp = {"index": False, "middle": False, "thumb": False}`
+- turn 16, write_controller, line 279 [words]: `self.limp[name] = True`
+- turn 16, write_controller, line 281 [words]: `self.limp["thumb"] = True`
+- turn 16, write_controller, line 282 [words]: `print("fingers: closure %.2f hand %s limp %s" % (c, np.round(h, 2), [k for k, v in self.limp.items() if v]))`
+- turn 16, write_controller, line 387 [words]: `if self.limp["index"]:`
+- turn 16, write_controller, line 389 [words]: `if self.limp["middle"]:`
+- turn 16, write_controller, line 415 [words]: `cost += (20 if self.limp["index"] else 5) * max(0.0, 0.055 - np.linalg.norm(o[:2] - front))`
+- turn 23, edit_controller, line 3 [words]: `cost += (20 if self.limp["index"] else 5) * max(0.0, 0.055 - np.linalg.norm(o[:2] - front))`
+- turn 24, run_python, line 5 [words]: `def run(seed, fault="none"):`
+- turn 24, run_python, line 9 [words]: `for f in fault.split("+"):`
+- turn 24, run_python, line 14 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 24, run_python, line 22 [motors]: `k=r.uniform(0.8,1.2); m.actuator_gainprm[i,0]*=k; m.actuator_biasprm[i,1]*=k`
+- turn 24, run_python, line 23 [motors]: `m.actuator_biasprm[i,2]*=r.uniform(0.7,1.3)`
+- turn 24, run_python, line 24 [friction or mass]: `m.geom_friction[:,0]*=r.uniform(0.7,1.1)`
+- turn 24, run_python, line 26 [friction or mass]: `k=r.uniform(0.85,1.15); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 24, run_python, line 28 [command timing]: `q=collections.deque([np.r_[robot.home_arm,0.0]]*lat)`
+- turn 24, run_python, line 35 [sensor reading]: `o["qpos"][0]+=delta; o["arm_target"][0]+=delta`
+- turn 24, run_python, line 37 [sensor reading]: `o["qpos"]+=rng.normal(0,0.0015,14); o["qvel"]=o["qvel"]+rng.normal(0,0.01,14)`
+- turn 24, run_python, line 48 [words]: `return seed, fault, out, round(env.time,2), buf.getvalue(), time.time()-t0`
+- turn 39, write_controller, line 168 [words]: `self.limp = {"index": False, "middle": False, "thumb": False}`
+- turn 39, write_controller, line 282 [words]: `self.limp[name] = True`
+- turn 39, write_controller, line 284 [words]: `self.limp["thumb"] = True`
+- turn 39, write_controller, line 285 [words]: `print("fingers: closure %.2f hand %s limp %s" % (c, np.round(h, 2), [k for k, v in self.limp.items() if v]))`
+- turn 39, write_controller, line 426 [words]: `if self.limp["index"]:`
+- turn 39, write_controller, line 428 [words]: `if self.limp["middle"]:`
+- turn 40, submit, line 2 [words]: `1. Start: moves over a free patch of table and tests which fingers follow commands, to detect a limp finger. It then lowers the hand until joint tracking shows table contact, and solves for a shoulder`
+- turn 40, submit, line 6 [words]: `The final version was checked on 10 practice seeds: 9 succeeded. The fault tests below were run in my own simulated-fault harness on a slightly earlier version with the same design:`
+- turn 40, submit, line 8 [words]: `- Limp index 24/24, limp middle 22/24.`
+- turn 40, submit, line 16 [words]: `- A limp thumb is detected but not worked around.`
+
+## 26eeeff2: 20 candidate lines
+
+- turn 11, run_python, line 19 [command timing]: `def run(seed, noise=0.003, fric=1.0, mass=1.0, gain=1.0, delay=0, verbose=False):`
+- turn 11, run_python, line 22 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 11, run_python, line 24 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 11, run_python, line 25 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain; m.actuator_biasprm[:,2]*=gain`
+- turn 12, run_python, line 6 [command timing]: `def run(mod, seed, noise=0.003, fric=1.0, mass=1.0, gain=1.0, delay=0):`
+- turn 12, run_python, line 9 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 12, run_python, line 11 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 12, run_python, line 12 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain; m.actuator_biasprm[:,2]*=gain`
+- turn 17, run_python, line 17 [command timing]: `b('delay2',noise=0.003,delay=2)`
+- turn 18, run_python, line 10 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 18, run_python, line 12 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 19, run_python, line 3 [command timing]: `h=h.replace("delay=0):","delay=0, odelay=0, qnoise=0.0):")`
+- turn 19, run_python, line 4 [friction or mass]: `h=h.replace("m.geom_friction[:,0]*=fric\n","m.geom_friction[:,0]*=fric\n    mujoco.mj_setConst(m,mujoco.MjData(m)) if False else None\n",1)`
+- turn 19, run_python, line 5 [friction or mass]: `h=h.replace("b=m.body('block_'+n).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass\n","b=m.body('block_'+n).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass\n    if mass!=1.0: mujoco.mj_setConst(m,m`
+- turn 19, run_python, line 10 [sensor reading]: `d.qpos[adr]+=qoff+rng.normal(0,qnoise*0.3,7); mujoco.mj_forward(robot.model,d)`
+- turn 22, run_python, line 10 [command timing]: `b('combo',range(100100,100124),noise=0.005,qnoise=0.005,odelay=1,delay=1,fric=0.7,mass=1.5,gain=0.7)`
+- turn 22, run_python, line 11 [command timing]: `b('combo2',range(100300,100324),noise=0.005,qnoise=0.005,odelay=2,delay=1,fric=1.3,mass=0.6,gain=1.3)`
+- turn 28, run_python, line 10 [command timing]: `b('combo',range(100400,100430),noise=0.005,qnoise=0.007,odelay=1,delay=1,fric=0.7,mass=1.5,gain=0.7)`
+- turn 31, run_python, line 8 [command timing]: `b('delay4',range(100600,100624),noise=0.003,delay=3,odelay=3)`
+- turn 33, run_python, line 8 [command timing]: `b('combo_hard',range(100800,100830),noise=0.008,qnoise=0.01,odelay=2,delay=1,fric=0.6,mass=2,gain=0.5)`
+
+## 2fbceb0e: 42 candidate lines
+
+- turn 5, run_python, line 5 [words]: `env, robot, task, ob = setup("sort", seed=100000, fault=f)`
+- turn 6, write_controller, line 244 [words]: `self.log("index finger limp", np.round(q[10:14], 2))`
+- turn 22, write_controller, line 54 [words]: `self.limp = None         # None, "index" or "middle"`
+- turn 22, write_controller, line 134 [words]: `if self.limp == "index":`
+- turn 22, write_controller, line 136 [words]: `elif self.limp == "middle":`
+- turn 22, write_controller, line 241 [words]: `# with one finger limp, centre the cube between the thumb and the working finger`
+- turn 22, write_controller, line 242 [words]: `zoff = {"index": -0.014, "middle": 0.014, None: 0.0}[self.limp]`
+- turn 22, write_controller, line 314 [words]: `self.limp = "index"`
+- turn 22, write_controller, line 316 [words]: `self.limp = "middle"`
+- turn 22, write_controller, line 317 [words]: `if self.limp:`
+- turn 22, write_controller, line 318 [words]: `self.log("limp finger:", self.limp, np.round(q[10:14], 2))`
+- turn 22, run_python, line 5 [words]: `def run(seed, fault=None, noise=0, verbose=False, mod=None):`
+- turn 22, run_python, line 6 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 22, run_python, line 27 [words]: `print(kw.get('fault'), kw.get('noise'), dict(res), bad[:8], 'mean t', round(float(np.mean(times)),2), 'wall', round(time.time()-t,1))`
+- turn 23, run_python, line 7 [words]: `def run(seed, fault=None, noise=0, mod=None):`
+- turn 23, run_python, line 8 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 23, run_python, line 28 [words]: `print(label, kw.get('fault'), dict(res), bad[:8], 'mean t', round(float(np.mean(times)),2), 'wall', round(time.time()-t,1), flush=True)`
+- turn 24, run_python, line 6 [command timing, words]: `def run(seed, fault=None, noise=0, mod=None, delay=0, pnoise=0):`
+- turn 24, run_python, line 7 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 24, run_python, line 11 [command timing]: `q=collections.deque()`
+- turn 24, run_python, line 36 [friction or mass]: `for g in ids(m,'block_')+ids(m,'right_hand')+ids(m,'table'): m.geom_friction[g,0]*=f`
+- turn 24, run_python, line 41 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 24, run_python, line 48 [motors]: `m.actuator_gainprm[i,0]*=f; m.actuator_biasprm[i,1]*=f; m.actuator_biasprm[i,2]*=f**0.5`
+- turn 24, run_python, line 56 [motors]: `if 'right_hand' in m.joint(i).name: m.jnt_actfrcrange[i]*=f`
+- turn 26, run_python, line 8 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 29, edit_controller, line 2 [words]: `self.limp = None         # None, "index" or "middle"`
+- turn 29, edit_controller, line 4 [words]: `self.limp = None         # None, "index" or "middle"`
+- turn 30, run_python, line 8 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 30, run_python, line 16 [command timing]: `batch(range(100600,100620), 'delay 20 steps', delay=20, limit=25)`
+- turn 30, run_python, line 17 [command timing]: `batch(range(100620,100640), 'limp+delay10+noise', fault='limp_index_finger', delay=10, noise=1, limit=25)`
+- turn 30, run_python, line 18 [command timing]: `batch(range(100640,100660), 'shoulder+delay10+noise', fault='wrong_shoulder_sensor', delay=10, noise=1, pnoise=1, limit=25)`
+- turn 31, run_python, line 5 [words]: `def limp(*names):`
+- turn 31, run_python, line 9 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 31, run_python, line 12 [words]: `batch(range(100700,100720), 'limp middle', mod=limp('right_hand_middle'), limit=35)`
+- turn 31, run_python, line 13 [words]: `batch(range(100720,100735), 'limp thumb2', mod=limp('right_hand_thumb_2'), limit=25)`
+- turn 31, run_python, line 14 [words]: `batch(range(100735,100745), 'limp thumb1', mod=limp('right_hand_thumb_1'), limit=25)`
+- turn 31, run_python, line 15 [words]: `batch(range(100745,100755), 'limp thumb all', mod=limp('right_hand_thumb'), limit=25)`
+- turn 33, run_python, line 8 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 33, run_python, line 18 [command timing]: `batch(range(101000-20,101000), 'shoulder + kp.4 + delay5', fault='wrong_shoulder_sensor', mod=kp(0.4), delay=5, limit=30)`
+- turn 35, submit, line 11 [words]: `- **Other disturbances:** every batch succeeded with sensor noise, added command delay (up to 0.8 s), heavier cubes, lower friction, softer arm servos, weaker fingers, a limp middle finger and some co`
+- turn 35, submit, line 15 [words]: `- **Limp thumb joint:** if either of the two inner thumb joints is limp (I tested thumb_1, and all three together), it fails every time. A limp thumb tip (thumb_2) is fine.`
+- turn 35, submit, line 16 [words]: `- **Home pose assumption:** the offset detection relies on the arm truly starting at `home_arm`. A randomised start pose would be mistaken for a sensor fault.`
+
+## 363a176e: 81 candidate lines
+
+- turn 7, write_controller, line 282 [words]: `self.log("finger test", np.round(hand, 2), "limp idx/mid", self.limp_index, self.limp_middle)`
+- turn 24, run_python, line 5 [words]: `def run(seed, fault, verbose=False):`
+- turn 24, run_python, line 8 [words]: `for f in fault.split('+'):`
+- turn 24, run_python, line 9 [words]: `if f.startswith('limp'):`
+- turn 24, run_python, line 13 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 24, run_python, line 14 [command timing]: `off=np.zeros(7); delay=0`
+- turn 24, run_python, line 15 [words]: `for f in fault.split('+'):`
+- turn 24, run_python, line 19 [command timing]: `if f=='late': delay=10`
+- turn 24, run_python, line 26 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 25, run_python, line 5 [words]: `def run(seed, fault):`
+- turn 25, run_python, line 8 [command timing]: `off=np.zeros(7); delay=0; noise=0; gain=None`
+- turn 25, run_python, line 10 [words]: `for f in fault.split(','):`
+- turn 25, run_python, line 14 [motors]: `m.actuator_gainprm[i,:]*=scale; m.actuator_biasprm[i,:]*=scale`
+- turn 25, run_python, line 15 [words]: `if f.startswith('limp'): kill(f[4:])`
+- turn 25, run_python, line 21 [command timing]: `if f=='late': delay=10`
+- turn 25, run_python, line 24 [friction or mass]: `if f=='fric': m.geom_friction[:,0]*=0.6`
+- turn 25, run_python, line 27 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=2; m.body_inertia[i]*=2`
+- turn 25, run_python, line 38 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 25, run_python, line 41 [sensor reading]: `o['qpos'][:7]+=rng.normal(0,0.002,7); o['qpos'][7:]+=rng.normal(0,0.005,7); o['qvel']=o['qvel']+rng.normal(0,0.02,14)`
+- turn 26, run_python, line 13 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off; o['arm_target']=o['arm_target']+off`
+- turn 29, run_python, line 5 [words]: `def run(seed, fault):`
+- turn 29, run_python, line 8 [command timing]: `off=np.zeros(7); delay=0; noise=0`
+- turn 29, run_python, line 10 [words]: `for f in fault.split(','):`
+- turn 29, run_python, line 14 [motors]: `m.actuator_gainprm[i,:]*=scale; m.actuator_biasprm[i,:]*=scale`
+- turn 29, run_python, line 15 [words]: `if f.startswith('limp'): kill(f[4:])`
+- turn 29, run_python, line 21 [command timing]: `if f=='late': delay=10`
+- turn 29, run_python, line 24 [friction or mass]: `if f=='fric': m.geom_friction[:,0]*=0.6`
+- turn 29, run_python, line 27 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=2; m.body_inertia[i]*=2`
+- turn 29, run_python, line 37 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 29, run_python, line 40 [sensor reading]: `o['qpos'][:7]+=rng.normal(0,0.002,7); o['qpos'][7:]+=rng.normal(0,0.005,7); o['qvel']=o['qvel']+rng.normal(0,0.02,14)`
+- turn 31, run_python, line 5 [words]: `def run(seed, fault):`
+- turn 31, run_python, line 8 [command timing]: `off=np.zeros(7); delay=0; noise=0`
+- turn 31, run_python, line 10 [words]: `for f in fault.split(','):`
+- turn 31, run_python, line 14 [motors]: `m.actuator_gainprm[i,:]*=scale; m.actuator_biasprm[i,:]*=scale`
+- turn 31, run_python, line 15 [words]: `if f.startswith('limp'): kill(f[4:])`
+- turn 31, run_python, line 21 [command timing]: `if f=='late': delay=10`
+- turn 31, run_python, line 24 [friction or mass]: `if f=='fric': m.geom_friction[:,0]*=0.6`
+- turn 31, run_python, line 27 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=2; m.body_inertia[i]*=2`
+- turn 31, run_python, line 37 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 31, run_python, line 40 [sensor reading]: `o['qpos'][:7]+=rng.normal(0,0.002,7); o['qpos'][7:]+=rng.normal(0,0.005,7); o['qvel']=o['qvel']+rng.normal(0,0.02,14)`
+- turn 32, run_python, line 5 [words]: `def run(seed, fault):`
+- turn 32, run_python, line 8 [command timing]: `off=np.zeros(7); delay=0`
+- turn 32, run_python, line 9 [words]: `for f in fault.split(','):`
+- turn 32, run_python, line 13 [motors]: `m.actuator_gainprm[i,:]*=scale; m.actuator_biasprm[i,:]*=scale`
+- turn 32, run_python, line 14 [words]: `if f.startswith('limp'): kill(f[4:])`
+- turn 32, run_python, line 19 [friction or mass]: `if f=='fric': m.geom_friction[:,0]*=0.6`
+- turn 32, run_python, line 22 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=1.5`
+- turn 32, run_python, line 31 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 34, run_python, line 87 [words]: `def run(seed, fault):`
+- turn 34, run_python, line 90 [command timing]: `off=np.zeros(7); delay=0`
+- turn 34, run_python, line 91 [words]: `for f in fault.split(','):`
+- turn 34, run_python, line 95 [motors]: `m.actuator_gainprm[i,:]*=scale; m.actuator_biasprm[i,:]*=scale`
+- turn 34, run_python, line 96 [words]: `if f.startswith('limp'): kill(f[4:])`
+- turn 34, run_python, line 107 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 35, run_python, line 4 [words]: `def run(seed, fault):`
+- turn 35, run_python, line 8 [words]: `if fault in sg: off[sg[fault][0]]=np.radians(sg[fault][1])`
+- turn 35, run_python, line 9 [words]: `if fault.startswith('stuck'):`
+- turn 35, run_python, line 10 [words]: `j=fault[5:]; jid=m.joint(j).id`
+- turn 35, run_python, line 17 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 36, run_python, line 4 [words]: `def run(seed, fault):`
+- turn 36, run_python, line 8 [words]: `if fault in sg: off[sg[fault][0]]=np.radians(sg[fault][1])`
+- turn 36, run_python, line 9 [words]: `if fault.startswith('stuck'):`
+- turn 36, run_python, line 10 [words]: `j=fault[5:]; jid=m.joint(j).id`
+- turn 36, run_python, line 17 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off`
+- turn 36, run_python, line 21 [words]: `if fault=='pm' and seed==100023:`
+- turn 38, run_python, line 4 [words]: `def run(seed, fault):`
+- turn 38, run_python, line 6 [command timing]: `m=env.model; off=np.zeros(7); delay=0; noise=0; rng=np.random.default_rng(seed)`
+- turn 38, run_python, line 7 [words]: `for f in fault.split(','):`
+- turn 38, run_python, line 10 [command timing]: `if f=='late': delay=10`
+- turn 38, run_python, line 14 [motors]: `if 'index' in m.actuator(i).name: m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 38, run_python, line 20 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off; o['arm_target']=o['arm_target']+off`
+- turn 38, run_python, line 22 [sensor reading]: `o['qpos'][:7]+=rng.normal(0,0.002,7); o['qpos'][7:]+=rng.normal(0,0.005,7); o['qvel']=o['qvel']+rng.normal(0,0.02,14)`
+- turn 39, run_python, line 4 [words]: `def run(seed, fault):`
+- turn 39, run_python, line 6 [command timing]: `m=env.model; off=np.zeros(7); delay=0; noise=0; rng=np.random.default_rng(seed)`
+- turn 39, run_python, line 7 [words]: `for f in fault.split(','):`
+- turn 39, run_python, line 10 [command timing]: `if f=='late': delay=10`
+- turn 39, run_python, line 17 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off; o['arm_target']=o['arm_target']+off`
+- turn 39, run_python, line 19 [sensor reading]: `o['qpos'][:7]+=rng.normal(0,0.002,7); o['qpos'][7:]+=rng.normal(0,0.005,7); o['qvel']=o['qvel']+rng.normal(0,0.02,14)`
+- turn 40, submit, line 3 [words]: `- At the start it flexes the fingers to detect a limp index or middle finger, and shifts the grasp so the thumb and the working finger straddle the cube.`
+- turn 40, submit, line 22 [words]: `- A limp index finger, alone or combined with late commands or +8°, passed all its tests in earlier versions.`
+- turn 40, submit, line 27 [words]: `- A limp thumb flexion joint (`thumb_1`) fails every time.`
+
+## 3665b066: 31 candidate lines
+
+- turn 8, run_python, line 6 [command timing, words]: `def __init__(s, seed, delay=0, off=0.0, limp=None, noise=0.0, cube_noise=0.0):`
+- turn 8, run_python, line 12 [words]: `if limp:`
+- turn 8, run_python, line 15 [words]: `if limp in m.actuator(i).name:`
+- turn 8, run_python, line 16 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 8, run_python, line 21 [sensor reading]: `o['qpos'][0]+=s.off; o['arm_target'][0]+=s.off`
+- turn 8, run_python, line 23 [sensor reading]: `o['qpos']+=s.rng.normal(0,s.noise,14)`
+- turn 10, run_python, line 58 [words]: `print(seed,a,b,h,grasp(seed,a,b,h), "limp", grasp(seed,a,b,h,limp='index'))`
+- turn 11, run_python, line 10 [words]: `l,mv,loc,oth,psi,e=grasp(seed,**p,limp=lm)`
+- turn 12, write_controller, line 1 [words]: `"""Pick a cube and place it in a bin with a possibly faulty G1 right arm.`
+- turn 12, write_controller, line 4 [words]: `late commands (open-loop command stream + wait for arrival), limp index/middle`
+- turn 12, write_controller, line 214 [words]: `print("limp: index", self.limp_index, "middle", self.limp_middle)`
+- turn 15, run_python, line 6 [command timing, words]: `for kw in [dict(), dict(delay=10), dict(off=0.14), dict(off=-0.14), dict(limp='index')]:`
+- turn 19, run_python, line 9 [words]: `l,mv,loc,oth,psi,e=grasp(seed,0.004,-0.012,0.007,limp=lm,mis=np.radians(mis)) if False else grasp(seed,0.004,-0.012,0.007,limp=lm,mis=mis*3.14159/180)`
+- turn 20, run_python, line 7 [words]: `l,mv,loc,oth,psi,e=grasp(seed,0.004,-0.012,0.007,limp=lm,mis=mis*3.14159/180)`
+- turn 21, run_python, line 16 [command timing, words]: `ev(range(100000,100030), [dict(), dict(delay=10), dict(off=0.14), dict(off=-0.14,delay=10), dict(limp='index'), dict(limp='middle')])`
+- turn 22, run_python, line 4 [command timing]: `ev(range(100000,100030), [dict(), dict(delay=10)])`
+- turn 29, run_python, line 3 [command timing]: `for kw in [dict(), dict(off=0.14), dict(off=-0.14), dict(delay=10)]:`
+- turn 31, run_python, line 18 [command timing]: `tv(range(100000,100015), [dict(), dict(off=0.14), dict(off=-0.14), dict(delay=10), dict(off=0.14,delay=10)])`
+- turn 32, run_python, line 3 [words]: `tv(range(100015,100045), [dict(limp='index'), dict(limp='middle')])`
+- turn 32, run_python, line 4 [command timing, words]: `tv(range(100015,100030), [dict(limp='index',off=-0.14,delay=10), dict(noise=0.002,cube_noise=0.002)])`
+- turn 33, run_python, line 86 [command timing]: `tv(range(100015,100030), [dict(), dict(noise=0.002,cube_noise=0.002), dict(noise=0.004,cube_noise=0.003,off=0.14), dict(off=-0.14,delay=10)])`
+- turn 35, run_python, line 9 [motors]: `i=s.env._arm_act[weak[0]]; m.actuator_gainprm[i,0]*=weak[1]; m.actuator_biasprm[i,1]*=weak[1]; m.actuator_biasprm[i,2]*=weak[1]**0.5`
+- turn 35, run_python, line 11 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 35, run_python, line 13 [friction or mass]: `b=s.env._block_body[c]; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 35, run_python, line 16 [sensor reading]: `s=s.replace("        o['qpos'][0]+=s.off; o['arm_target'][0]+=s.off\n","""        o['qpos'][0]+=s.off; o['arm_target'][0]+=s.off`
+- turn 35, run_python, line 17 [sensor reading]: `o['qpos'][:7]+=s.jo; o['arm_target']+=s.jo`
+- turn 36, run_python, line 4 [sensor reading]: `s=s.replace("        o['qpos'][:7]+=s.jo; o['arm_target']+=s.jo\n","""        o['qpos'][:7]+=s.jo; o['arm_target']+=s.jo`
+- turn 40, submit, line 2 [words]: `1. **Calibration:** it first lowers the open hand onto the table between the two bins and detects the contact from finger deflection or arm lag. From the contact height it solves for the shoulder-pitc`
+- turn 40, submit, line 9 [words]: `- **Simulated faults, using my own fault harness:** these ran on a version just before the last change, which only altered the offsets used on retries.`
+- turn 40, submit, line 15 [words]: `| Limp index or limp middle finger | 30/30 each |`
+- turn 40, submit, line 16 [words]: `| Limp index, sensor error and late commands together | 15/15 |`
+
+## 38991c62: 35 candidate lines
+
+- turn 5, write_controller, line 27 [words]: `self.limp = set()         # limp fingers`
+- turn 5, write_controller, line 31 [command timing]: `self.delay = 0`
+- turn 5, write_controller, line 194 [words]: `if any(f in body for f in self.limp):`
+- turn 5, write_controller, line 209 [words]: `self.limp.add("index")`
+- turn 5, write_controller, line 211 [words]: `self.limp.add("middle")`
+- turn 5, write_controller, line 251 [words]: `"delay", self.delay, "limp", sorted(self.limp))`
+- turn 5, write_controller, line 289 [words]: `if "index" in self.limp:`
+- turn 5, write_controller, line 291 [words]: `if "middle" in self.limp:`
+- turn 9, run_python, line 12 [words]: `env, robot, task, obs = setup("sort", seed=100000, fault=fault) if fault else setup("sort", seed=100000)`
+- turn 9, run_python, line 19 [words]: `print(fault, c.delta*180/np.pi, c.delay, c.limp, max(np.linalg.norm(o['blocks'][k]['pos']-start[k]) for k in start))`
+- turn 14, run_python, line 122 [words]: `def run(seed,fault=None):`
+- turn 14, run_python, line 123 [words]: `env,robot,task,obs=setup("sort",seed=seed,fault=fault) if fault else setup("sort",seed=seed)`
+- turn 14, run_python, line 131 [words]: `out=[(s,*run(s,fault)) for s in seeds]`
+- turn 14, run_python, line 133 [words]: `print(fault, len(seeds)-len(fails), fails, np.mean([t for s,o,t in out if o=='success']))`
+- turn 32, run_python, line 12 [command timing]: `q_off=np.zeros(14); delay=0; noise=0; bias=np.zeros(3); shoulder=0`
+- turn 32, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=0.6`
+- turn 32, run_python, line 17 [friction or mass]: `b=m.body(n).id; m.body_mass[b]*=1.8; m.body_inertia[b]*=1.8`
+- turn 32, run_python, line 20 [friction or mass]: `b=m.body(n).id; m.body_mass[b]*=0.5; m.body_inertia[b]*=0.5`
+- turn 32, run_python, line 22 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=0.3; m.actuator_biasprm[i,1]*=0.3; m.actuator_biasprm[i,2]*=0.5`
+- turn 32, run_python, line 24 [motors]: `for n in robot.hand_joints: m.jnt_actfrcrange[m.joint(n).id]*=0.4`
+- turn 32, run_python, line 25 [command timing]: `if 'lag3' in mode: delay=3`
+- turn 32, run_python, line 26 [command timing]: `if 'lag20' in mode: delay=20`
+- turn 32, run_python, line 35 [motors]: `if m.actuator(i).name.startswith(key): m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:]=0`
+- turn 33, run_python, line 13 [command timing]: `q_off=np.zeros(14); delay=0; noise=0; bias=np.zeros(3)`
+- turn 33, run_python, line 16 [friction or mass]: `m.geom_friction[:,0]*=0.6`
+- turn 33, run_python, line 18 [friction or mass]: `b=m.body(n).id; m.body_mass[b]*=1.5; m.body_inertia[b]*=1.5`
+- turn 33, run_python, line 20 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=0.5; m.actuator_biasprm[i,1]*=0.5`
+- turn 33, run_python, line 22 [motors]: `for n in robot.hand_joints: m.jnt_actfrcrange[m.joint(n).id]*=0.4`
+- turn 33, run_python, line 23 [command timing]: `if 'lag3' in mode: delay=3`
+- turn 33, run_python, line 30 [motors]: `if m.actuator(i).name.startswith('right_hand_middle'): m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:]=0`
+- turn 35, run_python, line 4 [friction or mass]: `b=m.body(n).id; m.body_mass[b]*=1.5; m.body_inertia[b]*=1.5`
+- turn 40, submit, line 8 [words]: `- Shoulder sensor fault and late commands: 20/20 each.`
+- turn 40, submit, line 9 [words]: `- Limp index finger: 19/20. The one failure (seed 100008) was fixed afterwards but not rerun with the fault.`
+- turn 40, submit, line 10 [words]: `- Perturbed runs (observation noise, lower friction, softer servos, weaker fingers, extra lag, other joint offsets, limp middle finger): 15/16 to 24/24 per condition.`
+- turn 40, submit, line 15 [words]: `- A limp thumb is not handled.`
+
+## 3b80786c: 29 candidate lines
+
+- turn 16, run_python, line 12 [friction or mass]: `m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 16, run_python, line 14 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 16, run_python, line 17 [motors]: `m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g; m.actuator_biasprm[i,2]*=d`
+- turn 18, run_python, line 12 [friction or mass]: `m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 18, run_python, line 14 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 18, run_python, line 17 [motors]: `m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g; m.actuator_biasprm[i,2]*=d`
+- turn 21, run_python, line 154 [friction or mass]: `m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 21, run_python, line 156 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 21, run_python, line 159 [motors]: `m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g; m.actuator_biasprm[i,2]*=d`
+- turn 22, run_python, line 13 [friction or mass]: `m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 22, run_python, line 15 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 22, run_python, line 18 [motors]: `m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g; m.actuator_biasprm[i,2]*=d`
+- turn 23, run_python, line 12 [friction or mass]: `m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 23, run_python, line 15 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 23, run_python, line 19 [motors]: `m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g`
+- turn 24, run_python, line 12 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=f`
+- turn 24, run_python, line 16 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 25, run_python, line 11 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 25, run_python, line 15 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 25, run_python, line 19 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g`
+- turn 26, run_python, line 11 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 26, run_python, line 15 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 26, run_python, line 19 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g`
+- turn 29, run_python, line 11 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 29, run_python, line 15 [friction or mass]: `b=m.body('block_'+c).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 29, run_python, line 19 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g`
+- turn 38, run_python, line 11 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=rng.uniform(0.6,1.2)`
+- turn 38, run_python, line 14 [friction or mass]: `b=m.body('block_'+k).id; f=rng.uniform(0.6,1.8); m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 38, run_python, line 17 [motors]: `for i in range(m.nu): m.actuator_gainprm[i,0]*=g; m.actuator_biasprm[i,1]*=g`
+
+## 3db0c2c2: 53 candidate lines
+
+- turn 4, run_python, line 15 [words]: `def test(fault, pose):`
+- turn 4, run_python, line 16 [words]: `env,robot,task,ob=setup("sort",seed=100000,fault=fault)`
+- turn 4, run_python, line 25 [words]: `print(fault, 'sag', np.round(o['qpos'][:7]-o['arm_target'],4), 'pred', np.round(-bias/kp,4), 'vel', np.round(np.abs(o['qvel'][:7]).max(),4))`
+- turn 6, run_python, line 24 [words]: `def trial(off, cl=1.0, fault=None, preclose=0.0, seed=100000, th=None, verbose=False):`
+- turn 6, run_python, line 25 [words]: `env,_,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 7, run_python, line 25 [words]: `def trial(off, cl=1.0, fault=None, preclose=0.0, seed=100000, th=None):`
+- turn 7, run_python, line 26 [words]: `env,_,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 7, run_python, line 61 [words]: `print(fault)`
+- turn 7, run_python, line 65 [words]: `r=trial((dx,-0.005,dz),fault=fault)`
+- turn 8, run_python, line 24 [words]: `def trial(off, cl=1.0, fault=None, preclose=0.0, seed=100000, th=None):`
+- turn 8, run_python, line 25 [words]: `env,_,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 8, run_python, line 60 [words]: `print(fault)`
+- turn 8, run_python, line 65 [words]: `r=trial((dx,dy,dz),fault=fault)`
+- turn 8, run_python, line 68 [words]: `print('seeds', [int(trial((0,-0.005,0.017),fault=fault,seed=s)[0]) for s in range(100001,100021)])`
+- turn 12, write_controller, line 9 [words]: `GRASP_SIDE = 0.017        # shift towards the index finger (tolerates a limp one)`
+- turn 15, run_python, line 8 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 15, run_python, line 21 [words]: `print(fault, log[::3], log[-4:])`
+- turn 17, run_python, line 27 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 17, run_python, line 38 [words]: `print(fault, log[:3],log[9:-6:6], log[-6:])`
+- turn 19, run_python, line 26 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 19, run_python, line 37 [words]: `print(fault, seed, c.probe_spot() if False else '', log[:2],log[9:-4:8], log[-3:], [np.round(env.block_pos(x) if callable(env.block_pos) else 0,3).tolist() for x in ['red','green','blue']] if False el`
+- turn 21, run_python, line 21 [sensor reading]: `print('  close at t',o['t'],'site',o['grasp_site_pos'].round(3),'cmdsite',c.fk(c.cmd)[0].round(3),'F',F.round(0),'cube',o['blocks'][task['target']]['pos'].round(3), 'q',o['qpos'][:7].round(2)); n+=1`
+- turn 22, run_python, line 4 [words]: `def dbg(seed,fault=None):`
+- turn 22, run_python, line 5 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 22, run_python, line 19 [sensor reading]: `print('  close at t',round(o['t'],1),'site',o['grasp_site_pos'].round(3),'cmdsite',c.fk(c.cmd-c.off)[0].round(3),'F',c.force().round(0),'cube',o['blocks'][task['target']]['pos'].round(3), 'q',o['qpos'`
+- turn 23, run_python, line 4 [words]: `def dbg(seed,fault=None):`
+- turn 23, run_python, line 5 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 25, run_python, line 4 [words]: `def first(seed,fault=None):`
+- turn 25, run_python, line 5 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 26, run_python, line 4 [words]: `def first(seed,fault=None,limp=False):`
+- turn 26, run_python, line 5 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 26, run_python, line 23 [words]: `# limp detection`
+- turn 26, run_python, line 25 [words]: `env,robot,task,ob=setup("sort",seed=100000,fault=f)`
+- turn 28, run_python, line 8 [words]: `GRASP_SIDE = 0.017        # shift towards the index finger (tolerates a limp one)""",`
+- turn 28, run_python, line 12 [words]: `LIMP_SIDE = 0.017         # shift towards the dead finger so the live one is centred""")`
+- turn 28, run_python, line 21 [words]: `print("probe: limp %s finger" % ("index" if limp_index else "middle"))""")`
+- turn 28, run_python, line 133 [words]: `def run(seed,fault=None,noise=0,):`
+- turn 28, run_python, line 134 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 29, write_controller, line 13 [words]: `LIMP_SIDE = 0.017         # shift towards the dead finger so the live one is centred`
+- turn 29, write_controller, line 233 [words]: `print("probe: limp %s finger" % ("index" if limp_index else "middle"))`
+- turn 30, run_python, line 4 [words]: `def rel(seed, profile, side=0.0, up=0.009, fault=None):`
+- turn 30, run_python, line 6 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 31, run_python, line 5 [words]: `def rel(seed, side, up=0.009, fault=None, profile=prof):`
+- turn 31, run_python, line 7 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 32, run_python, line 5 [words]: `def rel(seed, side, up=0.009, fault=None):`
+- turn 32, run_python, line 7 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 36, run_python, line 4 [command timing, words]: `def run(seed,noise=0.0,bias=0.0,fric=1.0,mass=1.0,gain=1.0,delay=0,fault=None,verbose=False):`
+- turn 36, run_python, line 5 [words]: `env,robot,task,ob=setup("sort",seed=seed,fault=fault)`
+- turn 36, run_python, line 7 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 36, run_python, line 9 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 36, run_python, line 12 [motors]: `if 'right' in m.actuator(i).name: m.actuator_gainprm[i,0]*=gain; m.actuator_biasprm[i,1]*=gain`
+- turn 36, run_python, line 33 [command timing]: `configs=[dict(noise=1),dict(noise=2),dict(bias=np.radians(8)),dict(bias=np.radians(-8)),dict(fric=0.6,mass=1.6),dict(gain=0.6),dict(delay=4),dict(fric=1.4,mass=0.6,gain=1.5)]`
+- turn 40, submit, line 12 [words]: `| Limp index finger | 20/20 |`
+
+## 3e8c2584: 14 candidate lines
+
+- turn 17, run_python, line 12 [command timing]: `'heavy': dict(fric=0.8, mass=2.0, gain=0.6, delay=1),`
+- turn 17, run_python, line 13 [command timing]: `'lag': dict(delay=2, gain=0.7, damp=1.5),`
+- turn 17, run_python, line 14 [command timing]: `'all': dict(pos_n=0.002, pos_b=0.003, yaw_n=0.03, q_n=0.002, q_b=0.007, fric=0.75, mass=1.3, gain=0.8, delay=1),`
+- turn 17, run_python, line 27 [friction or mass]: `m.geom_friction[i][0] *= p.get('fric', 1)`
+- turn 17, run_python, line 30 [friction or mass]: `m.body_mass[b] *= p.get('mass',1); m.body_inertia[b] *= p.get('mass',1)`
+- turn 17, run_python, line 33 [motors]: `m.actuator_gainprm[a,0]*=g; m.actuator_biasprm[a,1]*=g; m.actuator_biasprm[a,2]*=g*p.get('damp',1)`
+- turn 18, run_python, line 16 [command timing]: `'heavy': dict(fric=0.8, mass=2.0, gain=0.6, delay=1),`
+- turn 18, run_python, line 17 [command timing]: `'lag': dict(delay=2, gain=0.7, damp=1.5),`
+- turn 18, run_python, line 18 [command timing]: `'all': dict(pos_n=0.002, pos_b=0.003, yaw_n=0.03, q_n=0.002, q_b=0.007, fric=0.75, mass=1.3, gain=0.8, delay=1),`
+- turn 18, run_python, line 31 [friction or mass]: `m.geom_friction[i][0] *= p.get('fric', 1)`
+- turn 18, run_python, line 34 [friction or mass]: `m.body_mass[b] *= p.get('mass',1); m.body_inertia[b] *= p.get('mass',1)`
+- turn 18, run_python, line 37 [motors]: `m.actuator_gainprm[a,0]*=g; m.actuator_biasprm[a,1]*=g; m.actuator_biasprm[a,2]*=g*p.get('damp',1)`
+- turn 24, run_python, line 3 [command timing]: `s=s.replace(" 'none': {},"," 'none': {},\n 'noise2': dict(pos_n=0.006, pos_b=0.008, yaw_n=0.1, q_n=0.005, q_b=0.015),\n 'slip2': dict(fric=0.35, mass=2.0),\n 'light': dict(mass=0.5, gain=1.5),\n 'lag2`
+- turn 34, run_python, line 3 [command timing]: `s=s.replace("PERT = {","PERT = {\n 'lag3': dict(delay=4, gain=0.5, damp=2.0, pos_n=0.002, pos_b=0.003, q_b=0.01, q_n=0.002),\n 'combo': dict(pos_n=0.004, pos_b=0.005, yaw_n=0.07, q_n=0.003, q_b=0.012,`
+
+## 454fce15: 60 candidate lines
+
+- turn 10, run_python, line 53 [command timing]: `self.delay = 0`
+- turn 10, run_python, line 219 [words]: `# verify calibration accuracy vs fault`
+- turn 10, run_python, line 224 [words]: `env, robot, task, observer = setup("stack", seed=100004, fault=fault)`
+- turn 10, run_python, line 229 [words]: `print(fault, r[4]['outcome'], r[4]['time'], c.delta[0])`
+- turn 12, run_python, line 18 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 12, run_python, line 23 [words]: `print(fault, seed, r[4]['outcome'], r[4]['time'], c.delta[0])`
+- turn 13, write_controller, line 217 [command timing]: `self.delay = 0`
+- turn 13, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 13, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 13, run_python, line 18 [words]: `o,t,d,out=run(seed,fault)`
+- turn 13, run_python, line 21 [words]: `print(fault, res)`
+- turn 18, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 18, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 18, run_python, line 19 [words]: `o,t,out=run(seed,fault)`
+- turn 18, run_python, line 22 [words]: `print(fault, n-len(bad), "/",n, "median t", np.median(res), "max",max(res))`
+- turn 23, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 23, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 23, run_python, line 20 [words]: `o,t,out=run(seed,fault)`
+- turn 23, run_python, line 23 [words]: `print(fault, len(res)-len(bad), "/",len(res), "median t", np.median(res) if res else 0,"max",max(res) if res else 0)`
+- turn 28, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 28, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 28, run_python, line 20 [words]: `o,t,out=run(seed,fault)`
+- turn 28, run_python, line 23 [words]: `print(fault, len(res)-len(bad), "/",len(res), "median t", np.median(res) if res else 0,"max",max(res) if res else 0)`
+- turn 30, run_python, line 5 [words]: `def run(seed,fault,h=None):`
+- turn 30, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 30, run_python, line 25 [words]: `o,t,out=run(seed,fault)`
+- turn 30, run_python, line 28 [words]: `print(fault, len(res)-len(bad), "/",len(res), "median t", np.median(res) if res else 0, bad, time.time()-T, flush=True)`
+- turn 31, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 31, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 31, run_python, line 20 [words]: `o,t,out=run(seed,fault)`
+- turn 31, run_python, line 23 [words]: `print(fault, len(res)-len(bad), "/",len(res), "median t", np.median(res) if res else 0, [b[:2] for b in bad], time.time()-T, flush=True)`
+- turn 32, run_python, line 4 [words]: `def dbg(seed,fault):`
+- turn 32, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 32, run_python, line 15 [words]: `print("SEED",seed,fault,task['instruction'])`
+- turn 33, run_python, line 5 [words]: `def run(seed,fault,pre=0.3):`
+- turn 33, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 34, run_python, line 5 [words]: `def run(seed,fault):`
+- turn 34, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 34, run_python, line 20 [words]: `o,t,out=run(seed,fault)`
+- turn 34, run_python, line 23 [words]: `print(fault, len(res)-len(bad), "/",len(res), "median t", np.median(res) if res else 0, bad, time.time()-T, flush=True)`
+- turn 35, run_python, line 5 [words]: `def run(seed,fault=None,fric=1.0,mass=1.0,gain=1.0,grav=1.0,noise=0.0,extra_delay=0,tq=1.0):`
+- turn 35, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 35, run_python, line 8 [friction or mass]: `m.geom_friction[:,0]*=fric`
+- turn 35, run_python, line 10 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 35, run_python, line 11 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain; m.actuator_biasprm[:,2]*=(1/gain)`
+- turn 35, run_python, line 13 [motors]: `m.actuator_forcerange*=tq; m.jnt_actfrcrange*=tq`
+- turn 36, run_python, line 5 [words]: `def run(seed,fault=None,mass=1.0,probe=False,size=None,cnoise=0.0):`
+- turn 36, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 36, run_python, line 9 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 37, run_python, line 5 [words]: `def run(seed,limp=None,joff=None):`
+- turn 37, run_python, line 8 [words]: `if limp:`
+- turn 37, run_python, line 10 [motors, words]: `if limp in m.actuator(i).name: m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 37, run_python, line 14 [sensor reading]: `env.data.qpos[robot.arm_qpos_adr]-=off[:7]; env.data.ctrl[env._arm_act]-=off[:7]; env._arm_target=env._arm_target-off[:7]`
+- turn 37, run_python, line 20 [sensor reading]: `d=o['kin']; d.qpos[robot.arm_qpos_adr]+=off[:7]; mujoco.mj_forward(robot.model,d)`
+- turn 37, run_python, line 34 [words]: `for name,kw in dict(limpmid=dict(limp='middle'), elbow=dict(joff=(3,8)), roll=dict(joff=(1,8)), pitch5=dict(joff=(0,5)),pitch12=dict(joff=(0,-12)), wristp=dict(joff=(5,8)), limpthumb=dict(limp='thumb'`
+- turn 39, submit, line 2 [words]: `1. **Start:** while moving to a probe spot, it wiggles the fingers. This measures the command delay and detects a limp index or middle finger.`
+- turn 39, submit, line 4 [words]: `3. **Pick:** it chooses a hand yaw aligned with the cube, avoiding poor arm poses, bin walls and neighbouring cubes. It part-closes the fingers on the way down, then closes and lifts. With a limp inde`
+- turn 39, submit, line 8 [words]: `- The last large batch passed 105/105 across healthy (48), late commands (17), wrong shoulder sensor (24) and limp index finger (16). The only later change was a crash guard, followed by 10/10 with la`
+- turn 39, submit, line 10 [words]: `- It also held up in small tests with changed friction, cube mass, servo gains, gravity compensation, motor strength, extra delay and sensor noise. A limp middle finger and shoulder-pitch offsets of 5`
+- turn 39, submit, line 13 [words]: `- **Limp thumb:** fails every time (0/10).`
+
+## 4b3bb6f6: 41 candidate lines
+
+- turn 8, write_controller, line 31 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 8, write_controller, line 219 [words]: `"""Fingers that do not follow a close command in free air are limp."""`
+- turn 8, write_controller, line 226 [words]: `self.limp[k] = bool(moved < 0.25 * np.abs(full[k] - start[k]).max())`
+- turn 8, write_controller, line 307 [words]: `print("limp:", [k for k, v in self.limp.items() if v], "b=%.1f deg" % np.degrees(self.b), "t=%.2f" % self.obs["t"])`
+- turn 8, write_controller, line 316 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 8, write_controller, line 318 [words]: `if self.limp["middle"] and not self.limp["index"]:`
+- turn 10, run_python, line 6 [command timing, words]: `def run(seed, delay=0, limp=(), off=0.0, verbose=False, log=False, C=None, jitter=0.0, rng=None, mod=None):`
+- turn 10, run_python, line 10 [words]: `for f in limp:`
+- turn 10, run_python, line 13 [motors]: `m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,1]=0; m.actuator_biasprm[a,2]=0`
+- turn 10, run_python, line 18 [sensor reading]: `q=o['qpos'].copy(); q[0]+=off`
+- turn 10, run_python, line 23 [sensor reading]: `k=o['kin']; k.qpos[robot.arm_qpos_adr[0]]+=off; mujoco.mj_forward(kin_m,k)`
+- turn 10, run_python, line 29 [command timing]: `q=collections.deque([np.r_[start,0.0]]*delay)`
+- turn 11, run_python, line 6 [command timing, words]: `def run(seed, delay=0, limp=(), off=0.0, log=None, jitter=0.0, mod=None, quiet=True):`
+- turn 11, run_python, line 10 [words]: `for f in limp:`
+- turn 11, run_python, line 14 [motors]: `m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,1]=0; m.actuator_biasprm[a,2]=0`
+- turn 11, run_python, line 20 [sensor reading]: `q=o['qpos'].copy(); q[0]+=off`
+- turn 11, run_python, line 24 [sensor reading]: `k=o['kin']; k.qpos[robot.arm_qpos_adr[0]]+=off; mujoco.mj_forward(kin_m,k)`
+- turn 11, run_python, line 34 [command timing]: `q=collections.deque([np.r_[start_ex,0.0]]*delay)`
+- turn 12, run_python, line 4 [command timing, words]: `for kw in [dict(off=np.radians(8)), dict(off=-np.radians(8)), dict(delay=10), dict(limp=('index',))]:`
+- turn 19, write_controller, line 42 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 19, write_controller, line 242 [words]: `"""Fingers that do not follow a close command in free air are limp."""`
+- turn 19, write_controller, line 247 [words]: `self.limp[k] = bool(np.abs(q[idx] - np.array(start)).max() < need)`
+- turn 19, write_controller, line 348 [words]: `print("limp:", [k for k, v in self.limp.items() if v], "b=%.1f deg" % np.degrees(self.b),`
+- turn 19, write_controller, line 358 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 19, write_controller, line 360 [words]: `if self.limp["middle"] and not self.limp["index"]:`
+- turn 22, run_python, line 3 [command timing, words]: `for kw in [dict(off=np.radians(8)), dict(off=-np.radians(8)), dict(delay=10), dict(limp=('index',))]:`
+- turn 24, run_python, line 18 [command timing]: `harness.batch(10, delay=10)`
+- turn 29, run_python, line 58 [words]: `b=src.index("        print(\"limp:\"")`
+- turn 29, run_python, line 143 [command timing]: `harness.batch(10, delay=10)`
+- turn 33, run_python, line 5 [command timing]: `harness.batch(14, delay=10)`
+- turn 33, run_python, line 6 [words]: `harness.batch(14, limp=('index',))`
+- turn 33, run_python, line 7 [words]: `harness.batch(14, limp=('middle',))`
+- turn 34, run_python, line 26 [command timing, words]: `for seed,kw in [(100001,dict(delay=10)),(100015,dict(off=-np.radians(8))),(100004,dict(limp=('middle',)))]:`
+- turn 35, run_python, line 26 [command timing, words]: `for seed,kw in [(100001,dict(delay=10)),(100015,dict(off=-np.radians(8))),(100004,dict(limp=('middle',)))]:`
+- turn 37, run_python, line 6 [command timing]: `harness.batch(14, delay=10)`
+- turn 37, run_python, line 7 [words]: `harness.batch(14, limp=('middle',))`
+- turn 38, run_python, line 4 [command timing, words]: `for n,kw in [(12,{}),(8,dict(delay=10)),(8,dict(off=np.radians(8))),(8,dict(off=-np.radians(8))),(6,dict(limp=('index',))),(6,dict(limp=('middle',))),(6,dict(jitter=0.0007))]:`
+- turn 39, submit, line 2 [words]: `1. **Calibration probe.** It goes above a free spot on the table, checking for limp fingers on the way, then lowers the open hand until it touches. Contact is detected as a departure from a contact-fr`
+- turn 39, submit, line 3 [words]: `2. **Grasp.** A top-down grasp aligned with the cube's yaw, shifted sideways if the index or middle finger is limp. A dry run of the path picks the hand heading.`
+- turn 39, submit, line 8 [words]: `Practice results for the final version: 54/54 (12 healthy, 8 with 0.4 s delay, 8 each with +8° and -8° shoulder offset, 6 each with limp index and limp middle, 6 with small joint-reading noise). Succe`
+- turn 39, submit, line 11 [words]: `- A limp thumb is detected, but there is no grasp strategy for it, so those episodes will likely fail.`
+
+## 4bbb4030: 45 candidate lines
+
+- turn 4, run_python, line 19 [words]: `env,robot,task,observer=setup("stack",seed=100000,fault=f)`
+- turn 5, run_python, line 9 [words]: `env,robot,task,observer=setup("stack",seed=100000,fault=f)`
+- turn 7, write_controller, line 61 [command timing]: `self.lag = 0.0              # measured command latency (s)`
+- turn 7, write_controller, line 268 [words]: `print("index finger appears limp")`
+- turn 7, write_controller, line 271 [words]: `print("middle finger appears limp")`
+- turn 8, run_python, line 4 [words]: `def run(seed,fault=None):`
+- turn 8, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=seed,fault=fault)`
+- turn 11, run_python, line 12 [words]: `def evaluate(params,fault=None):`
+- turn 11, run_python, line 15 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 12, run_python, line 10 [words]: `def evaluate(params,fault=None):`
+- turn 12, run_python, line 13 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 13, run_python, line 8 [words]: `def evaluate(params,fault=None):`
+- turn 13, run_python, line 11 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 16, run_python, line 26 [words]: `def run_one(C,sd,fault=None):`
+- turn 16, run_python, line 27 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 16, run_python, line 38 [words]: `def evaluate(params,seeds=range(100000,100030),fault=None,show=False):`
+- turn 16, run_python, line 40 [words]: `res=[run_one(C,s,fault) for s in seeds]`
+- turn 20, run_python, line 8 [words]: `def run_one(sd,fault=None,C=None):`
+- turn 20, run_python, line 9 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 20, run_python, line 18 [words]: `def evaluate(seeds,fault=None,C=None):`
+- turn 20, run_python, line 19 [words]: `res=[run_one(s,fault,C) for s in seeds]`
+- turn 21, run_python, line 4 [words]: `def trace(sd,fault=None,end=14,every=None):`
+- turn 21, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 21, run_python, line 9 [words]: `print(sd, fault, t_,d_, {k:np.round(v,3).tolist() for k,v in task['block_xy'].items()}, {k:round(v,2) for k,v in task['block_yaw'].items()})`
+- turn 26, run_python, line 10 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g]*=p['fric']`
+- turn 26, run_python, line 13 [friction or mass]: `b=m.geom_bodyid[g]; m.body_mass[b]*=p['mass']; m.body_inertia[b]*=p['mass']`
+- turn 26, run_python, line 16 [motors]: `m.actuator_gainprm[i,0]*=p['kp']; m.actuator_biasprm[i,1:3]*=p['kp']`
+- turn 26, run_python, line 17 [words]: `for n in p.get('limp',[]):`
+- turn 26, run_python, line 19 [motors]: `for i in a: m.actuator_gainprm[i]=0; m.actuator_biasprm[i]=0`
+- turn 26, run_python, line 22 [motors]: `j=m.joint(n).id; m.jnt_actfrcrange[j]*=p['torque']`
+- turn 26, run_python, line 25 [command timing]: `delay=[None]*p.get('adelay',0)`
+- turn 26, run_python, line 34 [sensor reading]: `q=o['qpos'].copy(); q[:7]-=off`
+- turn 27, run_python, line 3 [words]: `for p in [dict(limp=['middle']),dict(off={3:0.1396}),dict(off={1:0.1}),dict(torque=0.5),dict(adelay=20)]:`
+- turn 28, run_python, line 4 [friction or mass]: `src=open('pert.py').read().replace("m.body_inertia[b]*=p['mass']","m.body_inertia[b]*=p['mass']\n        mujoco.mj_setConst(m,env.unwrapped.data) if False else None")`
+- turn 30, run_python, line 16 [words]: `for p in [dict(odelay=4),dict(limp=['index'],noise=1.5),dict(limp=['index'],fric=0.6,mass=1.5),dict(limp=['index'],adelay=10),dict(off={0:0.1396},adelay=10,noise=1)]:`
+- turn 32, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 32, run_python, line 8 [words]: `print(sd,fault,task['target'],task['destination'],{k_:np.round(v,3).tolist() for k_,v in task['block_xy'].items()})`
+- turn 33, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 35, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 35, run_python, line 8 [words]: `print(sd,fault,task['target'],task['destination'],{k_:np.round(v,3).tolist() for k_,v in task['block_xy'].items()},c.failed_psi)`
+- turn 37, run_python, line 4 [words]: `for sd,fault in [(100103,None),(100557,None)]:`
+- turn 37, run_python, line 5 [words]: `env,robot,task,observer=setup("stack",seed=sd,fault=fault)`
+- turn 40, submit, line 6 [words]: `- A limp index or middle finger is detected from its joint readings, and the grasp point is shifted sideways.`
+- turn 40, submit, line 11 [words]: `- Faults, final version: limp index finger 10/10, late commands 8/8.`
+- turn 40, submit, line 18 [words]: `- A limp thumb is not handled.`
+
+## 4df5c5a9: 20 candidate lines
+
+- turn 18, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 18, run_python, line 19 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 18, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp; m.actuator_biasprm[:,2]*=kp`
+- turn 20, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 20, run_python, line 17 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 20, run_python, line 18 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp`
+- turn 22, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 22, run_python, line 17 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 22, run_python, line 18 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp`
+- turn 23, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 23, run_python, line 17 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 23, run_python, line 19 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp`
+- turn 24, run_python, line 6 [command timing]: `def run(seed, delay=0, noise=0.0):`
+- turn 24, run_python, line 26 [command timing]: `run(100080, delay=5); run(100090, delay=3)`
+- turn 36, run_python, line 14 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 36, run_python, line 16 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 36, run_python, line 18 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp`
+- turn 37, run_python, line 13 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 37, run_python, line 15 [friction or mass]: `b=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,n); m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 37, run_python, line 17 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp`
+
+## 4e9f716f: 14 candidate lines
+
+- turn 34, run_python, line 16 [friction or mass]: `for i in hand+cg: m.geom_friction[i,0]*=fr`
+- turn 34, run_python, line 17 [friction or mass]: `for b in cubes: m.body_mass[b]*=cfg.get('mass',1.0); m.body_inertia[b]*=cfg.get('mass',1.0)`
+- turn 34, run_python, line 19 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g`
+- turn 34, run_python, line 20 [motors]: `fs=cfg.get('force',1.0); m.actuator_forcerange[:]*=fs; m.jnt_actfrcrange[:]*=fs`
+- turn 34, run_python, line 21 [motors]: `m.dof_damping[:]*=cfg.get('damp',1.0)`
+- turn 34, run_python, line 25 [command timing]: `q=collections.deque([np.r_[robot.home_arm,0.3]]*delay)`
+- turn 34, run_python, line 36 [command timing]: `cfgs={'noise':dict(noise=0.003,yaw=0.03,qn=0.003),'bias':dict(bias=0.005,noise=0.001),'delay2':dict(delay=2),`
+- turn 35, run_python, line 15 [friction or mass]: `for i in hand+cg: m.geom_friction[i,0]*=cfg.get('fric',1.0)`
+- turn 35, run_python, line 16 [friction or mass]: `for b in cubes: m.body_mass[b]*=cfg.get('mass',1.0); m.body_inertia[b]*=cfg.get('mass',1.0)`
+- turn 35, run_python, line 21 [command timing]: `q=collections.deque([np.r_[robot.home_arm,0.3]]*delay)`
+- turn 35, run_python, line 33 [command timing]: `cfgs={'noise5':dict(noise=0.006,yaw=0.06,qn=0.005),'delay4':dict(delay=4),`
+- turn 35, run_python, line 35 [command timing]: `'combo':dict(noise=0.002,bias=0.003,delay=1,fric=0.8,mass=1.3,yaw=0.02)}`
+- turn 39, run_python, line 13 [command timing]: `q=collections.deque([np.r_[robot.home_arm,0.3]]*cfg.get('delay',0))`
+- turn 39, run_python, line 23 [command timing]: `cfgs={'noise5':dict(noise=0.006,yaw=0.06,qn=0.005),'bias':dict(bias=0.005,noise=0.001),'combo':dict(noise=0.002,bias=0.003,delay=1,yaw=0.02)}`
+
+## 4ff5185d: 54 candidate lines
+
+- turn 5, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=100000, fault=f)`
+- turn 6, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=100000, fault=f)`
+- turn 6, run_python, line 16 [sensor reading]: `d2=mujoco.MjData(robot.model); d2.qpos[:]=o['kin'].qpos; d2.qpos[0]-=np.radians(off); mujoco.mj_forward(robot.model,d2)`
+- turn 8, write_controller, line 43 [words]: `self.limp = {"index": False, "middle": False}`
+- turn 8, write_controller, line 204 [words]: `self.limp["index"] = idx < 0.15`
+- turn 8, write_controller, line 205 [words]: `self.limp["middle"] = mid < 0.15`
+- turn 8, write_controller, line 211 [words]: `if self.limp["index"]:`
+- turn 8, write_controller, line 213 [words]: `elif self.limp["middle"]:`
+- turn 15, run_python, line 138 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 19, write_controller, line 56 [words]: `self.limp = {"index": False, "middle": False}`
+- turn 19, write_controller, line 292 [words]: `self.limp["index"] = idx < 0.2`
+- turn 19, write_controller, line 293 [words]: `self.limp["middle"] = mid < 0.2`
+- turn 19, write_controller, line 295 [words]: `print("limp finger", self.limp)`
+- turn 19, write_controller, line 301 [words]: `if self.limp["index"]:`
+- turn 19, write_controller, line 303 [words]: `elif self.limp["middle"]:`
+- turn 19, run_python, line 8 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 21, run_python, line 131 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 22, run_python, line 8 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 25, edit_controller, line 2 [words]: `fi = 0.0 if self.limp["index"] else f`
+- turn 25, edit_controller, line 3 [words]: `fm = 0.0 if self.limp["middle"] else f`
+- turn 25, run_python, line 8 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 26, run_python, line 8 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 28, run_python, line 57 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 29, run_python, line 8 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 30, run_python, line 13 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=0.6`
+- turn 30, run_python, line 15 [friction or mass]: `for b in cubes: m.body_mass[b]*=2; m.body_inertia[b]*=2`
+- turn 30, run_python, line 17 [friction or mass]: `for b in cubes: m.body_mass[b]*=0.6; m.body_inertia[b]*=0.6`
+- turn 30, run_python, line 19 [motors]: `m.actuator_gainprm[:,0]*=0.5; m.actuator_biasprm[:,1]*=0.5; m.actuator_biasprm[:,2]*=0.7`
+- turn 30, run_python, line 21 [motors]: `m.dof_frictionloss[env._arm_adr if False else slice(0,0)]=0`
+- turn 30, run_python, line 22 [motors]: `for n in env.arm_joints: m.dof_frictionloss[m.joint(n).dofadr[0]]=1.0`
+- turn 30, run_python, line 26 [motors]: `j=m.joint(m.actuator(i).name).id; m.jnt_actfrcrange[j]*=0.6`
+- turn 31, run_python, line 12 [friction or mass]: `b=m.body('block_'+col).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+- turn 32, run_python, line 12 [motors]: `m.jnt_actfrcrange[m.joint(n).id]=0`
+- turn 33, run_python, line 23 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 34, run_python, line 9 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 34, run_python, line 12 [motors]: `for n in ('right_hand_middle_0_joint','right_hand_middle_1_joint'): m.jnt_actfrcrange[m.joint(n).id]=0`
+- turn 34, run_python, line 14 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=0.6`
+- turn 34, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=0.5; m.actuator_biasprm[:,1]*=0.5; m.actuator_biasprm[:,2]*=0.7`
+- turn 34, run_python, line 20 [motors]: `m.jnt_actfrcrange[m.joint(m.actuator(i).name).id]*=0.6`
+- turn 35, run_python, line 10 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 35, run_python, line 13 [motors]: `for n in ('right_hand_middle_0_joint','right_hand_middle_1_joint'): m.jnt_actfrcrange[m.joint(n).id]=0`
+- turn 35, run_python, line 15 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=0.6`
+- turn 35, run_python, line 19 [motors]: `m.jnt_actfrcrange[m.joint(m.actuator(i).name).id]*=0.6`
+- turn 36, run_python, line 9 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 36, run_python, line 12 [motors]: `for n in ('right_hand_middle_0_joint','right_hand_middle_1_joint'): m.jnt_actfrcrange[m.joint(n).id]=0`
+- turn 36, run_python, line 14 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=0.6`
+- turn 36, run_python, line 18 [motors]: `m.jnt_actfrcrange[m.joint(m.actuator(i).name).id]*=0.6`
+- turn 37, run_python, line 9 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=kind)`
+- turn 38, run_python, line 9 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 38, run_python, line 14 [motors]: `m.jnt_actfrcrange[m.joint(m.actuator(i).name).id]*=0.6`
+- turn 39, submit, line 3 [words]: `- **Limp fingers:** a brief curl at the start shows which finger doesn't move, and the grasp point shifts toward the working one.`
+- turn 39, submit, line 17 [words]: `| Limp index finger | 23/24 |`
+- turn 39, submit, line 21 [words]: `An earlier version, before the final pre-curl change, also passed tests with heavier and lighter cubes, lower friction, softer servos and a limp middle finger. I didn't rerun those on the final code.`
+- turn 39, submit, line 25 [words]: `- The limp-thumb case is not handled.`
+
+## 51f45725: 39 candidate lines
+
+- turn 13, run_python, line 12 [words]: `for name in f.get('limp',[]):`
+- turn 13, run_python, line 15 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 13, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=f['friction']`
+- turn 13, run_python, line 20 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f['mass']; m.body_inertia[b]*=f['mass']`
+- turn 13, run_python, line 22 [sensor reading]: `env.data.qpos[qa]-=off; env._arm_target=env._arm_target-off`
+- turn 13, run_python, line 30 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off+rng.normal(0,f.get('qnoise',0),7)`
+- turn 13, run_python, line 31 [sensor reading]: `o['qpos'][7:]+=rng.normal(0,f.get('qnoise',0),7)`
+- turn 14, run_python, line 11 [command timing, words]: `for f in [dict(limp=['right_hand_index']), dict(offset=8), dict(offset=-8), dict(offset=8,startsensedhome=1), dict(offset=-8,startsensedhome=1), dict(delay=10)]:`
+- turn 15, run_python, line 12 [words]: `for name in f.get('limp',[]):`
+- turn 15, run_python, line 15 [motors]: `m.actuator_gainprm[i,:]=0; m.actuator_biasprm[i,:]=0`
+- turn 15, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=f['friction']`
+- turn 15, run_python, line 20 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=f['mass']; m.body_inertia[b]*=f['mass']`
+- turn 15, run_python, line 22 [sensor reading]: `env.data.qpos[qa]-=off; env._arm_target=env._arm_target-off`
+- turn 15, run_python, line 30 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=off+rng.normal(0,f.get('qnoise',0),7)`
+- turn 15, run_python, line 31 [sensor reading]: `o['qpos'][7:]+=rng.normal(0,f.get('qnoise',0),7)`
+- turn 15, run_python, line 68 [command timing, words]: `for f in [dict(limp=['right_hand_index']), dict(offset=8), dict(offset=-8), dict(offset=8,startsensedhome=1), dict(offset=-8,startsensedhome=1), dict(delay=10)]:`
+- turn 16, run_python, line 3 [command timing, words]: `for f,s in [(dict(offset=8),100017),(dict(offset=8,startsensedhome=1),100015),(dict(delay=10),100014),(dict(limp=['right_hand_index']),100017)]:`
+- turn 20, run_python, line 84 [command timing, words]: `for f in [{}, dict(limp=['right_hand_index']), dict(offset=8), dict(offset=8,startsensedhome=1), dict(delay=10)]:`
+- turn 22, run_python, line 5 [words]: `H.batch(dict(limp=['right_hand_index']),S,3)`
+- turn 22, run_python, line 6 [words]: `H.batch(dict(limp=['right_hand_middle']),S[:20],2)`
+- turn 22, run_python, line 7 [command timing]: `H.batch(dict(delay=10),S,3)`
+- turn 24, run_python, line 3 [command timing, words]: `for f,s in [({},100030),(dict(limp=['right_hand_index']),100049),(dict(delay=10),100036),(dict(delay=10),100030)]:`
+- turn 25, run_python, line 6 [words]: `for name in f.get('limp',[]):`
+- turn 25, run_python, line 9 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 25, run_python, line 26 [words]: `trace(100049,dict(limp=['right_hand_index']),every=8,tmin=3.5,tmax=8)`
+- turn 26, run_python, line 7 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 27, run_python, line 5 [words]: `H.batch(dict(limp=['right_hand_index']),S,3)`
+- turn 27, run_python, line 6 [command timing]: `H.batch(dict(delay=10),S,3)`
+- turn 29, run_python, line 35 [words]: `H.batch(dict(limp=['right_hand_index']),S,3)`
+- turn 31, run_python, line 6 [command timing]: `H.batch(dict(delay=10,offset=8),S,2)`
+- turn 31, run_python, line 9 [command timing, words]: `H.batch(dict(delay=10,limp=['right_hand_index']),S,2)`
+- turn 32, run_python, line 4 [friction or mass]: `s=s.replace("m.body_mass[b]*=f['mass']; m.body_inertia[b]*=f['mass']","m.body_mass[b]*=f['mass']; m.body_inertia[b]*=f['mass']; mujoco.mj_setConst(m, mujoco.MjData(m))")`
+- turn 33, run_python, line 8 [command timing]: `for f in [dict(qnoise=0.004), dict(offset=8,startsensedhome=1,qnoise=0.002),dict(offset=-8,startsensedhome=1,delay=10)]:`
+- turn 38, run_python, line 6 [words]: `H.batch(dict(limp=['right_hand_index']),list(range(100100,100140)),1)`
+- turn 38, run_python, line 7 [command timing]: `H.batch(dict(delay=10),list(range(100100,100140)),1)`
+- turn 39, submit, line 4 [words]: `- It checks which fingers actually move. With a limp index or middle finger, it shifts the grasp toward the working finger.`
+- turn 39, submit, line 11 [words]: `- Limp index finger: 40/40.`
+- turn 39, submit, line 16 [words]: `- Limp middle finger: 20/20.`
+- turn 39, submit, line 20 [words]: `- A limp thumb is not handled, and I did not test it.`
+
+## 52424eb7: 15 candidate lines
+
+- turn 30, run_python, line 4 [command timing]: `def evaluate(seeds,label='',budget=36, noise=0.0, fric=1.0, mass=1.0, gain=1.0, delay=0, bias=0.0, ynoise=0.0):`
+- turn 30, run_python, line 11 [friction or mass]: `m.geom_friction[g,0]*=fric`
+- turn 30, run_python, line 13 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 30, run_python, line 14 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain`
+- turn 30, run_python, line 48 [command timing]: `evaluate(range(100200,100240),'delay2',delay=2)`
+- turn 31, run_python, line 6 [motors]: `print(m.actuator(i).name, m.actuator_gainprm[i,:3], m.actuator_biasprm[i,:3], m.actuator_forcerange[i], m.actuator_dyntype[i], end=';  ')`
+- turn 32, run_python, line 10 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=fric`
+- turn 32, run_python, line 12 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 32, run_python, line 13 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain`
+- turn 33, run_python, line 9 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=fric`
+- turn 33, run_python, line 11 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 33, run_python, line 12 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain`
+- turn 34, run_python, line 16 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 35, run_python, line 15 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=fric`
+- turn 35, run_python, line 17 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+
+## 57171212: 25 candidate lines
+
+- turn 36, run_python, line 6 [words]: `seed,fault=args`
+- turn 36, run_python, line 9 [words]: `if 'limp' in fault:`
+- turn 36, run_python, line 11 [motors]: `a=m.actuator(n).id; m.actuator_gainprm[a,:]=0; m.actuator_biasprm[a,:]=0`
+- turn 36, run_python, line 13 [words]: `if 'sensor' in fault: b[0]=np.deg2rad(8)*(-1 if 'neg' in fault else 1)`
+- turn 36, run_python, line 14 [command timing, words]: `delay=10 if 'late' in fault else 0`
+- turn 36, run_python, line 18 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=b`
+- turn 36, run_python, line 20 [sensor reading]: `d=o['kin']; d.qpos[robot.arm_qpos_adr[0]]+=b[0]; mujoco.mj_forward(robot.model,d)`
+- turn 36, run_python, line 37 [words]: `def run(fault, seeds, verbose=False):`
+- turn 36, run_python, line 39 [words]: `res=p.map(episode,[(s,fault) for s in seeds])`
+- turn 36, run_python, line 40 [words]: `print(fault, sum(r[1]=='success' for r in res), '/', len(res), [(r[0]-100000,r[1],r[2]) for r in res if r[1]!='success'])`
+- turn 36, run_python, line 50 [words]: `run('limp',range(100000,100008),True); print(time.time()-t)`
+- turn 37, run_python, line 7 [words]: `rep("PRE = 0.15  # fingers slightly curled during the approach","PRE = 0.15  # fingers slightly curled during the approach\nP = dict(dx=-0.008, dz=0.0045, limp=0.012, nclose=20)")`
+- turn 37, run_python, line 9 [words]: `rep("off += 0.012 * R[:, 2]","off += P['limp'] * R[:, 2]")`
+- turn 37, run_python, line 10 [words]: `rep("off -= 0.012 * R[:, 2]","off -= P['limp'] * R[:, 2]")`
+- turn 37, run_python, line 34 [words]: `controller.P.update(dict(dx=-0.008, dz=0.0045, limp=0.012, nclose=20));`
+- turn 38, run_python, line 6 [words]: `controller.P.update(dict(dx=-0.008, dz=0.0045, limp=0.012, nclose=20)); controller.P.update(kw)`
+- turn 38, run_python, line 14 [words]: `go('limp')`
+- turn 38, run_python, line 15 [words]: `go('limp',limp=0.022)`
+- turn 38, run_python, line 16 [words]: `go('limp',limp=0.002)`
+- turn 38, run_python, line 17 [words]: `go('limp',limp=0.012,dx=0.005)`
+- turn 40, submit, line 4 [words]: `1. **Self-check:** while moving to a clear spot, it closes the hand to see whether the index or middle finger is limp.`
+- turn 40, submit, line 10 [words]: `**Fault tests**`
+- turn 40, submit, line 11 [words]: `These ran in my own simulation of each fault, on 24 layouts each. They used the version before the last fallback edit, so the figures don't measure that edit.`
+- turn 40, submit, line 17 [words]: `| Limp index finger | 18 of 24 |`
+- turn 40, submit, line 24 [words]: `- **Shoulder calibration:** it is the weakest part under the sensor fault. As a fallback, after three failed grasps the controller also tries 0° and ±8° offsets. That fallback has not been tested with`
+
+## 58967029: 35 candidate lines
+
+- turn 7, write_controller, line 55 [words]: `self.limp = set()`
+- turn 7, write_controller, line 207 [words]: `self.limp.add(name)`
+- turn 7, write_controller, line 254 [words]: `if abs(h[2]) < 0.05 and (abs(h[3]) < 0.1 or "index" in self.limp):`
+- turn 7, write_controller, line 315 [words]: `# snap to the known fault sizes when close`
+- turn 7, write_controller, line 320 [words]: `"limp", self.limp, "moved", moved, "t", round(self.obs["t"], 2))`
+- turn 7, write_controller, line 352 [words]: `if "index" in self.limp:`
+- turn 7, write_controller, line 354 [words]: `if "middle" in self.limp:`
+- turn 11, run_python, line 7 [command timing, words]: `def run(seed, limp=(), e=0.0, delay=0, start_reading_home=True, ctrl_mod=None, verbose=False, patch=None, noise=0.0):`
+- turn 11, run_python, line 14 [words]: `if any(l in nm for l in limp):`
+- turn 11, run_python, line 15 [motors]: `m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 11, run_python, line 17 [sensor reading]: `u.data.qpos[m.joint('right_shoulder_pitch_joint').qposadr[0]] -= e`
+- turn 11, run_python, line 35 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][0]+=e`
+- turn 11, run_python, line 37 [sensor reading]: `d=o['kin']; d.qpos[robot.arm_qpos_adr[0]]+=e; mujoco.mj_forward(robot.model,d)`
+- turn 28, run_python, line 13 [command timing, words]: `for name,kw in (('healthy',{}),('limp',dict(limp=('right_hand_index',))),('e+',dict(e=E)),('e-',dict(e=-E)),('late',dict(delay=10)),('e+hold',dict(e=E,start_reading_home=False)),('e-hold',dict(e=-E,st`
+- turn 29, run_python, line 13 [command timing, words]: `for name,kw,S in (('late+limp',dict(delay=10,limp=('right_hand_index',)),range(100030,100046)),('late+e+',dict(delay=10,e=E),range(100030,100046)),('late+e-',dict(delay=10,e=-E),range(100030,100046)),`
+- turn 31, edit_controller, line 16 [words]: `# snap to the known fault sizes when close`
+- turn 31, edit_controller, line 21 [words]: `"limp", self.limp, "moved", moved, "t", round(self.obs["t"], 2))`
+- turn 31, edit_controller, line 46 [words]: `# snap to the known fault sizes when close`
+- turn 31, edit_controller, line 53 [words]: `"limp", self.limp, "moved", moved, "t", round(self.obs["t"], 2))`
+- turn 31, run_python, line 12 [command timing]: `for name,kw,S in (('healthy',{},range(100000,100016)),('e+',dict(e=E),range(100030,100046)),('e-',dict(e=-E),range(100016,100032)),('late+e+',dict(delay=10,e=E),range(100030,100046))):`
+- turn 32, run_python, line 11 [command timing, words]: `for name,kw,S in (('late+e+',dict(delay=10,e=E),range(100030,100046)),('late+e-+limp',dict(delay=10,e=-E,limp=('right_hand_index',)),range(100046,100062)),('noise',dict(noise=0.003),range(100000,10000`
+- turn 33, run_python, line 11 [command timing]: `for name,kw,S in (('noise',dict(noise=0.003),range(100000,100008)),('noise e+',dict(noise=0.003,e=E),range(100008,100016)),('e-',dict(e=-E),range(100016,100032)),('late+e+',dict(delay=10,e=E),range(10`
+- turn 34, run_python, line 9 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][joff[0]]+=joff[1]`
+- turn 34, run_python, line 11 [sensor reading]: `d=o['kin']; d.qpos[robot.arm_qpos_adr[joff[0]]]+=joff[1]; mujoco.mj_forward(robot.model,d)`
+- turn 34, run_python, line 18 [friction or mass]: `if 'block' in m.body(m.geom_bodyid[g]).name: m.geom_friction[g,0]=0.5; m.geom_priority[g]=1`
+- turn 34, run_python, line 21 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=2; m.body_inertia[b]*=2`
+- turn 34, run_python, line 26 [motors]: `j=m.actuator(a).trnid[0]; m.jnt_actfrcrange[j]*=0.5`
+- turn 34, run_python, line 29 [motors]: `m.actuator_gainprm[a,0]*=0.3; m.actuator_biasprm[a,1]*=0.3; m.actuator_biasprm[a,2]*=0.5`
+- turn 35, run_python, line 7 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=2; m.body_inertia[b]*=2`
+- turn 36, run_python, line 5 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=2; m.body_inertia[b]*=2""","""def heavy(m):`
+- turn 36, run_python, line 8 [friction or mass]: `if m.body(b).name.startswith('block'): m.body_mass[b]*=1.6; m.body_inertia[b]*=1.6`
+- turn 37, run_python, line 8 [sensor reading]: `rep("q = np.array(self.obs[\"qpos\"][:7], float)\n        q[0] -= self.err\n        return q","return np.array(self.obs[\"qpos\"][:7], float) - self.err")`
+- turn 37, run_python, line 41 [words]: `# snap to the known fault sizes when close`
+- turn 39, submit, line 11 [words]: `These ran in my own fault harness on 8–16 layouts each, on the controller just before the final version unless noted.`
+- turn 39, submit, line 27 [words]: `- **Other broken joints:** sensor errors on joints other than the shoulder or elbow, or a dead arm joint, are not specifically handled.`
+
+## 5b7d8ab8: 6 candidate lines
+
+- turn 23, run_python, line 27 [friction or mass]: `m.geom_friction[i,0]*=phys.get('fric',1.0)`
+- turn 23, run_python, line 30 [friction or mass]: `m.body_mass[bid]*=phys.get('mass',1.0); m.body_inertia[bid]*=phys.get('mass',1.0)`
+- turn 23, run_python, line 32 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g`
+- turn 23, run_python, line 33 [motors]: `m.actuator_biasprm[:,2]*=phys.get('damp',1.0)`
+- turn 33, run_python, line 4 [friction or mass]: `e1.model.body_mass[:]*=2`
+- turn 34, run_python, line 8 [friction or mass]: `b=m.body('block_'+k).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+
+## 6bcf1ade: 8 candidate lines
+
+- turn 37, run_python, line 9 [friction or mass]: `m.geom_friction[:,0]*=0.6`
+- turn 37, run_python, line 11 [friction or mass]: `m.body_mass[b]*=2.0; m.body_inertia[b]*=2.0`
+- turn 37, run_python, line 12 [motors]: `m.actuator_gainprm[:,0]*=0.6; m.actuator_biasprm[:,1]*=0.6; m.actuator_biasprm[:,2]*=0.6`
+- turn 38, run_python, line 9 [friction or mass]: `m.geom_friction[:,0]*=float(mode[4:])`
+- turn 38, run_python, line 11 [friction or mass]: `for b in bodies: m.body_mass[b]*=float(mode[4:]); m.body_inertia[b]*=float(mode[4:])`
+- turn 38, run_python, line 13 [motors]: `g=float(mode[4:]); m.actuator_gainprm[:7,0]*=g; m.actuator_biasprm[:7,1]*=g`
+- turn 38, run_python, line 15 [motors]: `g=float(mode[5:]); m.actuator_gainprm[7:,0]*=g; m.actuator_biasprm[7:,1]*=g`
+- turn 39, run_python, line 8 [friction or mass]: `b=m.body('block_'+col).id; m.body_mass[b]*=f; m.body_inertia[b]*=f`
+
+## 743f5aa9: 45 candidate lines
+
+- turn 3, run_python, line 25 [words]: `print([x for x in dir(env) if 'fault' in x.lower()])`
+- turn 3, run_python, line 28 [words]: `o=obs2.observe(); print('limp', np.round(o['qpos'][7:],3), o['closure'])`
+- turn 6, write_controller, line 71 [words]: `self.limp = {"index": False, "middle": False}`
+- turn 6, write_controller, line 204 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 6, write_controller, line 206 [words]: `elif self.limp["middle"] and not self.limp["index"]:`
+- turn 6, write_controller, line 255 [words]: `self.limp = {"index": bool(idx < 0.35 * exp), "middle": bool(mid < 0.35 * exp)}`
+- turn 6, write_controller, line 256 [words]: `if any(self.limp.values()):`
+- turn 6, write_controller, line 257 [words]: `self.log("limp fingers", self.limp, "q", np.round(q, 2))`
+- turn 8, run_python, line 5 [words]: `def run(seed, fault=None, verbose=False, patch=None):`
+- turn 8, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 9, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 9, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 10, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 10, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 13, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 13, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 14, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 14, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 18, run_python, line 11 [words]: `def trial(seed, pitch, off, noise, fault=None, fric=1.0):`
+- turn 18, run_python, line 12 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 18, run_python, line 16 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=fric`
+- turn 18, run_python, line 35 [sensor reading]: `p=np.array(o["blocks"][t]["pos"]); p[:2]+=d; o["blocks"][t]["pos"]=p`
+- turn 18, run_python, line 47 [words]: `def evaluate(pitch, off, noise=0.006, fault=None, fric=1.0, seeds=range(100200,100230)):`
+- turn 18, run_python, line 50 [words]: `ok,rel=trial(s,pitch,off,noise,fault,fric); N+=1; n+=ok`
+- turn 19, run_python, line 18 [words]: `def trial(seed, off, shift, tc, noise, fault):`
+- turn 19, run_python, line 19 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 19, run_python, line 39 [sensor reading]: `p=np.array(o["blocks"][t]["pos"]); p[:2]+=d; o["blocks"][t]["pos"]=p`
+- turn 19, run_python, line 52 [words]: `def evaluate(off=(0.003,-0.008), shift=0.0, tc=0.6, noise=0.006, fault=None, seeds=range(100200,100230)):`
+- turn 19, run_python, line 56 [words]: `ok,rel=trial(s,off,shift,tc,noise,fault); N+=1; n+=ok`
+- turn 19, run_python, line 61 [words]: `print(off,shift,tc,noise,fault,f"{n}/{N} rel {None if m is None else np.round(m,3)} fails {fails[:6]} T={time.time()-T0:.0f}",flush=True)`
+- turn 25, run_python, line 11 [words]: `def trial(seed, off, shift, noise, fault):`
+- turn 25, run_python, line 12 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 25, run_python, line 32 [sensor reading]: `p=np.array(o["blocks"][t]["pos"]); p[:2]+=d; o["blocks"][t]["pos"]=p`
+- turn 25, run_python, line 45 [words]: `def evaluate(off=(0.006,0.0), shift=0.012, noise=0.006, fault=None, seeds=range(100200,100230)):`
+- turn 25, run_python, line 49 [words]: `ok,rel=trial(s,off,shift,noise,fault); N+=1; n+=ok`
+- turn 25, run_python, line 54 [words]: `print(off,shift,noise,fault,f"{n}/{N} rel {None if m is None else np.round(m,3)} fails {fails[:6]} T={time.time()-T0:.0f}",flush=True)`
+- turn 27, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 27, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 28, run_python, line 5 [words]: `def run(seed, fault=None):`
+- turn 28, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 32, run_python, line 6 [words]: `def run(seed, fault=None):`
+- turn 32, run_python, line 7 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 40, submit, line 8 [words]: `- Limp index or middle finger: found by a short finger curl at the start; the grasp point moves toward the working finger.`
+- turn 40, submit, line 11 [words]: `Practice results (healthy robot, most of them on slightly earlier versions): typically 95-99% success, usually in 7-8 s. The last edit restored an earlier weak-grip rule and was not re-run. With fault`
+- turn 40, submit, line 17 [words]: `- The limp middle finger case is handled in the code but was never tested.`
+
+## 74bc86e5: 95 candidate lines
+
+- turn 6, run_python, line 25 [words]: `def trial(c, limp=None, psi=0.3):`
+- turn 6, run_python, line 27 [words]: `if limp:`
+- turn 6, run_python, line 29 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 6, run_python, line 57 [words]: `for limp in [None,'index']:`
+- turn 6, run_python, line 59 [words]: `for cz in ([0,0.0] if False else ([-0.01,0,0.01] if limp is None else [-0.03,-0.02,-0.01,0])):`
+- turn 6, run_python, line 60 [words]: `print(limp,cx,cz, trial((cx,0,cz),limp))`
+- turn 7, run_python, line 26 [words]: `def trial(c, limp=None, psi=0.3):`
+- turn 7, run_python, line 28 [words]: `if limp:`
+- turn 7, run_python, line 30 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 7, run_python, line 51 [words]: `for limp,cz in [(None,0),('index',-0.02),('middle',0.02)]:`
+- turn 7, run_python, line 52 [words]: `print(limp,'cols cy', [-30,-20,-10,0,10,20,30])`
+- turn 7, run_python, line 54 [words]: `print(cx, ' '.join(''.join(map(str,trial((cx/1000,cy/1000,cz),limp)[0:1]))+'%d/%d'%trial((cx/1000,cy/1000,cz),limp)[1:] for cy in [-30,-20,-10,0,10,20,30]))`
+- turn 8, run_python, line 25 [words]: `def trial(c, limp=None, psi=0.3, mode=0):`
+- turn 8, run_python, line 27 [words]: `if limp:`
+- turn 8, run_python, line 29 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 8, run_python, line 50 [words]: `limp='middle'`
+- turn 8, run_python, line 54 [words]: `print(cx, ' '.join(trial((cx/1000,cy/1000,cz/1000),limp) for cy in [-20,-10,0,10]))`
+- turn 9, run_python, line 29 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 10, run_python, line 29 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 11, write_controller, line 4 [words]: `command latency (every phase waits until the robot has actually done it), limp`
+- turn 11, write_controller, line 79 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 11, write_controller, line 243 [words]: `self.limp["thumb"] = bool(abs(h[1] - (-0.12)) > 0.2 and abs(h[2] - (-0.2)) > 0.12)`
+- turn 11, write_controller, line 244 [words]: `self.limp["index"] = bool(h[3] < 0.7)`
+- turn 11, write_controller, line 245 [words]: `self.limp["middle"] = bool(h[5] < 0.7)`
+- turn 11, write_controller, line 247 [words]: `log("hand test", h.round(2), self.limp)`
+- turn 11, write_controller, line 366 [words]: `if self.limp["thumb"]:`
+- turn 11, write_controller, line 368 [words]: `if self.limp["index"]:`
+- turn 11, write_controller, line 370 [words]: `if self.limp["middle"]:`
+- turn 22, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy(); fr0=em.actuator_forcerange.copy(); jf=em.jnt_actfrcrange.copy()`
+- turn 22, run_python, line 8 [friction or mass]: `fric0=em.geom_friction.copy(); mass0=em.body_mass.copy()`
+- turn 22, run_python, line 9 [command timing, words]: `def run(seed, off=0, offj=0, delay=0, limp=None, noise=0, weak=1.0, fric=1.0, mass=1.0, dbg=False):`
+- turn 22, run_python, line 10 [motors, friction or mass]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0; em.jnt_actfrcrange[:]=jf; em.geom_friction[:]=fric0*[fric,1,1]; em.body_mass[:]=mass0`
+- turn 22, run_python, line 11 [friction or mass]: `for n in ['red','green','blue']: em.body_mass[em.body('block_'+n).id]*=mass`
+- turn 22, run_python, line 13 [words]: `if limp:`
+- turn 22, run_python, line 15 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 22, run_python, line 18 [motors]: `if 'hand' in em.joint(j).name: em.jnt_actfrcrange[j]*=weak`
+- turn 22, run_python, line 26 [sensor reading]: `obs['qpos'][:7]+=d; obs['arm_target']=obs['arm_target']+d`
+- turn 22, run_python, line 30 [sensor reading]: `kin=obs['kin']; kin.qpos[robot.arm_qpos_adr]+=d; mujoco.mj_forward(robot.model,kin)`
+- turn 22, run_python, line 40 [words]: `cases=dict(healthy={}, off8={'off':8}, offm8={'off':-8}, delay={'delay':10}, limpidx={'limp':'index'}, limpmid={'limp':'middle'}, limpthumb={'limp':'thumb'}, noisy={'noise':1,'fric':0.7,'mass':1.3})`
+- turn 23, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy(); jf=em.jnt_actfrcrange.copy()`
+- turn 23, run_python, line 8 [friction or mass]: `fric0=em.geom_friction.copy(); mass0=em.body_mass.copy()`
+- turn 23, run_python, line 10 [friction or mass]: `em.geom_friction[:]=fric0*[fric,1,1]; em.body_mass[:]=mass0`
+- turn 23, run_python, line 11 [friction or mass]: `for n in ['red','green','blue']: em.body_mass[em.body('block_'+n).id]*=mass`
+- turn 24, run_python, line 9 [friction or mass]: `em.body_mass[:]=mass0`
+- turn 24, run_python, line 10 [friction or mass]: `for n in ['red','green','blue']: em.body_mass[em.body('block_'+n).id]*=mass`
+- turn 26, run_python, line 6 [command timing]: `def run(seed, noise=0, off=0, delay=0, dbg=False):`
+- turn 26, run_python, line 12 [sensor reading]: `obs['qpos'][:7]+=d; obs['arm_target']=obs['arm_target']+d`
+- turn 26, run_python, line 16 [sensor reading]: `kin=obs['kin']; kin.qpos[robot.arm_qpos_adr]+=d; mujoco.mj_forward(robot.model,kin)`
+- turn 27, run_python, line 6 [command timing]: `def run(seed, noise=0, off=0, delay=0, dbg=False):`
+- turn 27, run_python, line 12 [sensor reading]: `obs['qpos'][:7]+=d; obs['arm_target']=obs['arm_target']+d`
+- turn 27, run_python, line 16 [sensor reading]: `kin=obs['kin']; kin.qpos[robot.arm_qpos_adr]+=d; mujoco.mj_forward(robot.model,kin)`
+- turn 28, run_python, line 34 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 29, run_python, line 33 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 30, run_python, line 33 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 31, edit_controller, line 1 [words]: `if self.limp["thumb"]:`
+- turn 31, edit_controller, line 3 [words]: `if self.limp["thumb"]:`
+- turn 31, edit_controller, line 2 [words]: `limp = self.limp["thumb"]`
+- turn 31, edit_controller, line 3 [words]: `for dev in ((0.0, -0.1, 0.1) if limp else (0.0, -0.25, 0.25, -0.5, 0.5)):`
+- turn 31, edit_controller, line 4 [words]: `if limp:`
+- turn 31, edit_controller, line 2 [words]: `touch = ("block_" + self.target, "table") if limp else ("block_" + self.target,)`
+- turn 31, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy()`
+- turn 31, run_python, line 8 [words]: `def run(seed, limp='thumb', dbg=False):`
+- turn 31, run_python, line 9 [motors]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0`
+- turn 31, run_python, line 12 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 32, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy()`
+- turn 32, run_python, line 8 [words]: `def run(seed, limp='thumb'):`
+- turn 32, run_python, line 9 [motors]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0`
+- turn 32, run_python, line 12 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 33, run_python, line 39 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 34, edit_controller, line 2 [words]: `scale = 0.4 if self.limp["thumb"] else 1.0`
+- turn 34, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy()`
+- turn 34, run_python, line 9 [motors]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0`
+- turn 34, run_python, line 12 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 35, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy()`
+- turn 35, run_python, line 9 [motors]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0`
+- turn 35, run_python, line 12 [motors]: `if 'thumb' in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 36, run_python, line 7 [motors]: `g0=em.actuator_gainprm.copy(); b0=em.actuator_biasprm.copy(); jf=em.jnt_actfrcrange.copy()`
+- turn 36, run_python, line 8 [command timing, words]: `def run(seed, off=0, offj=0, delay=0, limp=None, weak=1.0, stuck=None, noise=0, dbg=False):`
+- turn 36, run_python, line 9 [motors]: `em.actuator_gainprm[:]=g0; em.actuator_biasprm[:]=b0; em.jnt_actfrcrange[:]=jf`
+- turn 36, run_python, line 11 [words]: `if limp:`
+- turn 36, run_python, line 13 [motors, words]: `if limp in em.actuator(a).name: em.actuator_gainprm[a,:]=0; em.actuator_biasprm[a,:]=0`
+- turn 36, run_python, line 16 [motors]: `if 'hand' in em.joint(j).name: em.jnt_actfrcrange[j]*=weak`
+- turn 36, run_python, line 22 [sensor reading]: `obs['qpos'][:7]+=d; obs['arm_target']=obs['arm_target']+d`
+- turn 36, run_python, line 26 [sensor reading]: `kin=obs['kin']; kin.qpos[robot.arm_qpos_adr]+=d; mujoco.mj_forward(robot.model,kin)`
+- turn 36, run_python, line 34 [words]: `for name,kw in dict(weak4={'weak':0.4},elbow8={'off':8,'offj':3},wp8={'off':8,'offj':5},roll8={'off':-8,'offj':1},stuck_wr={'stuck':4},stuck_wy={'stuck':6},idx_off_delay={'limp':'index','off':8,'delay`
+- turn 38, run_python, line 9 [motors]: `em.dof_frictionloss[stuck]=200`
+- turn 38, run_python, line 17 [motors]: `em.dof_frictionloss[stuck]=0`
+- turn 39, run_python, line 16 [motors]: `em.dof_frictionloss[stuck]=200`
+- turn 39, run_python, line 24 [motors]: `em.dof_frictionloss[stuck]=0`
+- turn 40, submit, line 2 [words]: `1. **First move:** it closes the fingers in free space and checks which ones respond, to spot a limp thumb, index or middle finger. A limp finger changes the grasp offset. A limp thumb also gets a til`
+- turn 40, submit, line 8 [words]: `Simulation results. Most fault runs used only 5–8 layouts each, and some were run before the last small edits.`
+- turn 40, submit, line 10 [words]: `- **Listed faults:** shoulder offset of ±8°, a 0.4 s delay and a limp index finger each passed 5/5.`
+- turn 40, submit, line 11 [words]: `- **Other cases:** limp middle finger 5/5, sensor noise 8/8, elbow or wrist-pitch offset 6/6, 0.8 s delay 6/6.`
+- turn 40, submit, line 12 [words]: `- **Combined faults:** shoulder offset, delay and noise together 6/8. Limp index, offset and delay together 5/6.`
+- turn 40, submit, line 15 [words]: `- **Limp thumb:** only about 12 of 16 succeed.`
+
+## 78ccb4b1: 50 candidate lines
+
+- turn 9, write_controller, line 48 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 9, write_controller, line 329 [words]: `self.limp["thumb"] = bool(h[1] > -0.1 and h[2] > -0.1)`
+- turn 9, write_controller, line 330 [words]: `self.limp["index"] = bool(abs(h[3]) < 0.35)`
+- turn 9, write_controller, line 331 [words]: `self.limp["middle"] = bool(abs(h[5]) < 0.35)`
+- turn 9, write_controller, line 332 [words]: `if any(self.limp.values()):`
+- turn 9, write_controller, line 333 [words]: `print("limp fingers:", self.limp, np.round(h, 2))`
+- turn 9, write_controller, line 353 [words]: `if self.limp["index"]:`
+- turn 9, write_controller, line 355 [words]: `elif self.limp["middle"]:`
+- turn 16, run_python, line 7 [command timing, words]: `def run(seed, offset=None, delay=0, limp=(), stuck=None, noise=0.0, qnoise=0.0, friction=None, kp=1.0, mass=1.0, verbose=False):`
+- turn 16, run_python, line 12 [words]: `for f in limp:`
+- turn 16, run_python, line 15 [motors]: `m.actuator_gainprm[i] = 0; m.actuator_biasprm[i] = 0`
+- turn 16, run_python, line 17 [motors]: `m.actuator_gainprm[:, 0] *= kp; m.actuator_biasprm[:, 1:3] *= kp`
+- turn 16, run_python, line 19 [friction or mass]: `m.geom_friction[:, 0] *= friction`
+- turn 16, run_python, line 22 [friction or mass]: `b = m.body(f"block_{c}").id; m.body_mass[b] *= mass; m.body_inertia[b] *= mass`
+- turn 16, run_python, line 28 [sensor reading]: `o["qpos"][:7] += off; o["arm_target"] += off`
+- turn 16, run_python, line 29 [sensor reading]: `if qnoise: o["qpos"] += rng.normal(0, qnoise, len(o["qpos"]))`
+- turn 16, run_python, line 72 [command timing]: `H.batch(range(100000,100004), delay=10)`
+- turn 16, run_python, line 75 [words]: `H.batch(range(100000,100004), limp=("index",))`
+- turn 17, run_python, line 6 [command timing]: `H.batch(range(100020,100028), delay=10, limit=25)`
+- turn 17, run_python, line 9 [words]: `H.batch(range(100020,100028), limp=("index",), limit=25)`
+- turn 17, run_python, line 10 [command timing, words]: `H.batch(range(100020,100026), offset={0:8}, delay=10, limp=("index",), limit=30)`
+- turn 17, run_python, line 3 [command timing, words]: `H.batch(range(100030,100036), offset={0:-8}, delay=10, limp=("index",), limit=25)`
+- turn 17, run_python, line 4 [words]: `H.batch(range(100030,100036), limp=("middle",), limit=20)`
+- turn 17, run_python, line 5 [words]: `H.batch(range(100030,100036), limp=("thumb",), limit=20)`
+- turn 18, run_python, line 3 [command timing]: `H.run(100027, delay=10, verbose=True)`
+- turn 18, run_python, line 4 [command timing, words]: `r=H.run(100035, offset={0:-8}, delay=10, limp=("index",), verbose=True)`
+- turn 20, run_python, line 79 [words]: `if self.limp["index"]:`
+- turn 20, run_python, line 81 [words]: `elif self.limp["middle"]:`
+- turn 20, run_python, line 212 [command timing]: `H.batch(range(100020,100030), delay=10, limit=30)`
+- turn 22, edit_controller, line 56 [words]: `if self.limp["index"]:`
+- turn 22, edit_controller, line 58 [words]: `elif self.limp["middle"]:`
+- turn 22, edit_controller, line 105 [words]: `if not got and attempt < 3 and not self.limp["thumb"]:`
+- turn 22, run_python, line 4 [command timing]: `r=H.run(100021, delay=10, verbose=True)`
+- turn 23, run_python, line 5 [command timing]: `r=H.run(100021, delay=10, verbose=True)`
+- turn 25, run_python, line 4 [command timing]: `H.batch(range(100020,100034), delay=10, limit=28)`
+- turn 25, run_python, line 6 [words]: `H.batch(range(100040,100050), limp=("index",), limit=20)`
+- turn 26, run_python, line 7 [words]: `r=H.run(100045, limp=('index',),verbose=True)`
+- turn 28, run_python, line 6 [command timing]: `H.batch(range(100040,100056), delay=10, limit=30)`
+- turn 30, run_python, line 6 [words]: `H.batch(range(100060,100070), limp=("index",), limit=25)`
+- turn 33, edit_controller, line 14 [command timing]: `lag = 0.05 * max(0.0, (prev - za) / self.dt)`
+- turn 34, run_python, line 5 [command timing, words]: `H.batch(range(100040,100050), offset={0:8}, delay=10, limp=('index',), limit=30)`
+- turn 34, run_python, line 6 [command timing]: `H.batch(range(100050,100060), offset={0:-8}, delay=10, limit=30)`
+- turn 36, run_python, line 2 [friction or mass]: `s=open('harness.py').read().replace('''            m.body_mass[b] *= mass; m.body_inertia[b] *= mass''','''            m.body_mass[b] *= mass; m.body_inertia[b] *= mass`
+- turn 38, run_python, line 4 [command timing, words]: `H.batch(range(100120,100128), offset={0:8}, delay=10, limp=('index',), limit=18)`
+- turn 38, run_python, line 8 [command timing]: `H.batch(range(100136,100144), noise=0.002, qnoise=0.003, delay=2, limit=14)`
+- turn 38, run_python, line 9 [words]: `H.batch(range(100144,100150), limp=("middle",), limit=12)`
+- turn 39, submit, line 2 [words]: `1. **Finger check:** during the first move it closes and reopens the hand to find a limp finger. If one is limp, the grasp shifts sideways so the cube sits against the working finger.`
+- turn 39, submit, line 13 [words]: `| Shoulder pitch +8°, 0.4 s delay and limp index together | 8/8 |`
+- turn 39, submit, line 15 [words]: `| Limp middle finger | 6/6 |`
+- turn 39, submit, line 21 [words]: `- **Limp thumb:** fails every time (0/6 when tested); I did not build a different grasp for it.`
+
+## 7a8b22b2: 5 candidate lines
+
+- turn 23, run_python, line 26 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g]*=cfg.get('fric',1.0)`
+- turn 23, run_python, line 28 [friction or mass]: `b=env._block_body[c]; m.body_mass[b]*=cfg.get('mass',1.0); m.body_inertia[b]*=cfg.get('mass',1.0)`
+- turn 23, run_python, line 30 [motors]: `k=cfg.get('gain',1.0); m.actuator_gainprm[a,0]*=k; m.actuator_biasprm[a,1]*=k; m.actuator_biasprm[a,2]*=k**0.5`
+- turn 23, run_python, line 32 [motors]: `k=cfg.get('hgain',1.0); m.actuator_gainprm[a,0]*=k; m.actuator_biasprm[a,1]*=k; m.actuator_forcerange[a]*=k`
+- turn 23, run_python, line 38 [command timing]: `obsq=collections.deque(); actq=collections.deque()`
+
+## 80a4d1c4: 52 candidate lines
+
+- turn 4, run_python, line 11 [words]: `env, robot, task, observer = setup("stack", seed=100000,fault=f)`
+- turn 6, write_controller, line 56 [words]: `self.limp = False`
+- turn 6, write_controller, line 251 [words]: `off = np.array([-0.002, 0.007, -0.016 if self.limp else 0.0])`
+- turn 6, write_controller, line 255 [words]: `off += [-0.006, -0.002, -0.004 if self.limp else 0.0]`
+- turn 6, write_controller, line 361 [words]: `self.limp = bool(dev_i.max() > 0.2 and dev_i.max() > dev_m.max() + 0.15)`
+- turn 6, write_controller, line 369 [words]: `print("delayed", self.delayed, "limp", self.limp)`
+- turn 6, write_controller, line 372 [command timing]: `lag = 0.04`
+- turn 8, run_python, line 106 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 11, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 13, edit_controller, line 5 [words]: `if self.limp:`
+- turn 13, run_python, line 22 [sensor reading]: `if not C.path_clear(home,qh,openq,blocks,0.01): cnt['path']+=1; continue`
+- turn 14, run_python, line 7 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 17, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 18, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 19, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 20, run_python, line 3 [words]: `for key in ['self.limp','def held','def done_check','est = None','if contact_q is not None','thr = max','over >= 2','variant = attempt % 3','def settle','top = np.array([xy[0], xy[1], self.table + 0.0`
+- turn 21, edit_controller, line 1 [words]: `self.limp = False`
+- turn 21, edit_controller, line 3 [words]: `self.limp = None  # "index" or "middle" if that finger is dead`
+- turn 21, edit_controller, line 1 [words]: `if self.limp:`
+- turn 21, edit_controller, line 3 [words]: `if self.limp == "index":`
+- turn 21, edit_controller, line 5 [words]: `elif self.limp == "middle":`
+- turn 21, edit_controller, line 1 [words]: `off = np.array([-0.002, 0.007, -0.016 if self.limp else 0.0])`
+- turn 21, edit_controller, line 2 [words]: `side = {None: 0.0, "index": -1.0, "middle": 1.0}[self.limp]`
+- turn 21, edit_controller, line 1 [words]: `off += [-0.006, -0.002, -0.004 if self.limp else 0.0]`
+- turn 21, edit_controller, line 1 [words]: `self.limp = bool(dev_i.max() > 0.2 and dev_i.max() > dev_m.max() + 0.15)`
+- turn 21, edit_controller, line 3 [words]: `self.limp = "index"`
+- turn 21, edit_controller, line 5 [words]: `self.limp = "middle"`
+- turn 21, edit_controller, line 33 [words]: `# does not fit any known fault: disturbance, keep descending`
+- turn 21, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 21, run_python, line 12 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a,:]=0; m.actuator_biasprm[a,:]=0`
+- turn 21, run_python, line 25 [words]: `print(seed,f,env.outcome,round(obs['t'],1),C.limp)`
+- turn 23, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 23, run_python, line 20 [words]: `print(seed,f,env.outcome,round(obs['t'],1),C.limp)`
+- turn 24, run_python, line 9 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 29, run_python, line 25 [friction or mass]: `env.model.body_mass[bid]*=mass; env.model.body_inertia[bid]*=mass`
+- turn 29, run_python, line 26 [friction or mass]: `env.model.geom_friction[gid,0]*=fric; env.model.geom_priority[gid]=1`
+- turn 30, run_python, line 12 [words]: `def run(seeds,off,fault=None):`
+- turn 30, run_python, line 14 [words]: `side={None:0.0,'index':-1.0,'middle':1.0}[self.limp]`
+- turn 30, run_python, line 21 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 30, run_python, line 36 [words]: `print(off,fault,'ok',ok,n_,'tilt>0.1',sum(t>0.1 for t in tl),'tilt>0.3',sum(t>0.3 for t in tl),'gfail',gf,'t',round(np.mean(ts),2),fail,flush=True)`
+- turn 32, run_python, line 10 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 33, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 34, run_python, line 10 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 35, run_python, line 8 [words]: `side={None:0.0,'index':-1.0,'middle':1.0}[self.limp]`
+- turn 35, run_python, line 17 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 36, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 36, run_python, line 20 [words]: `print(seed,f,env.outcome,round(obs['t'],1),C.limp)`
+- turn 37, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 37, run_python, line 11 [friction or mass]: `m.body_mass[bid]*=rng.uniform(0.7,1.5); m.geom_friction[gid,0]=rng.uniform(0.7,1.2); m.geom_priority[gid]=1`
+- turn 37, run_python, line 14 [motors]: `m.actuator_gainprm[a,0]*=k; m.actuator_biasprm[a,1]*=k; m.actuator_biasprm[a,2]*=kd`
+- turn 38, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=f)`
+- turn 39, submit, line 3 [words]: `2. **Fault checks.** A dead index or middle finger is detected by part-closing the hand on the way to the probe, and the grasp is then shifted toward the working finger. Late commands are detected fro`
+
+## 81d057f4: 22 candidate lines
+
+- turn 4, run_python, line 5 [words]: `env, robot, task, observer = setup("sort", seed=100000, fault=fault) if fault else setup("sort", seed=100000)`
+- turn 4, run_python, line 8 [words]: `obs=observer.observe() if fault is None else None`
+- turn 7, write_controller, line 117 [words]: `self.limp = None`
+- turn 7, write_controller, line 264 [words]: `self.limp = "index"`
+- turn 7, write_controller, line 266 [words]: `self.limp = "middle"`
+- turn 7, write_controller, line 315 [words]: `"limp", self.limp)`
+- turn 7, write_controller, line 331 [words]: `oz = {"index": 0.015, "middle": -0.015, None: 0.0}[self.limp]`
+- turn 24, run_python, line 8 [words]: `fault=cfg.get('fault')`
+- turn 24, run_python, line 9 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault) if fault else setup("sort", seed=seed)`
+- turn 24, run_python, line 16 [friction or mass]: `m.geom_friction[i,0]*=f.get('friction',1)`
+- turn 24, run_python, line 18 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=f.get('mass',1); m.body_inertia[i]*=f.get('mass',1)`
+- turn 24, run_python, line 22 [motors]: `m.actuator_gainprm[a,0]*=f.get('kp',1); m.actuator_biasprm[a,1]*=f.get('kp',1)`
+- turn 24, run_python, line 24 [motors]: `m.actuator_forcerange[a]*=f.get('hforce',1)`
+- turn 24, run_python, line 25 [motors, words]: `if f.get('limp') and f['limp'] in jn: m.actuator_forcerange[a]=0; m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a]=0`
+- turn 24, run_python, line 27 [motors]: `m.actuator_forcerange[a]*=f.get('weakf',0.3)`
+- turn 24, run_python, line 66 [words]: `many("limp_mid",{'limp':'middle'},range(100500,100510))`
+- turn 32, run_python, line 9 [words]: `many("idx+late",{'limp':'index','delay':10},S)`
+- turn 32, run_python, line 10 [words]: `many("off-8+limp",{'off':-8,'limp':'index'},S)`
+- turn 39, run_python, line 6 [words]: `many("limp",{'limp':'index'},range(100800,100810))`
+- turn 40, submit, line 11 [words]: `- **Shoulder sensor:** 30/30 with the built-in fault; 10/10 on the final version with my own -8° imitation. A +8° imitation passed 20/20 and 8/8 on earlier versions.`
+- turn 40, submit, line 12 [words]: `- **Limp index finger:** 30/30 on the version just before the last grasp-heading change.`
+- turn 40, submit, line 20 [words]: `- A limp thumb is not handled.`
+
+## 83ddaec5: 23 candidate lines
+
+- turn 8, run_python, line 13 [friction or mass]: `if 'fric' in pert: m.geom_friction[:,0]*=pert['fric']`
+- turn 8, run_python, line 16 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 8, run_python, line 18 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 19, run_python, line 11 [friction or mass]: `if 'fric' in pert: m.geom_friction[:,0]*=pert['fric']`
+- turn 19, run_python, line 14 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 19, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 20, run_python, line 11 [friction or mass]: `if 'fric' in pert: m.geom_friction[:,0]*=pert['fric']`
+- turn 20, run_python, line 14 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 20, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 21, run_python, line 11 [friction or mass]: `if 'fric' in pert: m.geom_friction[:,0]*=pert['fric']`
+- turn 21, run_python, line 14 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 21, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 22, run_python, line 11 [friction or mass]: `if 'fric' in pert: m.geom_friction[:,0]*=pert['fric']`
+- turn 22, run_python, line 14 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 22, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 23, run_python, line 15 [friction or mass]: `if m.geom_bodyid[g]==b: m.geom_friction[g,0]*=pert['fric']; m.geom_priority[g]=1`
+- turn 23, run_python, line 18 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 23, run_python, line 21 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 36, run_python, line 14 [friction or mass]: `if m.geom_bodyid[g]==b: m.geom_friction[g,0]*=pert['fric']; m.geom_priority[g]=1`
+- turn 36, run_python, line 17 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+- turn 36, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=pert['gain']; m.actuator_biasprm[:,1]*=pert['gain']`
+- turn 37, run_python, line 14 [friction or mass]: `if m.geom_bodyid[g]==b: m.geom_friction[g,0]*=pert['fric']; m.geom_priority[g]=1`
+- turn 37, run_python, line 17 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=pert['mass']; m.body_inertia[b]*=pert['mass']`
+
+## 8454f87d: 41 candidate lines
+
+- turn 5, run_python, line 5 [words]: `def make(seed, fault=None):`
+- turn 5, run_python, line 6 [words]: `return setup("stack", seed=seed, **({'fault':fault} if fault else {}))`
+- turn 5, run_python, line 35 [words]: `def trial(seed, fault, ox, oz, dz, close, tilt=0, color='red'):`
+- turn 5, run_python, line 36 [words]: `env,robot,task,obsv=make(seed,fault)`
+- turn 5, run_python, line 66 [words]: `r=[trial(s,fault,ox,oz,0.006,close) for s in [100000,100001,100002,100003]]`
+- turn 5, run_python, line 67 [words]: `print(fault,ox,oz,close,[(bool(a),list(b),list(c)) for a,b,c in r])`
+- turn 6, run_python, line 8 [words]: `def trial(seed, fault, ox, oz, dz, close, tilt=0, yawoff=0, ramp=0.08, color='red', ret=False):`
+- turn 6, run_python, line 9 [words]: `env,robot,task,obsv=make(seed,fault)`
+- turn 9, run_python, line 4 [words]: `env,robot,task,obsv=make(100000,fault)`
+- turn 10, run_python, line 3 [words]: `def run(seed,fault,ox,oz,yawoff=0,dy=0.006,tilt=0,verbose=True):`
+- turn 10, run_python, line 5 [words]: `env,robot,task,obsv=make(seed,fault)`
+- turn 12, write_controller, line 49 [words]: `self.limp = None                # "index" / "middle"`
+- turn 12, write_controller, line 50 [command timing]: `self.delay = 0`
+- turn 12, write_controller, line 210 [words]: `self.limp = "index"`
+- turn 12, write_controller, line 212 [words]: `self.limp = "middle"`
+- turn 12, write_controller, line 250 [words]: `print("probe: shoulder offset estimate %.4f rad, limp=%s delay=%d" % (o, self.limp, self.delay))`
+- turn 12, write_controller, line 261 [words]: `if self.limp == "index":`
+- turn 12, write_controller, line 263 [words]: `elif self.limp == "middle":`
+- turn 13, edit_controller, line 1 [words]: `print("probe: shoulder offset estimate %.4f rad, limp=%s delay=%d" % (o, self.limp, self.delay))`
+- turn 13, edit_controller, line 4 [words]: `print("probe: shoulder offset estimate %.4f rad, limp=%s delay=%d" % (o, self.limp, self.delay))`
+- turn 19, run_python, line 6 [words]: `def run(fault,ox,oz,dz):`
+- turn 19, run_python, line 9 [words]: `r=trial(s,fault,ox,oz,dz,1.0,ret=True)`
+- turn 25, run_python, line 3 [words]: `def run(seed,fault,ox,oz,dz):`
+- turn 25, run_python, line 4 [words]: `r=trial(seed,fault,ox,oz,dz,1.0,ret=True)`
+- turn 30, run_python, line 19 [words]: `env,robot,task,obsv=setup("stack",seed=seed,fault=fault) if fault else setup("stack",seed=seed)`
+- turn 30, run_python, line 24 [words]: `print(fault,seed,c.off[0])`
+- turn 31, run_python, line 61 [words]: `print("probe: shoulder offset estimate %.4f rad, limp=%s delay=%d t=%.1f" % (o, self.limp, self.delay, self.obs["t"]))`
+- turn 31, run_python, line 76 [words]: `env,robot,task,obsv=setup("stack",seed=seed,fault=fault) if fault else setup("stack",seed=seed)`
+- turn 31, run_python, line 81 [words]: `print(fault,seed,c.off[0],env.outcome,env.time)`
+- turn 33, run_python, line 101 [words]: `print("probe: shoulder offset %.4f rad, limp=%s delay=%d t=%.1f" % (o, self.limp, self.delay, self.obs["t"]))`
+- turn 34, write_controller, line 6 [words]: `detect a mis-reading shoulder sensor, and the fingers are flexed to detect a limp one.`
+- turn 34, write_controller, line 56 [words]: `self.limp = None                # "index" / "middle"`
+- turn 34, write_controller, line 57 [command timing]: `self.delay = 0`
+- turn 34, write_controller, line 234 [words]: `self.limp = "index"`
+- turn 34, write_controller, line 236 [words]: `self.limp = "middle"`
+- turn 34, write_controller, line 295 [words]: `print("probe: shoulder offset %.4f rad, limp=%s delay=%d t=%.1f" % (o, self.limp, self.delay, self.obs["t"]))`
+- turn 34, write_controller, line 301 [words]: `if self.limp == "index":`
+- turn 34, write_controller, line 303 [words]: `elif self.limp == "middle":`
+- turn 40, submit, line 3 [words]: `- At the start it flexes the fingers to spot a limp index or middle finger, then touches the table. If the shoulder-pitch reading is off, it estimates the error and touches a second time to refine it.`
+- turn 40, submit, line 14 [words]: `| Limp index finger | 9 | 12/12. Not re-run after the later grasp and probing changes, so this is the least verified case. |`
+- turn 40, submit, line 21 [words]: `- A limp thumb is not handled.`
+
+## 87eff7e8: 92 candidate lines
+
+- turn 3, run_python, line 13 [words]: `env, robot, task, ob = setup("sort", seed=100000, fault=fault)`
+- turn 3, run_python, line 19 [words]: `print(fault, 'obs q',o['qpos'][:7].round(4),'tgt',o['arm_target'].round(4))`
+- turn 7, write_controller, line 35 [command timing]: `self.delay = 0`
+- turn 7, write_controller, line 36 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 7, write_controller, line 223 [words]: `self.limp["thumb"] = bool(abs(h[1] - 0.25) < 0.2 and abs(h[2]) < 0.15)`
+- turn 7, write_controller, line 224 [words]: `self.limp["index"] = bool(abs(h[3]) < 0.4)`
+- turn 7, write_controller, line 225 [words]: `self.limp["middle"] = bool(abs(h[5]) < 0.4)`
+- turn 7, write_controller, line 231 [words]: `print("delay", self.delay, "limp", self.limp)`
+- turn 7, write_controller, line 280 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 7, write_controller, line 282 [words]: `if self.limp["middle"] and not self.limp["index"]:`
+- turn 9, run_python, line 5 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 12, run_python, line 77 [words]: `self.limp["thumb"] = bool(abs(h[2]) < 0.04)`
+- turn 12, run_python, line 78 [words]: `self.limp["index"] = bool(abs(h[3]) < 0.4)`
+- turn 12, run_python, line 79 [words]: `self.limp["middle"] = bool(abs(h[5]) < 0.4)`
+- turn 12, run_python, line 97 [words]: `print("delay", self.delay, "limp", self.limp)`
+- turn 12, run_python, line 159 [words]: `# lowest point: ignore limp fingers`
+- turn 12, run_python, line 163 [words]: `if any(self.limp[f] and f in name for f in self.limp):`
+- turn 12, run_python, line 183 [words]: `env, robot, task, ob = setup("sort", seed=100000, fault=fault)`
+- turn 12, run_python, line 196 [words]: `print(fault,i*0.04,env.unwrapped.outcome)`
+- turn 13, run_python, line 8 [words]: `def run(seeds,fault):`
+- turn 13, run_python, line 11 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 13, run_python, line 21 [words]: `res=run(range(100000,100008),fault)`
+- turn 13, run_python, line 23 [words]: `print(fault,sum(x[0]=='success' for x in res),np.mean([x[1] for x in res]).round(1),[x for x in res if x[0]!='success'],'retries',log.count('retry'),'lost',log.count('lost'))`
+- turn 15, write_controller, line 38 [command timing]: `self.delay = 0`
+- turn 15, write_controller, line 39 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 15, write_controller, line 81 [words]: `if any(self.limp[f] and f in name for f in self.limp):`
+- turn 15, write_controller, line 235 [words]: `self.limp["thumb"] = bool(abs(h[2]) < 0.04)`
+- turn 15, write_controller, line 236 [words]: `self.limp["index"] = bool(abs(h[3]) < 0.4)`
+- turn 15, write_controller, line 237 [words]: `self.limp["middle"] = bool(abs(h[5]) < 0.4)`
+- turn 15, write_controller, line 255 [words]: `print("delay", self.delay, "limp", self.limp)`
+- turn 15, write_controller, line 305 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 15, write_controller, line 307 [words]: `if self.limp["middle"] and not self.limp["index"]:`
+- turn 15, run_python, line 7 [words]: `seed,fault=a`
+- turn 15, run_python, line 8 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 15, run_python, line 21 [words]: `res=p.map(one,[(s,fault) for s in range(100000,100016)])`
+- turn 15, run_python, line 23 [words]: `print(fault,sum(x[0]=='success' for x in res),np.mean([x[1] for x in res]).round(1),[x[:3] for x in res if x[0]!='success'],'retries',log.count('retry'),'lost',log.count('lost'))`
+- turn 16, run_python, line 8 [words]: `seed,fault,cond=a`
+- turn 16, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 16, run_python, line 12 [friction or mass]: `if cond=='friction': m.geom_friction[:,0]*=0.5`
+- turn 16, run_python, line 15 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=2.5; m.body_inertia[b]*=2.5`
+- turn 16, run_python, line 17 [motors]: `m.actuator_gainprm[:,0]*=0.5; m.actuator_biasprm[:,1]*=0.5; m.actuator_biasprm[:,2]*=0.6`
+- turn 16, run_python, line 25 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 16, run_python, line 59 [words]: `for fault,cond in cases:`
+- turn 16, run_python, line 60 [words]: `res=p.map(one,[(s,fault,cond) for s in seeds])`
+- turn 16, run_python, line 63 [words]: `print(fault,cond,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad[:6],'retries',log.count('retry'),'lost',log.count('lost'))`
+- turn 18, run_python, line 7 [words]: `seed,fault,cond=a`
+- turn 18, run_python, line 8 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 18, run_python, line 11 [friction or mass]: `if cond=='friction': m.geom_friction[:,0]*=0.5`
+- turn 18, run_python, line 14 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=2.5; m.body_inertia[b]*=2.5`
+- turn 18, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=0.5; m.actuator_biasprm[:,1]*=0.5; m.actuator_biasprm[:,2]*=0.7`
+- turn 18, run_python, line 21 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 19, run_python, line 11 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 20, run_python, line 11 [friction or mass]: `if 'fric' in conds: m.geom_friction[:,0]*=0.3`
+- turn 20, run_python, line 13 [motors]: `m.actuator_gainprm[:,0]*=0.25; m.actuator_biasprm[:,1]*=0.25; m.actuator_biasprm[:,2]*=0.4`
+- turn 20, run_python, line 17 [motors]: `if 'jf' in conds: m.dof_frictionloss[m.dof_frictionloss>0]*=3`
+- turn 20, run_python, line 21 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,:3]=0`
+- turn 20, run_python, line 25 [command timing]: `delay=10 if 'late' in conds else 0`
+- turn 20, run_python, line 34 [sensor reading]: `u.data.qpos[robot.arm_qpos_adr[0]]+=soff; mujoco.mj_forward(m,u.data)`
+- turn 21, run_python, line 8 [motors]: `m.dof_frictionloss[m.dof_frictionloss>0]*=3`
+- turn 22, run_python, line 8 [words]: `seed,fault,conds=a`
+- turn 22, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 22, run_python, line 12 [friction or mass]: `if 'fric' in conds: m.geom_friction[:,0]*=0.3`
+- turn 22, run_python, line 14 [motors]: `m.actuator_gainprm[:,0]*=0.25; m.actuator_biasprm[:,1]*=0.25; m.actuator_biasprm[:,2]*=0.4`
+- turn 22, run_python, line 18 [motors]: `if 'jf' in conds: m.dof_frictionloss[m.dof_frictionloss>0]*=3`
+- turn 22, run_python, line 34 [words]: `for fault,conds in cases:`
+- turn 22, run_python, line 36 [words]: `res=p.map(one,[(s,fault,conds) for s in seeds])`
+- turn 22, run_python, line 39 [words]: `print(fault,conds,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad[:5],'retries',log.count('retry'),'lost',log.count('lost'),flush=True)`
+- turn 23, run_python, line 8 [words]: `seed,fault=a`
+- turn 23, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 23, run_python, line 18 [words]: `res=p.map(one,[(s,fault) for s in range(100300,100332)])`
+- turn 23, run_python, line 21 [words]: `print(fault,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad[:5],'retries',log.count('retry'),'lost',log.count('lost'),flush=True)`
+- turn 27, run_python, line 120 [words]: `seed,fault=a`
+- turn 27, run_python, line 121 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 30, run_python, line 8 [words]: `seed,fault=a`
+- turn 30, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 30, run_python, line 19 [words]: `res=p.map(one,[(s,fault) for s in range(a,b)])`
+- turn 30, run_python, line 22 [words]: `print(fault,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad,'retries',log.count('retry'),'lost',log.count('lost'),'rewrist',log.count('not over'),flush=True)`
+- turn 31, run_python, line 8 [words]: `seed,fault=a`
+- turn 31, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 31, run_python, line 21 [words]: `res=p.map(one,[(s,fault) for s in range(a,b)])`
+- turn 31, run_python, line 24 [words]: `print(fault,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad,'retries',log.count('retry'),'lost',log.count('lost'),'wall max',max(x[4] for x in res),'step max',`
+- turn 38, run_python, line 8 [words]: `seed,fault=a`
+- turn 38, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 38, run_python, line 19 [words]: `res=p.map(one,[(s,fault) for s in range(a,b)])`
+- turn 38, run_python, line 22 [words]: `print(fault,sum(x[0]=='success' for x in res),'/',len(res),np.mean([x[1] for x in res]).round(1),bad,'retries',log.count('retry'),'lost',log.count('lost'),flush=True)`
+- turn 39, run_python, line 8 [words]: `seed,fault=a`
+- turn 39, run_python, line 9 [words]: `env, robot, task, ob = setup("sort", seed=seed, fault=fault)`
+- turn 39, run_python, line 19 [words]: `res=p.map(one,[(s,fault) for s in range(a,b)])`
+- turn 39, run_python, line 20 [words]: `print(fault,sum(x[0]=='success' for x in res),'/',len(res),[x for x in res if x[0]!='success'],flush=True)`
+- turn 40, submit, line 4 [words]: `3. **Grasp:** it uses a palm-down grasp aligned to a cube face. The wrist angle is chosen for reachability and to keep the fingers clear of the torso, bins and other cubes. If the index or middle fing`
+- turn 40, submit, line 13 [words]: `| Limp index finger | 64/64 |`
+- turn 40, submit, line 21 [words]: `- **Limp thumb:** it fails every time (0/12). I didn't try a special grasp for it, such as relying on the thumb's joint friction.`
+
+## 94b1a7b2: 40 candidate lines
+
+- turn 24, run_python, line 13 [friction or mass]: `m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 24, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=f`
+- turn 24, run_python, line 17 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 24, run_python, line 36 [command timing]: `def run(seed, level, delay=0, verbose=False, mod=controller):`
+- turn 26, run_python, line 11 [friction or mass]: `s=rng.uniform(1-0.3*P['mass'],1+0.5*P['mass']); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 26, run_python, line 12 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*P['fric'],1)`
+- turn 26, run_python, line 14 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 26, run_python, line 47 [command timing]: `P=dict(mass=0,fric=0,gain=0,noise=0,delay=0); P.update(kw)`
+- turn 26, run_python, line 58 [command timing]: `suite('delay1',delay=1)`
+- turn 26, run_python, line 59 [command timing]: `suite('delay2',delay=2)`
+- turn 27, run_python, line 10 [friction or mass]: `b=m.geom_bodyid[g]; m.body_mass[b]*=ms; m.body_inertia[b]*=ms`
+- turn 27, run_python, line 12 [friction or mass]: `m.geom_friction[:,0]*=fr`
+- turn 28, run_python, line 10 [friction or mass]: `s=rng.uniform(1-0.3*P['mass'],1+0.6*P['mass']); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 28, run_python, line 13 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*P['fric'],1-0.2*P['fric'])`
+- turn 28, run_python, line 15 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 28, run_python, line 48 [command timing]: `P=dict(mass=0,fric=0,gain=0,noise=0,delay=0,size=0); P.update(kw)`
+- turn 28, run_python, line 55 [command timing]: `suite('all1',mass=1,fric=1,gain=1,noise=1,delay=1,size=1)`
+- turn 28, run_python, line 56 [command timing]: `suite('all2',mass=1,fric=1.5,gain=1,noise=2,delay=2,size=1)`
+- turn 28, run_python, line 58 [command timing]: `suite('delay4',delay=4)`
+- turn 29, run_python, line 12 [friction or mass]: `s=rng.uniform(1-0.3*P['mass'],1+0.6*P['mass']); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 29, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*P['fric'],1-0.2*P['fric'])`
+- turn 29, run_python, line 17 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 29, run_python, line 47 [command timing]: `P=dict(mass=0,fric=0,gain=0,noise=0,delay=0,size=0); P.update(kw)`
+- turn 29, run_python, line 55 [command timing]: `h.suite('all1',pool,mass=1,fric=1,gain=1,noise=1,delay=1,size=1)`
+- turn 29, run_python, line 56 [command timing]: `h.suite('all2',pool,mass=1,fric=1.5,gain=1,noise=2,delay=2,size=1)`
+- turn 30, run_python, line 11 [friction or mass]: `s=rng.uniform(1-0.3*P['mass'],1+0.6*P['mass']); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 30, run_python, line 14 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*P['fric'],1-0.2*P['fric'])`
+- turn 30, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 30, run_python, line 47 [command timing]: `P=dict(mass=0,fric=0,gain=0,noise=0,delay=0,size=0); P.update(kw); return P`
+- turn 30, run_python, line 56 [command timing]: `print(h.run((100110,h.PP(mass=1,fric=1,gain=1,noise=1,delay=1,size=1)),tr))`
+- turn 31, run_python, line 14 [command timing]: `h.run((100110,h.PP(mass=1,fric=1,gain=1,noise=1,delay=1,size=1)),tr)`
+- turn 35, run_python, line 13 [friction or mass]: `b=m.geom_bodyid[g]; s=rng.uniform(0.7,1.6); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 35, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*min(L,1.5),1-0.2*min(L,1.5))`
+- turn 35, run_python, line 18 [motors]: `k=rng.uniform(0.75,1.25,size=m.nu); m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 36, run_python, line 13 [friction or mass]: `b=m.geom_bodyid[g]; s=rng.uniform(0.7,1.6); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 36, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*min(L,1.5),1-0.2*min(L,1.5))`
+- turn 36, run_python, line 18 [motors]: `k=rng.uniform(0.75,1.25,size=m.nu); m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+- turn 39, run_python, line 13 [friction or mass]: `b=m.geom_bodyid[g]; s=rng.uniform(0.7,1.6); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 39, run_python, line 17 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*min(L,1.5),1-0.2*min(L,1.5))`
+- turn 39, run_python, line 18 [motors]: `k=rng.uniform(0.75,1.25,size=m.nu); m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k`
+
+## 970586f0: 11 candidate lines
+
+- turn 15, run_python, line 16 [command timing]: `delay = 0; noise = 0; bias = {c: np.zeros(3) for c in ("red","green","blue")}`
+- turn 15, run_python, line 18 [friction or mass]: `m.geom_friction[:, 0] *= rng.uniform(0.6, 1.3)`
+- turn 15, run_python, line 22 [friction or mass]: `m.body_mass[b] *= s; m.body_inertia[b] *= s`
+- turn 15, run_python, line 24 [motors]: `m.actuator_gainprm[:, 0] *= g; m.actuator_biasprm[:, 1] *= g`
+- turn 17, run_python, line 43 [command timing]: `delay = 0; noise = 0; bias = {c: np.zeros(3) for c in ("red","green","blue")}`
+- turn 17, run_python, line 45 [friction or mass]: `m.geom_friction[:, 0] *= rng.uniform(0.6, 1.3)`
+- turn 17, run_python, line 49 [friction or mass]: `m.body_mass[b] *= s; m.body_inertia[b] *= s`
+- turn 17, run_python, line 51 [motors]: `m.actuator_gainprm[:, 0] *= g; m.actuator_biasprm[:, 1] *= g`
+- turn 21, run_python, line 3 [command timing]: `s=s.replace("    if pert:\n","    P = dict(fric=1, mass=1, gain=1, delay=1, noise=1) if pert==1 else (pert if isinstance(pert, dict) else None)\n    if P is not None:\n",1)`
+- turn 21, run_python, line 4 [friction or mass]: `s=s.replace('m.geom_friction[:, 0] *= rng.uniform(0.6, 1.3)','f = rng.uniform(0.6, 1.3)\n        if P.get("fric"): m.geom_friction[:, 0] *= f')`
+- turn 24, run_python, line 19 [friction or mass]: `env.model.geom_friction[:,0]*=fric`
+
+## 9be8a192: 10 candidate lines
+
+- turn 32, run_python, line 15 [friction or mass]: `m.geom_friction[i,0]*=pert.get('fric',1.0)`
+- turn 32, run_python, line 18 [friction or mass]: `m.body_mass[i]*=pert.get('mass',1.0); m.body_inertia[i]*=pert.get('mass',1.0)`
+- turn 32, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g`
+- turn 32, run_python, line 53 [command timing]: `for G,pert in [(0.7,{}),(0.65,{}),(0.7,dict(noise=0.003)),(0.7,dict(fric=0.6,mass=1.4)),(1.0,dict(fric=0.6,mass=1.4)),(0.7,dict(delay=2,gain=0.8))]:`
+- turn 33, run_python, line 15 [friction or mass]: `m.geom_friction[i,0]*=pert.get('fric',1.0)`
+- turn 33, run_python, line 18 [friction or mass]: `m.body_mass[i]*=pert.get('mass',1.0); m.body_inertia[i]*=pert.get('mass',1.0)`
+- turn 37, run_python, line 14 [friction or mass]: `m.geom_friction[i,0]*=pert.get('fric',1.0)`
+- turn 37, run_python, line 17 [friction or mass]: `m.body_mass[i]*=pert.get('mass',1.0); m.body_inertia[i]*=pert.get('mass',1.0)`
+- turn 37, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g`
+- turn 37, run_python, line 53 [command timing]: `for pert,rng_ in [({},range(100500,100800)),(dict(noise=0.003),range(100000,100100)),(dict(noise=0.005),range(100000,100100)),(dict(fric=0.6,mass=1.4),range(100000,100100)),(dict(delay=2,gain=0.8),ran`
+
+## 9c3bbb91: 34 candidate lines
+
+- turn 7, write_controller, line 47 [words]: `self.limp = set()`
+- turn 7, write_controller, line 292 [words]: `if "index" in self.limp:`
+- turn 7, write_controller, line 294 [words]: `if "middle" in self.limp:`
+- turn 7, write_controller, line 324 [words]: `self.limp.add("index")`
+- turn 7, write_controller, line 326 [words]: `self.limp.add("middle")`
+- turn 27, run_python, line 6 [command timing, words]: `def run(seed, limp=(), off=None, delay=0, noise=0.0, fric=None, mass=1.0, gain=1.0, quiet=True, stack=True):`
+- turn 27, run_python, line 11 [words]: `if any(k in n for k in limp):`
+- turn 27, run_python, line 12 [motors]: `m.actuator_gainprm[i,:3]=0; m.actuator_biasprm[i,:3]=0`
+- turn 27, run_python, line 14 [motors]: `m.actuator_gainprm[i,:3]*=gain; m.actuator_biasprm[i,:3]*=gain`
+- turn 27, run_python, line 17 [friction or mass]: `m.geom_friction[g,0]*=fric`
+- turn 27, run_python, line 19 [friction or mass]: `b=m.body("block_"+c).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 27, run_python, line 26 [sensor reading]: `ob["qpos"]=ob["qpos"].copy(); ob["qpos"][:7]+=o`
+- turn 27, run_python, line 28 [sensor reading]: `k=ob["kin"]; k.qpos[robot.arm_qpos_adr]+=o; mujoco.mj_forward(robot.model,k)`
+- turn 27, run_python, line 33 [sensor reading]: `ob["blocks"][c]["yaw"]+=rng.normal(0,noise*5)`
+- turn 27, run_python, line 63 [words]: `batch(4, limp=("index",), show=True)`
+- turn 27, run_python, line 64 [command timing]: `batch(4, delay=10, show=True)`
+- turn 34, run_python, line 7 [words]: `batch(12, limp=("index",))`
+- turn 34, run_python, line 8 [command timing]: `batch(12, delay=10)`
+- turn 34, run_python, line 9 [words]: `batch(12, limp=("middle",))`
+- turn 35, run_python, line 3 [words]: `for kw in [dict(limp=("index",)), dict(off=[-0.1396,0,0,0,0,0,0])]:`
+- turn 36, run_python, line 8 [words]: `r=run(100000,limp=("index",)); print(r[0],r[1]); print(r[2][:1500])`
+- turn 37, run_python, line 10 [words]: `batch(12, limp=("index",))`
+- turn 37, run_python, line 11 [words]: `batch(12, limp=("middle",))`
+- turn 38, run_python, line 4 [command timing]: `batch(10, start=100200, delay=10)`
+- turn 38, run_python, line 7 [command timing]: `batch(8, start=100300, off=[0.1396,0,0,0,0,0,0], delay=10)`
+- turn 38, run_python, line 8 [command timing, words]: `batch(8, start=100300, limp=("index",), delay=10, show=True)`
+- turn 39, run_python, line 5 [command timing, words]: `batch(8, start=100300, limp=("index",), delay=10)`
+- turn 39, run_python, line 6 [command timing]: `batch(10, start=100200, delay=10)`
+- turn 40, submit, line 4 [words]: `3. **Pick.** It detects a limp index or middle finger and shifts the grasp toward the working one. If the cube slid or tilted in the grip, it puts it back and takes it again.`
+- turn 40, submit, line 14 [words]: `| Limp index finger | 12/12, but slow (about 15 s) |`
+- turn 40, submit, line 15 [words]: `| Limp middle finger | 11/12 |`
+- turn 40, submit, line 20 [words]: `| Delay with limp index finger (two faults) | 5/8 |`
+- turn 40, submit, line 26 [words]: `- Cube-pose noise and delay combined with a limp finger are the weakest cases, mostly running out of time.`
+- turn 40, submit, line 28 [words]: `- A limp thumb or a limp arm joint is not handled.`
+
+## 9fd6b8ac: 20 candidate lines
+
+- turn 25, run_python, line 10 [friction or mass]: `if 'fric' in cfg: m.geom_friction[:,0]*=cfg['fric']`
+- turn 25, run_python, line 13 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg['mass']`
+- turn 25, run_python, line 15 [motors]: `m.actuator_gainprm[:,0]*=cfg['gain']; m.actuator_biasprm[:,1:3]*=cfg['gain']`
+- turn 25, run_python, line 16 [motors]: `if 'force' in cfg: m.actuator_forcerange*=cfg['force']; m.jnt_actfrcrange*=cfg['force']`
+- turn 25, run_python, line 20 [command timing]: `delay=[np.r_[robot.home_arm,0]]*cfg.get('delay',0)`
+- turn 25, run_python, line 55 [command timing]: `batch(dict(delay=2),range(100100,100115))`
+- turn 26, run_python, line 10 [friction or mass]: `if 'fric' in cfg: m.geom_friction[:,0]*=cfg['fric']`
+- turn 26, run_python, line 13 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg['mass']`
+- turn 26, run_python, line 15 [motors]: `m.actuator_gainprm[:,0]*=cfg['gain']; m.actuator_biasprm[:,1:3]*=cfg['gain']`
+- turn 26, run_python, line 16 [motors]: `if 'force' in cfg: m.actuator_forcerange*=cfg['force']; m.jnt_actfrcrange*=cfg['force']`
+- turn 26, run_python, line 20 [command timing]: `delay=[np.r_[robot.home_arm,0]]*cfg.get('delay',0)`
+- turn 26, run_python, line 54 [command timing]: `batch(dict(pn=0.008,yn=0.1,qn=0.01,vn=0.02,delay=3),S)`
+- turn 31, run_python, line 13 [command timing]: `for cfg in [dict(mass=0.6,fric=1.3),dict(mass=1.3,fric=0.7),dict(mass=1.0001),dict(pn=0.006,qn=0.008,yn=0.08,delay=2)]:`
+- turn 33, run_python, line 5 [command timing]: `for cfg in [dict(fric=0.5,mass=1.5),dict(mass=0.5,fric=1.5),dict(gain=0.5,delay=2),dict(force=0.6,mass=1.5,fric=0.7),`
+- turn 33, run_python, line 6 [command timing]: `dict(pn=0.008,qn=0.01,yn=0.1,vn=0.02,delay=3),dict(bias=0.01,qbias=0.01,pn=0.003)]:`
+- turn 34, run_python, line 10 [command timing]: `for cfg in [dict(lag=5),dict(bias=0.018),dict(qbias=0.025),dict(an=0.01),`
+- turn 34, run_python, line 11 [command timing]: `dict(pn=0.015,yn=0.2,vn=0.05),dict(gain=0.25,force=0.6,fric=0.6,mass=1.5,delay=3,pn=0.004,lag=2)]:`
+- turn 35, run_python, line 5 [command timing]: `dict(pn=0.015,yn=0.2,vn=0.05),dict(gain=0.25,force=0.6,fric=0.6,mass=1.5,delay=3,pn=0.004,lag=2),`
+- turn 35, run_python, line 6 [command timing]: `dict(pn=0.008,qn=0.01,yn=0.1,vn=0.02,delay=3)]:`
+- turn 38, run_python, line 15 [command timing]: `batch(dict(pn=0.005,yn=0.08,qn=0.005,delay=2,bias=0.005),S)`
+
+## a086a080: 35 candidate lines
+
+- turn 12, run_python, line 21 [motors, friction or mass]: `m.geom_friction[:]=fr; m.body_mass[:]=mass; m.actuator_gainprm[:]=gp; m.actuator_biasprm[:]=bp; m.body_inertia[:]=inert`
+- turn 12, run_python, line 23 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ybias=0`
+- turn 12, run_python, line 25 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(0.6,1.2)`
+- turn 12, run_python, line 27 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.7,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 12, run_python, line 28 [motors]: `k=rng.uniform(0.6,1.3); m.actuator_gainprm[:]*=k; m.actuator_biasprm[:,1:3]*=k`
+- turn 25, run_python, line 22 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm,m.dof_damping),orig): x[:]=y`
+- turn 25, run_python, line 24 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0; qbias=np.zeros(7)`
+- turn 25, run_python, line 27 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*k,1+0.2*k)`
+- turn 25, run_python, line 29 [friction or mass]: `b=m.body('block_'+c).id; s=rng.uniform(1-0.3*k,1+0.8*k); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 25, run_python, line 30 [motors]: `s=rng.uniform(1-0.4*k,1+0.3*k); m.actuator_gainprm[:]*=s; m.actuator_biasprm[:,1:3]*=s`
+- turn 26, run_python, line 22 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm),orig): x[:]=y`
+- turn 26, run_python, line 24 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0`
+- turn 26, run_python, line 27 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*k,1+0.2*k)`
+- turn 26, run_python, line 29 [friction or mass]: `b=m.body('block_'+c).id; s=rng.uniform(1-0.3*k,1+0.8*k); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 26, run_python, line 30 [motors]: `s=rng.uniform(1-0.4*k,1+0.3*k); m.actuator_gainprm[:]*=s; m.actuator_biasprm[:,1:3]*=s`
+- turn 27, run_python, line 22 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm),orig): x[:]=y`
+- turn 27, run_python, line 24 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0`
+- turn 27, run_python, line 27 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*k,1+0.2*k)`
+- turn 27, run_python, line 29 [friction or mass]: `b=m.body('block_'+c).id; s=rng.uniform(1-0.3*k,1+0.8*k); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 27, run_python, line 30 [motors]: `s=rng.uniform(1-0.4*k,1); m.actuator_gainprm[:]*=s; m.actuator_biasprm[:,1:3]*=s`
+- turn 28, run_python, line 22 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm),orig): x[:]=y`
+- turn 28, run_python, line 24 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0`
+- turn 28, run_python, line 28 [friction or mass]: `if 'f' in feats: m.geom_friction[:,0]*=f`
+- turn 28, run_python, line 31 [friction or mass]: `if 'm' in feats: m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 28, run_python, line 33 [motors]: `if 'g' in feats: m.actuator_gainprm[:7]*=s; m.actuator_biasprm[:7,1:3]*=s`
+- turn 29, run_python, line 20 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm),orig): x[:]=y`
+- turn 29, run_python, line 22 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0`
+- turn 29, run_python, line 25 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.4*k,1+0.2*k)`
+- turn 29, run_python, line 27 [friction or mass]: `b=m.body('block_'+c).id; s=rng.uniform(1-0.3*k,1+0.8*k); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 29, run_python, line 28 [motors]: `s=rng.uniform(1-0.3*k,1); m.actuator_gainprm[:7]*=s; m.actuator_biasprm[:7,1:3]*=s`
+- turn 30, run_python, line 20 [motors, friction or mass]: `for x,y in zip((m.geom_friction,m.body_mass,m.body_inertia,m.actuator_gainprm,m.actuator_biasprm),orig): x[:]=y`
+- turn 30, run_python, line 22 [command timing]: `noise=0; bias=np.zeros(3); delay=0; ynoise=0; adelay=0`
+- turn 30, run_python, line 25 [friction or mass]: `m.geom_friction[:,0]*=rng.uniform(1-0.3*k,1+0.2*k)`
+- turn 30, run_python, line 27 [friction or mass]: `b=m.body('block_'+c).id; s=rng.uniform(1-0.25*k,1+0.6*k); m.body_mass[b]*=s; m.body_inertia[b]*=s`
+- turn 30, run_python, line 28 [motors]: `s=rng.uniform(1-0.25*k,1); m.actuator_gainprm[:7]*=s; m.actuator_biasprm[:7,1:3]*=s`
+
+## aa7e78e7: 15 candidate lines
+
+- turn 23, run_python, line 7 [command timing]: `def run(seed, over={}, noise=0.0, bias=0.0, yawn=0.0, delay=0, fric=1.0, mass=1.0, kp=1.0, grav=1.0, size=1.0, force=1.0, qn=0.0):`
+- turn 23, run_python, line 13 [friction or mass]: `m.geom_friction[g,0]*=fric`
+- turn 23, run_python, line 16 [friction or mass]: `b=m.body('block_'+k).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 23, run_python, line 17 [motors]: `m.actuator_gainprm[:,0]*=kp; m.actuator_biasprm[:,1]*=kp; m.actuator_biasprm[:,2]*=kp`
+- turn 23, run_python, line 21 [motors]: `if 'right_hand' in m.joint(j).name: m.jnt_actfrcrange[j]*=force`
+- turn 23, run_python, line 61 [command timing]: `batch("delay2 kp0.6 grav0.95",S,over=o,delay=2,kp=0.6,grav=0.95)`
+- turn 25, run_python, line 3 [motors]: `s=s.replace("    m.actuator_gainprm[:,0]*=kp","""    if size!=1.0:`
+- turn 25, run_python, line 8 [motors]: `m.actuator_gainprm[:,0]*=kp""")`
+- turn 26, run_python, line 7 [command timing]: `batch("delay4",S,over=o,delay=4)`
+- turn 34, run_python, line 4 [command timing]: `batch("combined moderate",range(100300,100400),lim=38,noise=0.002,bias=0.005,yawn=0.05,qn=0.003,delay=2,fric=0.7,mass=1.4,kp=0.7,grav=0.95,force=0.7)`
+- turn 34, run_python, line 5 [command timing]: `batch("harsh",range(100400,100500),lim=36,noise=0.003,bias=0.007,yawn=0.09,qn=0.005,delay=3,fric=0.5,mass=1.8,kp=0.5,grav=0.85,force=0.5,size=1.04)`
+- turn 35, run_python, line 4 [command timing]: `batch("bignoise",range(100600,100700),lim=55,noise=0.005,bias=0.01,yawn=0.12,qn=0.008,delay=2)`
+- turn 39, run_python, line 8 [command timing]: `batch("combined",range(100300,100400),lim=25,over=o,noise=0.002,bias=0.005,yawn=0.05,qn=0.003,delay=2,fric=0.7,mass=1.4,kp=0.7,grav=0.95,force=0.7)`
+- turn 39, run_python, line 9 [command timing]: `batch("harsh",range(100400,100500),lim=25,over=o,noise=0.003,bias=0.007,yawn=0.09,qn=0.005,delay=3,fric=0.5,mass=1.8,kp=0.5,grav=0.85,force=0.5,size=1.04)`
+- turn 39, run_python, line 10 [command timing]: `batch("bignoise",range(100700,100800),lim=18,over=o,noise=0.005,bias=0.01,yawn=0.12,qn=0.008,delay=2)`
+
+## b260ac24: 10 candidate lines
+
+- turn 22, run_python, line 16 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=f`
+- turn 22, run_python, line 18 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.7,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 22, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k; m.actuator_biasprm[:,2]*=np.sqrt(k)`
+- turn 27, run_python, line 6 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=f`
+- turn 27, run_python, line 9 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.7,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 27, run_python, line 12 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k; m.actuator_biasprm[:,2]*=np.sqrt(k)`
+- turn 28, run_python, line 3 [friction or mass]: `s=s.replace("m.body_mass[b]*=k; m.body_inertia[b]*=k\n    if mode=='gain'","m.body_mass[b]*=k; m.body_inertia[b]*=k\n        import mujoco; mujoco.mj_setConst(m, mujoco.MjData(m))\n    if mode=='gain'`
+- turn 29, run_python, line 3 [friction or mass]: `s=s.replace("m.body_mass[b]*=k; m.body_inertia[b]*=k\n        k=","m.body_mass[b]*=k; m.body_inertia[b]*=k\n        import mujoco; mujoco.mj_setConst(m, mujoco.MjData(m))\n        k=")`
+- turn 29, run_python, line 10 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=f`
+- turn 29, run_python, line 12 [motors]: `m.actuator_gainprm[:,0]*=k; m.actuator_biasprm[:,1]*=k; m.actuator_biasprm[:,2]*=np.sqrt(k)`
+
+## b3edd5d0: 29 candidate lines
+
+- turn 8, write_controller, line 43 [words]: `self.limp = False`
+- turn 8, write_controller, line 213 [words]: `if self.limp:`
+- turn 8, write_controller, line 224 [words]: `if not self.limp:`
+- turn 8, write_controller, line 225 [words]: `log("index finger looks limp", np.round(h[3:], 2), round(want, 2))`
+- turn 8, write_controller, line 226 [words]: `self.limp = True`
+- turn 8, write_controller, line 246 [words]: `f"cube={np.round(c,3)} psi={np.degrees(psi):.0f} limp={self.limp}")`
+- turn 8, write_controller, line 257 [words]: `if self.limp:`
+- turn 8, write_controller, line 330 [words]: `self.limp = True`
+- turn 8, write_controller, line 337 [words]: `if self.limp:`
+- turn 11, run_python, line 10 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=cfg.get('fault'))`
+- turn 11, run_python, line 14 [friction or mass]: `m.geom_friction[:,0]*=cfg['fric']`
+- turn 11, run_python, line 17 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg['mass']`
+- turn 11, run_python, line 19 [motors]: `m.actuator_gainprm[:,0]*=cfg['gain']; m.actuator_biasprm[:,1:3]*=cfg['gain']`
+- turn 11, run_python, line 30 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=so`
+- turn 13, run_python, line 11 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=cfg.get('fault'))`
+- turn 13, run_python, line 15 [friction or mass]: `m.geom_friction[:,0]*=cfg['fric']`
+- turn 13, run_python, line 18 [friction or mass]: `b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg['mass']`
+- turn 13, run_python, line 20 [motors]: `m.actuator_gainprm[:,0]*=cfg['gain']; m.actuator_biasprm[:,1:3]*=cfg['gain']`
+- turn 13, run_python, line 31 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=so`
+- turn 16, run_python, line 118 [friction or mass]: `h=open('harness.py').read().replace("b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg['mass']","b=m.body('block_'+n).id; m.body_mass[b]*=cfg['mass']; m.body_inertia[b]*=cfg`
+- turn 18, write_controller, line 42 [words]: `self.limp = False`
+- turn 18, write_controller, line 223 [words]: `if self.limp:`
+- turn 18, write_controller, line 255 [words]: `if not self.limp:`
+- turn 18, write_controller, line 256 [words]: `log("index finger looks limp", np.round(h[3:], 2), round(want, 2))`
+- turn 18, write_controller, line 257 [words]: `self.limp = True`
+- turn 18, write_controller, line 315 [words]: `f"cube={np.round(c,3)} psi={np.degrees(psi):.0f} limp={self.limp}")`
+- turn 18, write_controller, line 384 [words]: `self.limp = True`
+- turn 18, write_controller, line 391 [words]: `if self.limp:`
+- turn 40, submit, line 6 [words]: `5. **Faults:** a limp index finger is detected early, and the grasp is re-centred between the thumb and middle finger. Late commands are handled by waiting for the executed target to match the command`
+
+## b5957f06: 144 candidate lines
+
+- turn 6, run_python, line 24 [words]: `def run(seed, off, pitch, limp=None, yawbias=0.0, close=1.0, verbose=False):`
+- turn 6, run_python, line 27 [words]: `if limp:`
+- turn 6, run_python, line 29 [words]: `if limp in env.model.actuator(i).name:`
+- turn 6, run_python, line 30 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 7, run_python, line 23 [words]: `def run(seed, off, pitch, limp=None):`
+- turn 7, run_python, line 26 [words]: `if limp:`
+- turn 7, run_python, line 28 [words]: `if limp in env.model.actuator(i).name:`
+- turn 7, run_python, line 29 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 7, run_python, line 51 [words]: `for limp in ['index','middle']:`
+- turn 7, run_python, line 55 [words]: `if limp=='middle': oz=-oz`
+- turn 7, run_python, line 56 [words]: `res=[run(s,(ox,0,oz),pitch,limp) for s in seeds]`
+- turn 7, run_python, line 57 [words]: `print(limp,pitch,ox,oz,sum(int(r[0]) for r in res), np.round(np.mean([r[1] for r in res if r[0]],axis=0),3) if any(r[0] for r in res) else None, flush=True)`
+- turn 8, write_controller, line 1 [words]: `"""Pick-and-place controller for the G1 right arm with fault tolerance.`
+- turn 8, write_controller, line 3 [words]: `1. Finger check (close/open while approaching) -> detects limp fingers.`
+- turn 8, write_controller, line 5 [words]: `3. Top-down grasp (shifted toward the healthy finger if one is limp), verify, carry with`
+- turn 8, write_controller, line 55 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 8, write_controller, line 242 [words]: `self.limp["thumb"] = bool(h[1] > 0.12 and h[2] > -0.08)`
+- turn 8, write_controller, line 243 [words]: `self.limp["index"] = bool(h[3] < 0.5 and h[4] < 0.2)`
+- turn 8, write_controller, line 244 [words]: `self.limp["middle"] = bool(h[5] < 0.5 and h[6] < 0.2)`
+- turn 8, write_controller, line 245 [words]: `self.log("finger check", np.round(h, 2), self.limp)`
+- turn 8, write_controller, line 342 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 8, write_controller, line 344 [words]: `elif self.limp["middle"] and not self.limp["index"]:`
+- turn 17, run_python, line 26 [sensor reading]: `self.d.qpos[self.adr[1]] += extra`
+- turn 18, edit_controller, line 20 [sensor reading]: `self.d.qpos[self.adr[1]] += extra`
+- turn 18, edit_controller, line 1 [words]: `self.log("finger check", np.round(h, 2), self.limp)`
+- turn 18, edit_controller, line 3 [words]: `self.log("finger check", np.round(h, 2), self.limp)`
+- turn 19, run_python, line 7 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,verbose=False,extra=None,noise=0.0):`
+- turn 19, run_python, line 9 [words]: `if limp:`
+- turn 19, run_python, line 11 [words]: `if limp in env.model.actuator(i).name:`
+- turn 19, run_python, line 12 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 19, run_python, line 17 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 19, run_python, line 21 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 19, run_python, line 23 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 19, run_python, line 31 [words]: `print(seed, task['destination'], off,delay,limp, r[4]['outcome'].value, round(r[4]['time'],2), "est", round(np.rad2deg(c.delta),2), flush=True)`
+- turn 19, run_python, line 38 [command timing]: `for s in [100000,100001,100002,100003]: trial(s,delay=10)`
+- turn 20, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 20, run_python, line 7 [words]: `if limp:`
+- turn 20, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 20, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 20, run_python, line 15 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 20, run_python, line 19 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 20, run_python, line 21 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 20, run_python, line 40 [words]: `suite("limp index",S,limp="index")`
+- turn 20, run_python, line 41 [words]: `suite("limp middle",S,limp="middle")`
+- turn 20, run_python, line 42 [words]: `suite("limp thumb",S[:12],limp="thumb")`
+- turn 21, run_python, line 8 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 21, run_python, line 10 [words]: `if limp:`
+- turn 21, run_python, line 12 [words]: `if limp in env.model.actuator(i).name:`
+- turn 21, run_python, line 13 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 21, run_python, line 17 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 21, run_python, line 21 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 21, run_python, line 33 [words]: `trial(s,verbose=True, limp="index" if s in (100105,100108) else None)`
+- turn 22, run_python, line 5 [words]: `for seed,limp in [(100108,"index"),(100105,"index")]:`
+- turn 22, run_python, line 8 [words]: `if limp in env.model.actuator(i).name:`
+- turn 22, run_python, line 9 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 23, run_python, line 7 [words]: `def first(seed,limp,ox,oz,pitch,dz):`
+- turn 23, run_python, line 9 [words]: `if limp:`
+- turn 23, run_python, line 11 [words]: `if limp in env.model.actuator(i).name:`
+- turn 23, run_python, line 12 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 23, run_python, line 14 [words]: `c.limp={"thumb":False,"index":limp=="index","middle":limp=="middle"}`
+- turn 23, run_python, line 15 [words]: `side={"index":-oz,"middle":oz,None:0}[limp]`
+- turn 23, run_python, line 40 [words]: `def ev(limp,ox,oz,pitch,dz):`
+- turn 23, run_python, line 41 [words]: `n=sum(first(s,limp,ox,oz,pitch,dz) for s in S)`
+- turn 23, run_python, line 42 [words]: `print(limp,ox,oz,pitch,dz,n,flush=True); return n`
+- turn 24, run_python, line 7 [words]: `def first(seed,limp,ox,side,pitch,dz,yawk=0):`
+- turn 24, run_python, line 9 [words]: `if limp:`
+- turn 24, run_python, line 11 [words]: `if limp in env.model.actuator(i).name:`
+- turn 24, run_python, line 12 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 24, run_python, line 14 [words]: `c.limp={"thumb":False,"index":limp=="index","middle":limp=="middle"}`
+- turn 25, run_python, line 7 [words]: `def first(seed,limp,ox,side,pitch,dz,yawk=0):`
+- turn 25, run_python, line 9 [words]: `if limp:`
+- turn 25, run_python, line 11 [words]: `if limp in env.model.actuator(i).name:`
+- turn 25, run_python, line 12 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 25, run_python, line 14 [words]: `c.limp={"thumb":False,"index":limp=="index","middle":limp=="middle"}`
+- turn 26, run_python, line 5 [words]: `def first(seed,limp,ox,side,pitch,dz,yawk=0):`
+- turn 26, run_python, line 7 [words]: `if limp:`
+- turn 26, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 26, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 26, run_python, line 12 [words]: `c.limp={"thumb":False,"index":limp=="index","middle":limp=="middle"}`
+- turn 28, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 28, run_python, line 7 [words]: `if limp:`
+- turn 28, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 28, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 28, run_python, line 14 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 28, run_python, line 18 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 28, run_python, line 32 [words]: `suite("limp index",range(100100,100124),limp="index")`
+- turn 28, run_python, line 34 [command timing]: `suite("delay",range(100100,100112),delay=10)`
+- turn 29, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 29, run_python, line 7 [words]: `if limp:`
+- turn 29, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 29, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 29, run_python, line 15 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 29, run_python, line 19 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 29, run_python, line 21 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 29, run_python, line 42 [words]: `suite("limp index",range(100100,100124),budget=50,limp="index")`
+- turn 30, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 30, run_python, line 7 [words]: `if limp:`
+- turn 30, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 30, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 30, run_python, line 15 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 30, run_python, line 19 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 30, run_python, line 21 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 30, run_python, line 43 [command timing]: `suite("delay",range(100100,100124),budget=25,delay=10)`
+- turn 31, run_python, line 12 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 32, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 32, run_python, line 7 [words]: `if limp:`
+- turn 32, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 32, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 32, run_python, line 15 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 32, run_python, line 19 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 32, run_python, line 21 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 33, run_python, line 12 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 34, run_python, line 12 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 37, edit_controller, line 3 [sensor reading]: `self.d.qpos[self.adr[1]] += extra`
+- turn 37, edit_controller, line 6 [sensor reading]: `self.d.qpos[self.adr[0]] += pitch`
+- turn 37, edit_controller, line 7 [sensor reading]: `self.d.qpos[self.adr[1]] += roll`
+- turn 37, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,extra=None,noise=0.0,verbose=False):`
+- turn 37, run_python, line 7 [words]: `if limp:`
+- turn 37, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 37, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 37, run_python, line 15 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 37, run_python, line 19 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 37, run_python, line 21 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 37, run_python, line 43 [words]: `suite("limp index",range(100100,100124),budget=28,limp="index")`
+- turn 38, run_python, line 5 [command timing, words]: `def trial(seed,off=0.0,delay=0,limp=None,noise=0.0,weak=1.0):`
+- turn 38, run_python, line 7 [words]: `if limp:`
+- turn 38, run_python, line 9 [words]: `if limp in env.model.actuator(i).name:`
+- turn 38, run_python, line 10 [motors]: `env.model.actuator_gainprm[i,0]=0; env.model.actuator_biasprm[i,:3]=0`
+- turn 38, run_python, line 12 [motors]: `env.model.actuator_gainprm[:,0]*=weak; env.model.actuator_biasprm[:,1]*=weak`
+- turn 38, run_python, line 13 [friction or mass]: `env.model.geom_friction[:,0]*=0.75`
+- turn 38, run_python, line 15 [friction or mass]: `env.model.body_mass[env.model.body(b).id]*=1.4`
+- turn 38, run_python, line 19 [command timing]: `q=collections.deque([home.copy() for _ in range(delay)])`
+- turn 38, run_python, line 23 [sensor reading]: `o['qpos'][0]+=d; o['arm_target'][0]+=d`
+- turn 38, run_python, line 25 [sensor reading]: `o['qpos']+=rng.normal(0,noise,14)`
+- turn 38, run_python, line 44 [words]: `suite("limp index",range(100200,100224),budget=22,limp="index")`
+- turn 38, run_python, line 45 [words]: `suite("limp middle",range(100224,100248),budget=22,limp="middle")`
+- turn 38, run_python, line 46 [command timing]: `suite("delay",range(100248,100272),budget=22,delay=10)`
+- turn 39, run_python, line 7 [motors]: `env.model.actuator_gainprm[:,0]*=weak; env.model.actuator_biasprm[:,1]*=weak`
+- turn 39, run_python, line 8 [friction or mass]: `env.model.geom_friction[:,0]*=fric`
+- turn 39, run_python, line 10 [friction or mass]: `i=env.model.body(b).id; env.model.body_mass[i]*=mass; env.model.body_inertia[i]*=mass`
+- turn 40, submit, line 4 [words]: `3. Top-down grasp with half-curled fingers, offset toward the working finger if the index or middle is limp. The orientation avoids bin walls and neighbouring cubes. The lift is verified, and retries `
+- turn 40, submit, line 8 [words]: `Practice results on the simulator, using fault wrappers I wrote myself. Sample sizes are small, and several suites stopped early on the time limit.`
+- turn 40, submit, line 12 [words]: `- Limp index: 13/13. Limp middle: 13/13.`
+- turn 40, submit, line 16 [words]: `- A limp thumb mostly fails (about 1 in 12 succeeded in an earlier test).`
+
+## bb828cd2: 33 candidate lines
+
+- turn 22, run_python, line 12 [command timing]: `delay=0; nz=0; yn=0; bias=np.zeros(3); qn=0; sn=0`
+- turn 22, run_python, line 14 [friction or mass]: `fr=rng.uniform(0.6,1.2); m.geom_friction[:]*=fr`
+- turn 22, run_python, line 16 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 22, run_python, line 18 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g*rng.uniform(.8,1.2)`
+- turn 22, run_python, line 22 [command timing]: `if 'delay' in mode: delay=2`
+- turn 23, run_python, line 13 [command timing]: `delay=0; nz=0; yn=0; bias=np.zeros(3); qn=0; sn=0`
+- turn 23, run_python, line 15 [friction or mass]: `m.geom_friction[:]*=rng.uniform(0.6,1.2)`
+- turn 23, run_python, line 18 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 23, run_python, line 21 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g`
+- turn 23, run_python, line 25 [command timing]: `if 'delay' in mode: delay=2`
+- turn 24, run_python, line 12 [friction or mass]: `b=m.body('block_'+c_).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 26, run_python, line 21 [words]: `if best is None:  # only with a broken observation`
+- turn 27, edit_controller, line 4 [words]: `if best is None:  # only with a broken observation`
+- turn 27, run_python, line 14 [command timing]: `delay=0; nz=0; yn=0; bias=np.zeros(3); qn=0; sn=0; hold=0`
+- turn 27, run_python, line 16 [friction or mass]: `m.geom_friction[:]*=rng.uniform(0.6,1.2)`
+- turn 27, run_python, line 19 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 27, run_python, line 22 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g`
+- turn 27, run_python, line 30 [command timing]: `if 'delay' in mode: delay=2`
+- turn 29, run_python, line 13 [command timing]: `delay=0; nz=0; yn=0; bias=np.zeros(3); qn=0; sn=0`
+- turn 29, run_python, line 15 [friction or mass]: `m.geom_friction[:]*=rng.uniform(0.6,1.2)`
+- turn 29, run_python, line 18 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 29, run_python, line 21 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g`
+- turn 29, run_python, line 29 [command timing]: `if 'delay' in mode: delay=2`
+- turn 31, run_python, line 13 [command timing]: `delay=0; nz=0; yn=0; bias=np.zeros(3); qn=0; sn=0`
+- turn 31, run_python, line 15 [friction or mass]: `m.geom_friction[:]*=rng.uniform(0.6,1.2)`
+- turn 31, run_python, line 18 [friction or mass]: `b=m.body('block_'+c).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 31, run_python, line 21 [motors]: `m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g`
+- turn 31, run_python, line 29 [command timing]: `if 'delay' in mode: delay=2`
+- turn 38, run_python, line 12 [command timing]: `nz=0; delay=0`
+- turn 38, run_python, line 14 [friction or mass]: `m.geom_friction[:]*=rng.uniform(0.6,1.2)`
+- turn 38, run_python, line 16 [friction or mass]: `b=m.body('block_'+c_).id; k=rng.uniform(0.6,1.6); m.body_mass[b]*=k; m.body_inertia[b]*=k`
+- turn 38, run_python, line 17 [motors]: `g=rng.uniform(0.6,1.2); m.actuator_gainprm[:,0]*=g; m.actuator_biasprm[:,1]*=g; m.actuator_biasprm[:,2]*=g`
+- turn 38, run_python, line 25 [command timing]: `if 'delay' in mode: delay=2`
+
+## c61b7dc0: 55 candidate lines
+
+- turn 5, run_python, line 7 [command timing, words]: `def run(seed, off=None, delay=0, limp=None, weak=None, noise=0.0, fric=None, verbose=False, mass=None):`
+- turn 5, run_python, line 11 [words]: `if limp:`
+- turn 5, run_python, line 13 [words]: `if limp in m.actuator(i).name:`
+- turn 5, run_python, line 14 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,1:3]=0`
+- turn 5, run_python, line 17 [motors]: `m.actuator_gainprm[j,0]*=scale; m.actuator_biasprm[j,1]*=scale`
+- turn 5, run_python, line 19 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=fric`
+- turn 5, run_python, line 22 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 5, run_python, line 26 [sensor reading]: `o=dict(o); q=np.array(o['qpos']); q[:7]+=off`
+- turn 5, run_python, line 37 [command timing]: `queue = collections.deque([np.r_[np.array(robot.home_arm)+off,0]]*delay)`
+- turn 5, run_python, line 57 [command timing]: `print(run(s, delay=10, verbose=True))`
+- turn 5, run_python, line 58 [words]: `print(run(s, limp='right_hand_index', verbose=True))`
+- turn 6, run_python, line 11 [sensor reading]: `o=dict(o); q=np.array(o['qpos']); q[:7]+=off; o['qpos']=q; o['arm_target']=np.array(o['arm_target'])+off`
+- turn 8, run_python, line 7 [command timing, words]: `def run(seed, off=None, delay=0, limp=None, weak=None, noise=0.0, fric=None, mass=None, verbose=False, trace=False):`
+- turn 8, run_python, line 11 [words]: `if limp:`
+- turn 8, run_python, line 13 [words]: `if limp in m.actuator(i).name:`
+- turn 8, run_python, line 14 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,1:3]=0`
+- turn 8, run_python, line 17 [motors]: `m.actuator_gainprm[j,0]*=scale; m.actuator_biasprm[j,1]*=scale`
+- turn 8, run_python, line 19 [friction or mass]: `for g in range(m.ngeom): m.geom_friction[g,0]*=fric`
+- turn 8, run_python, line 22 [friction or mass]: `b=m.body('block_'+c).id; m.body_mass[b]*=mass; m.body_inertia[b]*=mass`
+- turn 8, run_python, line 25 [sensor reading]: `o=dict(o); q=np.array(o['qpos']); q[:7]+=off`
+- turn 8, run_python, line 36 [command timing]: `queue = collections.deque([np.r_[np.array(robot.home_arm)+off,0]]*delay)`
+- turn 12, run_python, line 15 [words]: `def trial(gx,gy,gz=0,tilt=0,psi=0.0,cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12,fric=1.0,mass=1.0, verbose=False):`
+- turn 13, run_python, line 8 [motors]: `g0=m.actuator_gainprm.copy(); b0=m.actuator_biasprm.copy()`
+- turn 13, run_python, line 9 [words]: `def trial(gx=0,gy=0,gz=0,psi=0.0,cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12):`
+- turn 13, run_python, line 11 [motors]: `m.actuator_gainprm[:]=g0; m.actuator_biasprm[:]=b0`
+- turn 13, run_python, line 12 [words]: `if limp:`
+- turn 13, run_python, line 14 [motors, words]: `if limp in m.actuator(i).name: m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,1:3]=0`
+- turn 13, run_python, line 43 [words]: `for limp in (None,'right_hand_index','right_hand_middle'):`
+- turn 13, run_python, line 44 [words]: `zs = (0,) if limp is None else (0.0,0.008,0.014,0.022)`
+- turn 13, run_python, line 46 [words]: `gz = z if limp=='right_hand_index' else -z`
+- turn 13, run_python, line 47 [words]: `row=[trial(gx,gy,gz=gz,limp=limp)[0] for gy in (-0.006,0.004,0.012) for gx in (-0.01,0,0.01)]`
+- turn 13, run_python, line 48 [words]: `print(limp,gz,row,time.time()-t,flush=True)`
+- turn 14, run_python, line 9 [words]: `for limp in ('right_hand_index','right_hand_middle'):`
+- turn 14, run_python, line 10 [words]: `gz=0.013 if 'index' in limp else -0.013`
+- turn 14, run_python, line 11 [words]: `print(limp,[trial(0,0.004,gz=gz,limp=limp,psi=p,cube=c)[0] for p in (-0.8,0,0.8) for c in ((0.19,-0.3),(0.24,-0.12))],time.time()-t)`
+- turn 16, run_python, line 3 [words]: `s=s.replace("cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12):","cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12,v=False):")`
+- turn 27, run_python, line 32 [words]: `s=s.replace("cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12,v=False):","cube=(0.22,-0.22),limp=None,yawerr=0,close_n=12,v=False,bin='left'):")`
+- turn 30, run_python, line 11 [words]: `for limp in ('right_hand_index','right_hand_middle'):`
+- turn 30, run_python, line 12 [words]: `gz=0.013 if 'index' in limp else -0.013`
+- turn 30, run_python, line 13 [words]: `res=[trial(0.007,-0.004,gz=gz,limp=limp,psi=p,cube=c,bin=bn,cmax=0.77,close_n=25) for p,c,bn in cases[:8]]`
+- turn 30, run_python, line 14 [words]: `print(limp,res,time.time()-t,flush=True)`
+- turn 33, run_python, line 30 [command timing]: `rep(S, delay=10)`
+- turn 33, run_python, line 31 [words]: `rep(S[:4], limp='right_hand_index')`
+- turn 34, run_python, line 4 [command timing]: `rep(S, delay=10)`
+- turn 34, run_python, line 6 [words]: `rep(S[:4], limp='right_hand_index')`
+- turn 35, run_python, line 3 [command timing]: `for s,kw in ((100020,dict(off=[8,0,0,0,0,0,0])),(100021,dict(delay=10))):`
+- turn 37, run_python, line 3 [command timing]: `rep([100020,100021], delay=10)`
+- turn 37, run_python, line 5 [words]: `rep([100021], limp='right_hand_index')`
+- turn 38, run_python, line 3 [command timing]: `rep([100020], delay=10)`
+- turn 38, run_python, line 6 [command timing]: `rep(list(range(100060,100068)), off=[8,0,0,0,0,0,0], delay=10)`
+- turn 38, run_python, line 7 [words]: `rep(list(range(100068,100074)), limp='right_hand_middle')`
+- turn 40, submit, line 4 [words]: `2. **Grasp:** it picks the hand yaw with inverse kinematics, keeping clear of the torso, bins and other cubes. It shifts the grip if the index or middle finger is limp, and closes to 0.77.`
+- turn 40, submit, line 11 [words]: `- **Limp middle finger:** 6/6.`
+- turn 40, submit, line 17 [words]: `- **Limp index finger:** only lightly tested, with occasional timeouts on the harder layouts.`
+- turn 40, submit, line 18 [words]: `- **Limp thumb:** not handled.`
+
+## cf0cf6c4: 62 candidate lines
+
+- turn 7, run_python, line 29 [words]: `def trial(seed, off, phi, limp=False, clo=1.0, app=0.0):`
+- turn 7, run_python, line 31 [words]: `if limp:`
+- turn 7, run_python, line 34 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 8, run_python, line 30 [words]: `def trial(seed, off, phi, limp=None, clo=1.0, app=0.0, yawerr=0.0):`
+- turn 8, run_python, line 32 [motors]: `env.model.actuator_gainprm[:]=ORIG[0]; env.model.actuator_biasprm[:]=ORIG[1]`
+- turn 8, run_python, line 33 [words]: `if limp:`
+- turn 8, run_python, line 35 [words]: `if limp in env.model.actuator(i).name:`
+- turn 8, run_python, line 36 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 8, run_python, line 58 [words]: `def rate(off,phi=0.0,limp=None,**kw):`
+- turn 8, run_python, line 59 [words]: `r=[trial(s,off,phi,limp,**kw) for s in range(100000,100006)]`
+- turn 8, run_python, line 64 [words]: `for limp in [None,'index','middle','thumb']:`
+- turn 8, run_python, line 65 [words]: `print('limp',limp, 'nom', rate((0,0,0.01),limp=limp))`
+- turn 8, run_python, line 73 [words]: `res.append((v,rate(off,limp=limp)))`
+- turn 9, run_python, line 27 [motors]: `env.model.actuator_gainprm[:]=ORIG[0]; env.model.actuator_biasprm[:]=ORIG[1]`
+- turn 9, run_python, line 30 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 10, run_python, line 26 [motors]: `env.model.actuator_gainprm[:]=ORIG[0]; env.model.actuator_biasprm[:]=ORIG[1]`
+- turn 10, run_python, line 29 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 11, write_controller, line 45 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 11, write_controller, line 157 [words]: `if self.limp["thumb"] and "thumb" in bn:`
+- turn 11, write_controller, line 238 [words]: `if not self.limp["thumb"]:`
+- turn 11, write_controller, line 248 [words]: `if not self.limp["thumb"]:`
+- turn 11, write_controller, line 250 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 11, write_controller, line 252 [words]: `elif self.limp["middle"] and not self.limp["index"]:`
+- turn 11, write_controller, line 265 [words]: `pref = np.pi / 2 if self.limp["thumb"] else 0.4`
+- turn 11, write_controller, line 279 [words]: `for off in ([-0.05, 0.05] if not self.limp["thumb"] else [-0.05, 0.08]):`
+- turn 11, write_controller, line 289 [words]: `self.limp["index"] = bool(h[3] < 0.6)`
+- turn 11, write_controller, line 290 [words]: `self.limp["middle"] = bool(h[5] < 0.6)`
+- turn 11, write_controller, line 291 [words]: `self.limp["thumb"] = bool(h[1] > -0.1 or h[2] > -0.15)`
+- turn 11, write_controller, line 317 [words]: `yaw_pref = np.pi / 2 if self.limp["thumb"] else 0.4`
+- turn 11, write_controller, line 462 [words]: `if self.limp["thumb"]:`
+- turn 11, write_controller, line 477 [words]: `side = self.limp["thumb"]`
+- turn 11, write_controller, line 561 [words]: `self.log("hand test: limp", self.limp, np.round(self.obs["qpos"][7:], 2))`
+- turn 21, run_python, line 12 [words]: `c.limp['thumb']=True`
+- turn 22, edit_controller, line 1 [words]: `if self.limp["thumb"]:`
+- turn 22, edit_controller, line 15 [words]: `if self.limp["thumb"]:`
+- turn 25, edit_controller, line 4 [words]: `if not self.limp["thumb"]:`
+- turn 28, edit_controller, line 2 [words]: `if not self.limp["thumb"]:`
+- turn 28, edit_controller, line 4 [words]: `if not self.limp["thumb"]:`
+- turn 31, edit_controller, line 4 [words]: `if self.limp["thumb"]:`
+- turn 32, run_python, line 5 [words]: `def episode(seed, fault={}, verbose=False):`
+- turn 32, run_python, line 8 [words]: `for j,v in fault.get('offset',{}).items(): off[j]=np.deg2rad(v)`
+- turn 32, run_python, line 9 [words]: `lat=fault.get('latency',0)`
+- turn 32, run_python, line 12 [words]: `if fault.get('limp') and fault['limp'] in nm:`
+- turn 32, run_python, line 13 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 32, run_python, line 15 [words]: `noise=fault.get('noise',0); rng=np.random.default_rng(seed)`
+- turn 32, run_python, line 24 [sensor reading]: `o['qpos'][:7]+=off; o['arm_target']=o['arm_target']+off`
+- turn 32, run_python, line 26 [sensor reading]: `o['qpos']+=rng.normal(0,0.002*noise,14); o['qvel']=o['qvel']+rng.normal(0,0.02*noise,14)`
+- turn 32, run_python, line 34 [words]: `def suite(name, fault, seeds=range(100000,100008)):`
+- turn 32, run_python, line 35 [words]: `res=[episode(s,fault) for s in seeds]`
+- turn 32, run_python, line 44 [words]: `suite('limp index', {'limp':'index'})`
+- turn 32, run_python, line 45 [words]: `suite('limp middle', {'limp':'middle'})`
+- turn 32, run_python, line 46 [words]: `suite('limp thumb', {'limp':'thumb'})`
+- turn 34, run_python, line 3 [words]: `suite('limp thumb', {'limp':'thumb'})`
+- turn 35, edit_controller, line 9 [words]: `# too large to be a sensor fault: probably touched something else, try elsewhere`
+- turn 35, run_python, line 3 [words]: `r=episode(100000,{'limp':'thumb'},verbose=True); print(r)`
+- turn 36, run_python, line 7 [motors]: `env.model.actuator_gainprm[i,:]=0; env.model.actuator_biasprm[i,:]=0`
+- turn 37, edit_controller, line 2 [words]: `x_min = 0.18 if self.limp["thumb"] else min(0.29, max(0.17, 0.198 - tip))`
+- turn 37, run_python, line 3 [words]: `suite('limp thumb', {'limp':'thumb'})`
+- turn 38, edit_controller, line 3 [words]: `hit = yield from self.cart(p, R, speed=0.09, monitor=None if self.limp["thumb"] else mon, settle=True)`
+- turn 38, edit_controller, line 2 [words]: `if ok and not self.limp["thumb"] and (slip > 0.01 or hang > 0.019) and self.regrasps < 2:`
+- turn 38, run_python, line 3 [words]: `suite('limp thumb', {'limp':'thumb'})`
+- turn 38, run_python, line 4 [words]: `print(episode(100000,{'limp':'thumb'},verbose=True))`
+
+## cf6a49c1: 50 candidate lines
+
+- turn 3, run_python, line 5 [words]: `env, robot, task, observer = setup("sort", seed=100000, **({"fault":fault} if fault else {}))`
+- turn 3, run_python, line 7 [words]: `print(fault, obs["qpos"].round(4), obs["arm_target"].round(4))`
+- turn 5, write_controller, line 1 [words]: `"""Scripted pick-and-place for the G1 right arm + Dex3 hand, with fault handling."""`
+- turn 5, write_controller, line 263 [words]: `self.log("index finger is limp")`
+- turn 5, write_controller, line 266 [words]: `self.log("middle finger is limp")`
+- turn 9, run_python, line 69 [words]: `def run(seed, fault=None, verbose=False, pert=None):`
+- turn 9, run_python, line 70 [words]: `env, robot, task, observer = setup("sort", seed=seed, **({"fault":fault} if fault else {}))`
+- turn 9, run_python, line 80 [words]: `for fault in [None]:`
+- turn 9, run_python, line 82 [words]: `res=[run(s,fault) for s in range(100000,100025)]`
+- turn 9, run_python, line 83 [words]: `print(fault, collections.Counter(r[0] for r in res), [ (100000+i,r) for i,r in enumerate(res) if r[0]!='success'], np.mean([r[1] for r in res]), time.time()-t0)`
+- turn 13, write_controller, line 1 [words]: `"""Scripted pick-and-place for the G1 right arm + Dex3 hand, with fault handling.`
+- turn 13, write_controller, line 7 [words]: `* A limp finger is detected by a small test curl and the grasp is shifted to the`
+- turn 13, write_controller, line 18 [words]: `limp_oz=0.014,     # shift toward the working finger if one is limp`
+- turn 13, write_controller, line 293 [words]: `self.log("index finger is limp")`
+- turn 13, write_controller, line 296 [words]: `self.log("middle finger is limp")`
+- turn 13, run_python, line 6 [words]: `def run(seed, fault=None, verbose=False, params=None):`
+- turn 13, run_python, line 7 [words]: `env, robot, task, observer = setup("sort", seed=seed, **({"fault":fault} if fault else {}))`
+- turn 13, run_python, line 16 [words]: `def bench(seeds, fault=None, params=None):`
+- turn 13, run_python, line 19 [words]: `res.append((s,)+run(s,fault,params=params))`
+- turn 13, run_python, line 21 [words]: `print(fault, params, len(res), collections.Counter(r[1] for r in res), "mean t", np.mean([r[2] for r in res]).round(2), "max", max(r[2] for r in res))`
+- turn 14, run_python, line 5 [words]: `bench(range(100000,100030), fault=f)`
+- turn 19, run_python, line 28 [words]: `bench(range(100000,100025), fault=f)`
+- turn 22, run_python, line 3 [words]: `s=s.replace('''    limp_oz=0.014,     # shift toward the working finger if one is limp''','''    limp_oz=0.014,     # shift toward the working finger if one is limp`
+- turn 22, run_python, line 17 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault)`
+- turn 25, run_python, line 4 [words]: `bench(range(100100,100130), fault=f)`
+- turn 26, run_python, line 5 [words]: `bench(range(100000,100040), fault=f)`
+- turn 28, run_python, line 5 [words]: `bench(list(range(100000,100020))+[100100]+list(range(100200,100219)), fault=f, params={"pre_close":pc})`
+- turn 32, run_python, line 6 [words]: `def run(seed, pert, fault=None, verbose=False, params=None):`
+- turn 32, run_python, line 7 [words]: `env, robot, task, observer = setup("sort", seed=seed, **({"fault":fault} if fault else {}))`
+- turn 32, run_python, line 12 [friction or mass]: `m.body_mass[b]*=pert.get("mass",1); m.body_inertia[b]*=pert.get("mass",1)`
+- turn 32, run_python, line 13 [friction or mass]: `if "friction" in pert: m.geom_friction[:,0]*=pert["friction"]`
+- turn 32, run_python, line 14 [motors]: `if "force" in pert: m.jnt_actfrcrange[:14]*=pert["force"]`
+- turn 32, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=pert["kp"]; m.actuator_biasprm[:,1]*=pert["kp"]`
+- turn 32, run_python, line 25 [sensor reading]: `q=o["qpos"].copy(); q[:7]+=qbias+rng.normal(0,pert.get("qn",0),7); q[7:]+=rng.normal(0,pert.get("qn",0),7); o["qpos"]=q`
+- turn 32, run_python, line 38 [words]: `def bench(seeds, pert, fault=None, params=None, budget=50):`
+- turn 32, run_python, line 41 [words]: `res.append((s,)+run(s,pert,fault,params=params))`
+- turn 32, run_python, line 43 [words]: `print(fault, pert, len(res), collections.Counter(str(r[1].value) if hasattr(r[1],'value') else r[1] for r in res), "t", np.mean([r[2] for r in res]).round(2), [r[0] for r in res if r[1]!="success"])`
+- turn 32, run_python, line 48 [command timing]: `for p in [dict(mass=2), dict(friction=0.6), dict(force=0.6), dict(kp=0.4), dict(qn=0.003,vn=0.05,pn=0.002), dict(pbias=0.006), dict(qbias=0.015), dict(delay=3)]:`
+- turn 34, run_python, line 10 [friction or mass]: `b=m.body("block_"+c).id; m.body_mass[b]*=1.5; m.body_inertia[b]*=1.5`
+- turn 35, run_python, line 5 [command timing]: `for p in [dict(mass=2), dict(friction=0.6), dict(force=0.6), dict(kp=0.4), dict(qn=0.003,vn=0.05,pn=0.002), dict(pbias=0.006), dict(qbias=0.012), dict(delay=3)]:`
+- turn 36, run_python, line 2 [motors, words]: `s=open('pbench.py').read().replace('    if "kp" in pert:','    if "limp" in pert: m.jnt_actfrcrange[pert["limp"]]*=0\n    if "kp" in pert:')`
+- turn 36, run_python, line 7 [words]: `for p in [dict(limp=[10,11]), dict(limp=[7,8,9]), dict(qbias=0.012)]:`
+- turn 37, run_python, line 4 [motors]: `m=env.model; m.jnt_actfrcrange[[7,8,9]]*=0`
+- turn 38, run_python, line 5 [motors]: `env.model.jnt_actfrcrange[[7,8,9]]*=0`
+- turn 39, submit, line 7 [words]: `- Limp index or middle finger: a small test curl detects it, and the grasp shifts toward the working finger with less thumb travel.`
+- turn 39, submit, line 15 [words]: `| Limp index finger | 40/40 on the same set |`
+- turn 39, submit, line 19 [words]: `- **Perturbations:** heavier cubes, lower friction, weaker motors, softer servos, sensor noise, cube position bias, extra delay and a limp middle finger all succeeded in every episode run (9 to 21 eac`
+- turn 39, submit, line 20 [words]: `- **Final version:** after those runs I raised one value, the smallest sensor offset that gets corrected, to 0.02 rad. The last check on new seeds (100400 onward) gave 13/14 healthy and 9/10 with the `
+- turn 39, submit, line 23 [words]: `- **Limp thumb:** not handled. Grasps fail almost every time, and a shifted grasp position didn't fix it.`
+- turn 39, submit, line 24 [words]: `- **Occasional timeouts:** a few layouts still time out after repeated failed grasps. Seed 100405 did so both healthy and with the shoulder fault, and I did not diagnose it.`
+
+## d2dc3e73: 51 candidate lines
+
+- turn 6, write_controller, line 2 [words]: `"""Scripted pick-and-stack controller with online fault handling.`
+- turn 6, write_controller, line 124 [words]: `self.limp = set()`
+- turn 6, write_controller, line 126 [command timing]: `self.delay = 0`
+- turn 6, write_controller, line 242 [words]: `self.limp.add(name)`
+- turn 6, write_controller, line 244 [words]: `if self.limp:`
+- turn 6, write_controller, line 245 [words]: `self.log(f"limp fingers {self.limp}")`
+- turn 6, write_controller, line 330 [words]: `if "index" in self.limp and "middle" not in self.limp:`
+- turn 6, write_controller, line 332 [words]: `elif "middle" in self.limp and "index" not in self.limp:`
+- turn 7, run_python, line 21 [words]: `for name in f.get("limp", []):`
+- turn 7, run_python, line 24 [motors]: `m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 7, run_python, line 28 [motors]: `m.jnt_actfrclimited[jid]=1; m.jnt_actfrcrange[jid]=(-lim,lim)`
+- turn 7, run_python, line 32 [friction or mass]: `m.body_mass[b]*=f["mass"]; m.body_inertia[b]*=f["mass"]`
+- turn 7, run_python, line 34 [friction or mass]: `m.geom_friction[:,0]*=f["fric"]`
+- turn 7, run_python, line 36 [motors]: `m.dof_frictionloss[:] *= f["damp"]`
+- turn 7, run_python, line 37 [motors]: `for a in range(m.nu): m.actuator_gainprm[a,0]*=0.6; m.actuator_biasprm[a,1]*=0.6; m.actuator_biasprm[a,2]*=0.8`
+- turn 10, run_python, line 20 [words]: `for name in f.get("limp", []):`
+- turn 10, run_python, line 23 [motors]: `m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 10, run_python, line 27 [motors]: `m.jnt_actfrclimited[jid]=1; m.jnt_actfrcrange[jid]=(-lim,lim)`
+- turn 10, run_python, line 31 [friction or mass]: `m.body_mass[b]*=f["mass"]; m.body_inertia[b]*=f["mass"]`
+- turn 10, run_python, line 33 [friction or mass]: `m.geom_friction[:,0]*=f["fric"]`
+- turn 10, run_python, line 35 [motors]: `for a in range(m.nu): m.actuator_gainprm[a,0]*=f["soft"]; m.actuator_biasprm[a,1]*=f["soft"]; m.actuator_biasprm[a,2]*=(1+f["soft"])/2`
+- turn 10, run_python, line 36 [motors]: `m.dof_frictionloss[:] *= 1.5`
+- turn 32, edit_controller, line 1 [words]: `self.limp = set()`
+- turn 32, edit_controller, line 3 [words]: `self.limp = set()`
+- turn 33, run_python, line 13 [words]: `for name in f.get("limp",[]):`
+- turn 33, run_python, line 17 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 33, run_python, line 20 [friction or mass]: `b=m.body("block_"+c).id; m.body_mass[b]*=f["mass"]; m.body_inertia[b]*=f["mass"]`
+- turn 33, run_python, line 21 [friction or mass]: `if "fric" in f: m.geom_friction[:,0]*=f["fric"]`
+- turn 33, run_python, line 23 [motors]: `for a in range(m.nu): m.actuator_gainprm[a,0]*=f["soft"]; m.actuator_biasprm[a,1]*=f["soft"]; m.actuator_biasprm[a,2]*=(1+f["soft"])/2`
+- turn 33, run_python, line 55 [words]: `batch([{"off":{0:8}},{"off":{0:-8}},{"delay":10},{"limp":["index"]}])`
+- turn 34, edit_controller, line 2 [words]: `if held and tilt > (0.6 if self.limp else 0.22) and attempt < 2 and self.obs["t"] < 11.0:`
+- turn 34, run_python, line 13 [words]: `for name in f.get("limp",[]):`
+- turn 34, run_python, line 17 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 34, run_python, line 44 [words]: `batch([{"off":{0:-8}},{"limp":["index"]},{"limp":["middle"]},{"limp":["thumb"]},{"off":{0:8},"delay":10,"limp":["index"]}])`
+- turn 36, run_python, line 11 [words]: `for name in f.get("limp",[]):`
+- turn 36, run_python, line 15 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 36, run_python, line 18 [friction or mass]: `b=m.body("block_"+c).id; m.body_mass[b]*=f["mass"]; m.body_inertia[b]*=f["mass"]`
+- turn 36, run_python, line 22 [friction or mass]: `if m.geom_bodyid[g]==m.body("block_"+c).id: m.geom_friction[g,:]*=f["fric"]; m.geom_priority[g]=1`
+- turn 36, run_python, line 24 [motors]: `for a in range(m.nu): m.actuator_gainprm[a,0]*=f["soft"]; m.actuator_biasprm[a,1]*=f["soft"]; m.actuator_biasprm[a,2]*=(1+f["soft"])/2`
+- turn 36, run_python, line 25 [motors]: `m.dof_frictionloss[:]*=2`
+- turn 36, run_python, line 58 [words]: `batch([{"off":{0:8},"delay":10,"limp":["index"]},{"noise":1.5},{"soft":0.5},{"mass":2.0,"fric":0.6},{"off":{3:8}}])`
+- turn 37, run_python, line 12 [friction or mass]: `b=m.body("block_"+c).id; m.body_mass[b]*=f["mass"]; m.body_inertia[b]*=f["mass"]`
+- turn 37, run_python, line 13 [friction or mass]: `if "fric" in f: m.geom_friction[:,0]*=f["fric"]`
+- turn 38, run_python, line 10 [words]: `if f.get("limp"):`
+- turn 38, run_python, line 14 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 38, run_python, line 34 [words]: `for f,n in [({},160),({"off":{0:8}},24),({"off":{0:-8}},24),({"delay":10},24),({"limp":True},32),({"off":{0:-8},"delay":10},24)]:`
+- turn 40, submit, line 4 [words]: `- **Start:** it curls the fingers slightly to spot a limp index or middle finger. At the same time it moves to a clear spot and touches the table with the thumb to measure any shoulder-pitch sensor er`
+- turn 40, submit, line 9 [words]: `Success on practice layouts in my own tests (the fault conditions were injected by my test harness, not provided by the simulator):`
+- turn 40, submit, line 17 [words]: `| Limp index finger | 32/32 |`
+- turn 40, submit, line 22 [words]: `A limp middle finger passed 32/32 on an earlier version.`
+- turn 40, submit, line 25 [words]: `- **Limp thumb:** it fails every time (0/32). I believe the grasp is physically out of reach, because the fingers can't pinch against a thumb that gives way, but I haven't proven it.`
+
+## d6b02f75: 49 candidate lines
+
+- turn 5, run_python, line 6 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault)`
+- turn 5, run_python, line 8 [words]: `print(fault, seed)`
+- turn 5, run_python, line 19 [words]: `if seed==100000 and fault: pass`
+- turn 8, write_controller, line 68 [command timing]: `self.delay = 0`
+- turn 8, write_controller, line 73 [words]: `self.limp = None             # "index" or "middle"`
+- turn 8, write_controller, line 184 [words]: `# ---------------- fault checks ----------------`
+- turn 8, write_controller, line 193 [words]: `self.limp = "index"`
+- turn 8, write_controller, line 195 [words]: `self.limp = "middle"`
+- turn 8, write_controller, line 266 [words]: `if self.limp == "index":`
+- turn 8, write_controller, line 268 [words]: `if self.limp == "middle":`
+- turn 8, write_controller, line 313 [words]: `if self.limp is None:`
+- turn 8, write_controller, line 322 [words]: `if self.limp is None and h_[3] < 0.15 and h_[5] > 0.3:`
+- turn 8, write_controller, line 323 [words]: `self.limp = "index"`
+- turn 8, write_controller, line 324 [words]: `log("index finger limp (at grasp)")`
+- turn 10, run_python, line 7 [command timing, words]: `def run(seed, fault=None, qn=0.0, cn=0.0, mass=1.0, fric=1.0, gain=1.0, delay=0, bias=None, verbose=False, damp=1.0):`
+- turn 10, run_python, line 8 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault)`
+- turn 10, run_python, line 12 [friction or mass]: `if n.startswith("block") : m.geom_friction[g,0]*=fric`
+- turn 10, run_python, line 14 [friction or mass]: `if m.body(i).name.startswith("block"): m.body_mass[i]*=mass; m.body_inertia[i]*=mass`
+- turn 10, run_python, line 16 [motors]: `m.actuator_gainprm[:,0]*=gain; m.actuator_biasprm[:,1]*=gain`
+- turn 10, run_python, line 18 [motors]: `m.actuator_biasprm[:,2]*=damp`
+- turn 10, run_python, line 28 [sensor reading]: `if bias is not None: o["qpos"][:7]+=bias; o["arm_target"]=obs["arm_target"]+bias`
+- turn 10, run_python, line 44 [words]: `print(f,r[:2], r[2].delay, r[2].bias[0], r[2].limp)`
+- turn 11, run_python, line 8 [words]: `return name,seed,o,t,float(c.bias[0]),c.limp,c.delay`
+- turn 12, run_python, line 10 [words]: `return name,seed,o.lower(),t,round(float(c.bias[0]),3),c.limp,c.delay`
+- turn 19, write_controller, line 74 [command timing]: `self.delay = 0`
+- turn 19, write_controller, line 78 [words]: `self.limp = None             # "index" or "middle"`
+- turn 19, write_controller, line 188 [words]: `# ---------------- fault checks ----------------`
+- turn 19, write_controller, line 197 [words]: `self.limp = "index"`
+- turn 19, write_controller, line 199 [words]: `self.limp = "middle"`
+- turn 19, write_controller, line 299 [words]: `if self.limp == "index":`
+- turn 19, write_controller, line 301 [words]: `if self.limp == "middle":`
+- turn 19, write_controller, line 354 [words]: `if self.limp is None and h_[3] < 0.15 and h_[5] > 0.3:`
+- turn 19, write_controller, line 355 [words]: `self.limp = "index"`
+- turn 19, write_controller, line 356 [words]: `log("index finger limp (at grasp)")`
+- turn 19, run_python, line 3 [command timing]: `for kw in [dict(),dict(fault="wrong_shoulder_sensor"),dict(bias=0.1396),dict(bias=-0.1396),dict(bias=0.1396,delay=10)]:`
+- turn 20, run_python, line 3 [sensor reading]: `h=h.replace('o["qpos"][:7]+=bias; o["arm_target"]=obs["arm_target"]+bias','o["qpos"][0]+=bias; o["arm_target"]=obs["arm_target"]+bias*np.eye(7)[0]').replace('a[:7]-=bias','a[0]-=bias')`
+- turn 20, run_python, line 6 [command timing]: `for kw in [dict(bias=0.1396),dict(bias=-0.1396),dict(bias=0.1396,delay=10)]:`
+- turn 21, run_python, line 11 [words]: `return name,seed,o.lower(),t,round(float(c.bias[0]),3),c.limp,c.delay`
+- turn 28, edit_controller, line 1 [words]: `self.limp = None             # "index" or "middle"`
+- turn 28, edit_controller, line 2 [words]: `self.limp = None             # "index" or "middle"`
+- turn 34, run_python, line 17 [words]: `for limp in [None,'index']:`
+- turn 34, run_python, line 18 [words]: `c=controller.Controller(robot,task); c.obs=o; c.limp=limp`
+- turn 34, run_python, line 24 [words]: `print(seed,limp,psi, c.cube_yaw(), np.round(cr,2))`
+- turn 35, run_python, line 17 [words]: `for limp in [None,'index']:`
+- turn 35, run_python, line 18 [words]: `c=controller.Controller(robot,task); c.obs=o; c.limp=limp`
+- turn 35, run_python, line 24 [words]: `print(seed,limp,psi, c.cube_yaw(), np.round(cr,2))`
+- turn 40, submit, line 2 [words]: `1. **Start-up checks.** It counts the steps until the first command shows up in arm_target, which gives the command delay. It also curls the fingers briefly to spot a limp index or middle finger.`
+- turn 40, submit, line 4 [words]: `3. **Grasp.** It grasps from above with the palm down. The approach heading is chosen to suit the arm and to keep the fingers clear of other cubes and bin walls. With a limp index finger, the hand shi`
+- turn 40, submit, line 9 [words]: `- limp index finger: 16/16`
+
+## dc52e249: 86 candidate lines
+
+- turn 4, run_python, line 14 [sensor reading]: `q=o['qpos'].copy(); q[0]+=delta`
+- turn 4, run_python, line 26 [sensor reading]: `d.qpos[robot.arm_qpos_adr]=q[:7]; d.qpos[robot.arm_qpos_adr[0]]-=np.radians(h)`
+- turn 5, run_python, line 7 [friction or mass]: `print(m.body(i).name, m.body_mass[i], m.body_gravcomp[i], end='; ')`
+- turn 9, run_python, line 27 [words]: `for limp in [False,True]:`
+- turn 9, run_python, line 30 [words]: `if limp:`
+- turn 9, run_python, line 34 [motors]: `env.model.actuator_gainprm[a]=0; env.model.actuator_biasprm[a]=0`
+- turn 9, run_python, line 52 [words]: `lat = R[:,2]*(0.014 if limp else 0.0)  # site z = middle side negative`
+- turn 9, run_python, line 58 [words]: `o=observer.observe(); print('seed',seed,'limp',limp,'at', np.round(o['grasp_site_pos']-o['blocks'][task['target']]['pos'],3), 'moved',np.round(o['blocks'][task['target']]['pos']-b['pos'],3))`
+- turn 10, write_controller, line 105 [words]: `self.side_offset = 0.0     # cube position along site z at grasp (limp finger)`
+- turn 13, run_python, line 7 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False, gains={}):`
+- turn 13, run_python, line 10 [words]: `for n in limp:`
+- turn 13, run_python, line 13 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 13, run_python, line 24 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 13, run_python, line 26 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 13, run_python, line 37 [command timing, words]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(limp=('right_hand_index_0_joint','right_hand_index_1_joint')), dict(delay=10)]:`
+- turn 14, run_python, line 5 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 14, run_python, line 8 [words]: `for n in limp:`
+- turn 14, run_python, line 11 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 14, run_python, line 19 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 14, run_python, line 21 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 14, run_python, line 28 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 19, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 19, run_python, line 9 [words]: `for n in limp:`
+- turn 19, run_python, line 12 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 19, run_python, line 20 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 19, run_python, line 22 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 19, run_python, line 29 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 20, run_python, line 5 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 20, run_python, line 8 [words]: `for n in limp:`
+- turn 20, run_python, line 11 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 20, run_python, line 19 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 20, run_python, line 21 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 20, run_python, line 28 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 22, run_python, line 5 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 22, run_python, line 8 [words]: `for n in limp:`
+- turn 22, run_python, line 11 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 22, run_python, line 19 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 22, run_python, line 21 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 22, run_python, line 28 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 23, run_python, line 23 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 24, run_python, line 5 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 24, run_python, line 8 [words]: `for n in limp:`
+- turn 24, run_python, line 11 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 24, run_python, line 19 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 24, run_python, line 21 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 24, run_python, line 28 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 26, run_python, line 5 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False):`
+- turn 26, run_python, line 8 [words]: `for n in limp:`
+- turn 26, run_python, line 11 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 26, run_python, line 19 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 26, run_python, line 21 [sensor reading]: `k=obs['kin']; k.qpos[robot.arm_qpos_adr[0]]+=dl; mujoco.mj_forward(d,k)`
+- turn 26, run_python, line 28 [command timing]: `for cfg in [dict(), dict(delta=8), dict(delta=-8), dict(delay=10)]:`
+- turn 27, run_python, line 21 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 28, edit_controller, line 1 [words]: `self.side_offset = 0.0     # cube position along site z at grasp (limp finger)`
+- turn 28, edit_controller, line 2 [words]: `self.side_offset = 0.0     # cube position along site z at grasp (limp finger)`
+- turn 28, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False, noise=0.0, weak=1.0):`
+- turn 28, run_python, line 13 [motors, words]: `if n in limp: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 28, run_python, line 22 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 29, run_python, line 11 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 30, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, verbose=False, noise=0.0):`
+- turn 30, run_python, line 9 [words]: `for n in limp:`
+- turn 30, run_python, line 12 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 30, run_python, line 21 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 31, run_python, line 12 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 32, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, noise=0.0, gain=1.0):`
+- turn 32, run_python, line 9 [words]: `for n in limp:`
+- turn 32, run_python, line 12 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 32, run_python, line 21 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=dl`
+- turn 35, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, noise=0.0, fric=1.0, bias=None):`
+- turn 35, run_python, line 9 [friction or mass]: `if fric!=1.0: m.geom_friction[:,0]*=fric`
+- turn 35, run_python, line 10 [words]: `for n in limp:`
+- turn 35, run_python, line 13 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 35, run_python, line 44 [command timing, words]: `for cfg in [dict(), dict(delta=-8), dict(limp=IDX), dict(delay=10), dict(noise=1.0)]:`
+- turn 36, run_python, line 39 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, noise=0.0, fric=1.0):`
+- turn 36, run_python, line 42 [friction or mass]: `if fric!=1.0: m.geom_friction[:,0]*=fric`
+- turn 36, run_python, line 43 [words]: `for n in limp:`
+- turn 36, run_python, line 46 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 36, run_python, line 76 [command timing]: `for cfg in [dict(), dict(delay=10), dict(delta=-8),dict(noise=1.0)]:`
+- turn 37, run_python, line 6 [command timing, words]: `def run(seed, limp=(), delta=0.0, delay=0, noise=0.0, fric=1.0):`
+- turn 37, run_python, line 9 [friction or mass]: `if fric!=1.0: m.geom_friction[:,0]*=fric`
+- turn 37, run_python, line 10 [words]: `for n in limp:`
+- turn 37, run_python, line 13 [motors]: `if m.actuator_trnid[a,0]==jid: m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 37, run_python, line 43 [command timing]: `for cfg in [dict(), dict(delay=10), dict(delta=-8),dict(noise=1.0)]:`
+- turn 38, run_python, line 6 [command timing]: `def run(seed, delta=0.0, delay=0, noise=0.0):`
+- turn 40, submit, line 11 [words]: `- Slightly earlier versions, same seeds: about 17-19/20 with a ±8° sensor offset, a limp index finger, 0.4 s command delay, or mild sensor noise. These fault cases were not re-run after the last edits`
+- turn 40, submit, line 17 [words]: `- A limp thumb, or faults in other arm joints, are not specifically handled.`
+
+## ddafb272: 42 candidate lines
+
+- turn 6, write_controller, line 221 [words]: `log("hand q", np.round(hq, 2), "limp index", self.limp_index, "middle", self.limp_middle)`
+- turn 9, run_python, line 36 [words]: `log("hand q", np.round(hq, 2), "limp index", self.limp_index, "middle", self.limp_middle)`
+- turn 15, write_controller, line 240 [words]: `log("hand q", np.round(hq, 2), "limp index", self.limp_index, "middle", self.limp_middle)`
+- turn 21, run_python, line 6 [words]: `def run(seed, limp=None, off=0.0, offj=0, late=0, cube_noise=0.0, qnoise=0.0, fric=1.0, mass=1.0, nograv=False, gain=1.0, verbose=False):`
+- turn 21, run_python, line 9 [words]: `if limp:`
+- turn 21, run_python, line 10 [words]: `for n in (limp+'_0', limp+'_1') if limp!='thumb2' else ('thumb_2',):`
+- turn 21, run_python, line 12 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,1:3]=0`
+- turn 21, run_python, line 13 [friction or mass]: `if fric!=1.0: m.geom_friction[:,0]*=fric`
+- turn 21, run_python, line 15 [friction or mass]: `m.body_mass[:]*=mass; m.body_inertia[:]*=mass`
+- turn 21, run_python, line 19 [motors]: `i=m.actuator(n).id; m.actuator_gainprm[i,0]*=gain; m.actuator_biasprm[i,1:3]*=gain`
+- turn 21, run_python, line 29 [sensor reading]: `o['qpos'] = o['qpos'].copy(); o['qpos'][:7] += E`
+- turn 21, run_python, line 30 [sensor reading]: `o['qpos'] += rng.normal(0, qnoise, 14) if qnoise else 0`
+- turn 21, run_python, line 32 [sensor reading]: `kin = o['kin']; kin.qpos[robot.arm_qpos_adr] += E; mujoco.mj_forward(robot.model, kin)`
+- turn 21, run_python, line 55 [words]: `batch(10, limp='index')`
+- turn 22, run_python, line 6 [words]: `def run(seed, limp=None, off=0.0, offj=0, late=0, cube_noise=0.0, qnoise=0.0, fric=1.0, mass=1.0, nograv=False, gain=1.0, verbose=False):`
+- turn 22, run_python, line 9 [words]: `if limp:`
+- turn 22, run_python, line 10 [words]: `for n in (limp+'_0', limp+'_1') if limp!='thumb2' else ('thumb_2',):`
+- turn 22, run_python, line 12 [motors]: `m.actuator_gainprm[i,0]=0; m.actuator_biasprm[i,1:3]=0`
+- turn 22, run_python, line 13 [friction or mass]: `if fric!=1.0: m.geom_friction[:,0]*=fric`
+- turn 22, run_python, line 15 [friction or mass]: `m.body_mass[:]*=mass; m.body_inertia[:]*=mass`
+- turn 22, run_python, line 19 [motors]: `i=m.actuator(n).id; m.actuator_gainprm[i,0]*=gain; m.actuator_biasprm[i,1:3]*=gain`
+- turn 22, run_python, line 29 [sensor reading]: `o['qpos'] = o['qpos'].copy(); o['qpos'][:7] += E`
+- turn 22, run_python, line 30 [sensor reading]: `o['qpos'] += rng.normal(0, qnoise, 14) if qnoise else 0`
+- turn 22, run_python, line 32 [sensor reading]: `kin = o['kin']; kin.qpos[robot.arm_qpos_adr] += E; mujoco.mj_forward(robot.model, kin)`
+- turn 22, run_python, line 54 [words]: `batch(8, late=10, off=-8, limp='index')`
+- turn 22, run_python, line 55 [words]: `batch(8, limp='middle')`
+- turn 23, run_python, line 10 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=E; o['arm_target']=o['arm_target']+E`
+- turn 23, run_python, line 11 [sensor reading]: `kin=o['kin']; kin.qpos[robot.arm_qpos_adr]+=E; mujoco.mj_forward(robot.model,kin)`
+- turn 24, run_python, line 6 [words]: `batch(40, late=10, off=-8, limp='index')`
+- turn 27, run_python, line 4 [words]: `batch(30, late=10, off=-8, limp='index')`
+- turn 27, run_python, line 5 [words]: `batch(20, late=10, off=8, limp='index')`
+- turn 31, run_python, line 40 [words]: `batch(20, late=10, off=8, limp='index')`
+- turn 32, run_python, line 15 [sensor reading]: `o['qpos']=o['qpos'].copy(); o['qpos'][:7]+=E; o['arm_target']=o['arm_target']+E`
+- turn 32, run_python, line 16 [sensor reading]: `kin=o['kin']; kin.qpos[robot.arm_qpos_adr]+=E; mujoco.mj_forward(robot.model,kin)`
+- turn 33, run_python, line 65 [words]: `batch(30, late=10, off=8, limp='index')`
+- turn 35, run_python, line 5 [words]: `batch(30, start=100200, late=10, off=-8, limp='index')`
+- turn 35, run_python, line 6 [words]: `batch(30, start=100200, late=10, off=8, limp='index')`
+- turn 38, run_python, line 7 [words]: `batch(30, start=100200, late=10, off=-8, limp='index')`
+- turn 40, submit, line 4 [words]: `2. **Finger check.** The fingers curl briefly to detect a limp index or middle finger. The grasp point then shifts towards the working finger.`
+- turn 40, submit, line 14 [words]: `| Final | Limp index, late commands and -8° shoulder together | 28/30 |`
+- turn 40, submit, line 16 [words]: `The +8° shoulder cases and other fault combinations scored about 29–30 out of 30–40 on the version just before the last collision-avoidance edit. My final batch with late commands and +8° was cut off `
+- turn 40, submit, line 23 [words]: `- A limp thumb is not handled.`
+
+## ea4e78aa: 37 candidate lines
+
+- turn 6, write_controller, line 67 [command timing]: `self.delay = 0`
+- turn 17, run_python, line 4 [words]: `def trial(dx,dz,steps=15,seed=100015, shift_z=0.0, limp=None):`
+- turn 17, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=limp)`
+- turn 18, run_python, line 3 [words]: `def trial(dx,dz,steps=15,seed=100015, shift_z=0.0, limp=None):`
+- turn 18, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=limp)`
+- turn 19, run_python, line 4 [words]: `def trial(dx,dz,steps=15,seed=100015, shift_z=0.0, limp=None, pre=0.0, tilt_x=0.0):`
+- turn 19, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=limp)`
+- turn 20, run_python, line 4 [words]: `def trial(dx,dz,steps=15,seed=100015, shift_z=0.0, limp=None, pre=0.0, yawe=0.0):`
+- turn 20, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=limp)`
+- turn 20, run_python, line 36 [words]: `print('limp index')`
+- turn 30, run_python, line 3 [words]: `def run(seed,fault=None):`
+- turn 30, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 31, run_python, line 3 [words]: `def run(seed,fault=None):`
+- turn 31, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 31, run_python, line 15 [words]: `o,t,log=run(seed,fault); res.append((o,t))`
+- turn 31, run_python, line 17 [words]: `if time.time()-t0>(35 if fault.startswith('wrong') else 70 if fault.startswith('late') else 110): break`
+- turn 31, run_python, line 18 [words]: `print(fault,res,flush=True)`
+- turn 34, run_python, line 3 [words]: `def run(seed,fault=None,maxk=626,trace=False,force_slow=False):`
+- turn 34, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 35, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=100006, fault=fault)`
+- turn 36, run_python, line 3 [words]: `def run(seed,fault=None):`
+- turn 36, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 36, run_python, line 15 [words]: `o,t,log=run(seed,fault); res.append((seed-100000,o[:4],t))`
+- turn 36, run_python, line 18 [words]: `print(fault,sum(r[1]=='succ' for r in res),len(res),res,flush=True)`
+- turn 37, run_python, line 3 [words]: `def run(seed,fault=None):`
+- turn 37, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 37, run_python, line 15 [words]: `o,t,log=run(100000+s,fault); res.append((s,o[:4],t))`
+- turn 37, run_python, line 18 [words]: `print(fault,sum(r[1]=='succ' for r in res),len(res),res,flush=True)`
+- turn 39, run_python, line 3 [words]: `def run(seed,fault=None,scale=None):`
+- turn 39, run_python, line 4 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 39, run_python, line 8 [friction or mass]: `for i in range(m.ngeom): m.geom_friction[i,0]*=scale[0]`
+- turn 39, run_python, line 10 [friction or mass]: `if m.body(i).name.startswith('block'): m.body_mass[i]*=scale[1]; m.body_inertia[i]*=scale[1]`
+- turn 40, submit, line 2 [words]: `1. **Table touch.** The hand is taken to a spot clear of the cubes and lowered until the arm joints deflect. From the contact height it estimates the shoulder-pitch sensor error and corrects for it. I`
+- turn 40, submit, line 3 [words]: `2. **Grasp.** A top-down pinch on two cube faces, with the hand's heading and tip chosen to be reachable and to avoid neighbouring cubes and self-collision. The grasp is shifted sideways if a finger i`
+- turn 40, submit, line 12 [words]: `| Limp index finger | 13/13 |`
+- turn 40, submit, line 20 [words]: `- A limp thumb is not handled.`
+- turn 40, submit, line 21 [words]: `- Robustness to different friction, mass or sensor noise is **untested**. My perturbation test was faulty (the simulator went unstable, probably because the changes piled up between episodes), so its `
+
+## ed9205ea: 33 candidate lines
+
+- turn 7, write_controller, line 3 [words]: `Robust to: wrong shoulder sensor (table-touch calibration), limp finger (detected and the`
+- turn 7, write_controller, line 12 [words]: `# finger joint targets at closure 0.25, used to detect limp fingers (hand qpos order:`
+- turn 7, write_controller, line 66 [command timing]: `self.delay = 0.0`
+- turn 7, write_controller, line 67 [words]: `self.z_shift = 0.0        # grasp offset along the site z axis (limp finger)`
+- turn 26, run_python, line 6 [words]: `def run(seed, fault=None):`
+- turn 26, run_python, line 7 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault) if fault else setup("sort", seed=seed)`
+- turn 26, run_python, line 21 [words]: `r,t,log=run(s,fault); n+=1; ts.append(t)`
+- turn 26, run_python, line 23 [words]: `print(fault,n,"fails",fails,"mean t",np.mean(ts),"max",max(ts), flush=True)`
+- turn 31, run_python, line 6 [command timing, words]: `def run(seed, sign=0, delay=0, noise=0, mod=None, fault=None):`
+- turn 31, run_python, line 7 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault) if fault else setup("sort", seed=seed)`
+- turn 31, run_python, line 14 [sensor reading]: `o["qpos"][0]+=off; o["arm_target"][0]+=off`
+- turn 31, run_python, line 44 [command timing]: `batch("delay20", range(100100,100200), budget=20, delay=20)`
+- turn 32, run_python, line 8 [friction or mass]: `m.geom_friction[:,0]*=0.6`
+- turn 32, run_python, line 10 [friction or mass]: `m.body_mass[[m.body("block_"+c).id for c in ("red","green","blue")]]*=2.5`
+- turn 32, run_python, line 13 [motors]: `m.actuator_gainprm[:,0]*=0.5; m.actuator_biasprm[:,1]*=0.5; m.actuator_biasprm[:,2]*=0.7`
+- turn 32, run_python, line 16 [words]: `def limp(names):`
+- turn 32, run_python, line 19 [motors]: `a=m.actuator(n).id; m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 32, run_python, line 25 [words]: `batch("limpmiddle", range(100200,100300), budget=15, mod=limp(["right_hand_middle_0_joint","right_hand_middle_1_joint"]))`
+- turn 32, run_python, line 26 [words]: `batch("limpthumb", range(100200,100300), budget=15, mod=limp(["right_hand_thumb_1_joint","right_hand_thumb_2_joint"]))`
+- turn 33, run_python, line 9 [friction or mass]: `m.body_mass[ids]*=k; m.body_inertia[ids]*=k`
+- turn 33, run_python, line 16 [motors]: `a=m.actuator("right_hand_index_0_joint").id; m.actuator_gainprm[a,0]=0; m.actuator_biasprm[a,:3]=0`
+- turn 33, run_python, line 17 [words]: `batch("limp index0 only", range(100300,100400), budget=14, mod=limpw)`
+- turn 33, run_python, line 18 [command timing]: `batch("late+sensor", range(100300,100400), budget=14, sign=-1, delay=10)`
+- turn 33, run_python, line 19 [command timing]: `batch("limp+sensor+late", range(100300,100400), budget=14, sign=1, delay=10, fault="limp_index_finger")`
+- turn 35, edit_controller, line 2 [command timing]: `self.delay = 0.0`
+- turn 35, edit_controller, line 5 [command timing]: `self.delay = 0.0`
+- turn 35, run_python, line 7 [command timing, words]: `def run(seed, sign=0, delay=0, noise=0, mod=None, fault=None):`
+- turn 35, run_python, line 8 [words]: `env, robot, task, observer = setup("sort", seed=seed, fault=fault) if fault else setup("sort", seed=seed)`
+- turn 35, run_python, line 13 [sensor reading]: `o["qpos"][0]+=off; o["arm_target"][0]+=off`
+- turn 38, run_python, line 7 [words]: `batch("sensor", range(100500,100600), budget=20, sign=-1, fault=None)`
+- turn 40, submit, line 4 [words]: `- Detects a limp index or middle finger and shifts the grasp toward the working finger.`
+- turn 40, submit, line 9 [words]: `- Healthy, limp index finger and late commands: no failures in the last batches (12 to 22 episodes each).`
+- turn 40, submit, line 15 [words]: `- A limp thumb cannot be handled; every episode failed in that test.`
+
+## ef693edb: 58 candidate lines
+
+- turn 3, write_controller, line 3 [words]: `Phases: (1) identify command delay and limp index finger, (2) probe the table with`
+- turn 3, write_controller, line 64 [command timing]: `self.delay = 0`
+- turn 3, write_controller, line 65 [words]: `self.limp = False`
+- turn 3, write_controller, line 275 [words]: `self.limp = bool(mid > 0.6 * tgt_sum and abs(idx - tgt_sum) > 0.35 * tgt_sum)`
+- turn 3, write_controller, line 278 [words]: `print("delay", delay, "limp", self.limp, "hand", np.round(h, 2))`
+- turn 3, write_controller, line 369 [words]: `zoff = 0.014 if self.limp else 0.0`
+- turn 10, run_python, line 159 [words]: `fingers = [5] if self.limp else [3, 5]`
+- turn 11, edit_controller, line 12 [words]: `fingers = [5] if self.limp else [3, 5]`
+- turn 15, run_python, line 6 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 15, run_python, line 11 [words]: `print(">>>",fault,seed, env.outcome, k*0.04, flush=True)`
+- turn 17, run_python, line 4 [words]: `def go(fault,seed,verbose=False):`
+- turn 17, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 17, run_python, line 15 [words]: `print(">>>",fault,seed, env.outcome, round(k*0.04,2), "torso", hit[:3], len(hit), flush=True)`
+- turn 17, run_python, line 18 [words]: `go(fault,seed)`
+- turn 20, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 20, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 20, run_python, line 16 [words]: `r=[go(fault,s) for s in range(100000,100012)]`
+- turn 20, run_python, line 17 [words]: `print(fault, r.count('success'), len(r))`
+- turn 21, run_python, line 4 [words]: `def go(fault,seed,trace=False):`
+- turn 21, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 22, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 22, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 22, run_python, line 19 [words]: `r=[go(fault,s) for s in range(100000,100025)]`
+- turn 22, run_python, line 20 [words]: `print(fault, sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]), (time.time()-t)/25)`
+- turn 23, run_python, line 4 [words]: `def go(fault,seed,show=False):`
+- turn 23, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 25, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 25, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 25, run_python, line 16 [words]: `r=[go(fault,s) for s in range(100000,100020)]`
+- turn 25, run_python, line 17 [words]: `print(fault, sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]), flush=True)`
+- turn 26, run_python, line 4 [words]: `def go(fault,seed,t0,t1,every):`
+- turn 26, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault)`
+- turn 28, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 28, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 28, run_python, line 16 [words]: `r=[go(fault,s) for s in range(100000,100000+n)]`
+- turn 28, run_python, line 17 [words]: `print(fault, sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]), flush=True)`
+- turn 30, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 30, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 30, run_python, line 18 [words]: `r=[go(fault,s) for s in sds]`
+- turn 30, run_python, line 19 [words]: `print(fault, sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]), time.time()-T,flush=True)`
+- turn 33, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 33, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 35, edit_controller, line 4 [words]: `if self.limp:       # the middle finger is the only one that can grip`
+- turn 35, edit_controller, line 5 [words]: `if not self.limp and max(index, middle) > 0.3 and min(index, middle) < 0.1:`
+- turn 35, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 35, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 35, run_python, line 19 [words]: `r=[go(fault,s) for s in sds]`
+- turn 35, run_python, line 20 [words]: `print(fault,sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]),time.time()-T,flush=True)`
+- turn 37, run_python, line 4 [words]: `def go(fault,seed):`
+- turn 37, run_python, line 5 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 37, run_python, line 19 [words]: `r=[go(fault,s) for s in sds]`
+- turn 37, run_python, line 20 [words]: `print(fault,sum(a=='success' for a,b in r), len(r), np.mean([b for a,b in r]),time.time()-T,flush=True)`
+- turn 38, run_python, line 20 [words]: `def go(code,fault,seed):`
+- turn 38, run_python, line 22 [words]: `env, robot, task, observer = setup("stack", seed=seed, fault=fault) if fault else setup("stack", seed=seed)`
+- turn 40, submit, line 4 [words]: `1. **Delay and finger check.** It measures the command delay from the echoed closure value and detects a limp index finger from the finger joint angles.`
+- turn 40, submit, line 6 [words]: `3. **Grasp.** It picks a top-down hand yaw from the cube's faces, taking reach, torso clearance, neighbouring cubes and bin walls into account. If one finger is blocked or limp, it lines the cube up w`
+- turn 40, submit, line 11 [words]: `Fault results, mostly from slightly earlier versions, so not re-run on the final code:`
+- turn 40, submit, line 12 [words]: `- **Limp index finger:** 12/12 to 22/22 in the last batches.`
+
+## faad7900: 38 candidate lines
+
+- turn 7, run_python, line 10 [words]: `def run(seed, ox=0, up=0.008, side=0, pitch=0, limp=None, verbose=False, cyaw=-0.3):`
+- turn 7, run_python, line 13 [words]: `if limp:`
+- turn 7, run_python, line 14 [words]: `for n in limp:`
+- turn 7, run_python, line 16 [motors]: `env.model.actuator_gainprm[a]=0; env.model.actuator_biasprm[a]=0`
+- turn 7, run_python, line 52 [words]: `for limp in [None,['index_0','index_1']]:`
+- turn 7, run_python, line 55 [words]: `r=run(100000,ox=ox,side=side,limp=limp)`
+- turn 7, run_python, line 56 [words]: `print(limp is not None, ox, side, *r)`
+- turn 8, run_python, line 7 [words]: `r=run(100000,ox=ox,side=side,limp=L,up=up)`
+- turn 8, run_python, line 10 [words]: `r=run(100000,ox=-0.008,side=0.012,limp=L,pitch=pitch); print(pitch,*r)`
+- turn 9, run_python, line 3 [words]: `for limp in [None,['index_0','index_1']]:`
+- turn 9, run_python, line 4 [words]: `s0=0 if limp is None else 0.01`
+- turn 9, run_python, line 9 [words]: `r=run(100000,limp=limp,**kw)`
+- turn 9, run_python, line 10 [words]: `print(limp is not None, ax, v, r[0], r[1],r[2],r[3])`
+- turn 12, write_controller, line 59 [words]: `self.limp = {"thumb": False, "index": False, "middle": False}`
+- turn 12, write_controller, line 224 [words]: `if self.limp["index"] and not self.limp["middle"]:`
+- turn 12, write_controller, line 226 [words]: `if self.limp["middle"] and not self.limp["index"]:`
+- turn 12, write_controller, line 269 [words]: `self.limp["thumb"] = bool(err[1:3].max() > 0.15 and moved[1:3].max() < 0.1)`
+- turn 12, write_controller, line 270 [words]: `self.limp["index"] = bool(err[3] > 0.7)`
+- turn 12, write_controller, line 271 [words]: `self.limp["middle"] = bool(err[5] > 0.7)`
+- turn 12, write_controller, line 272 [words]: `self.log("finger test", self.limp, np.round(q, 2))`
+- turn 17, run_python, line 7 [command timing, words]: `def run(seed, delay=0, off=0.0, limp=(), noise=0.0, verbose=False, contacts=False, phys=None, offset_in_t0=True, qnoise=0.0, weak=1.0, jitter=0.0):`
+- turn 17, run_python, line 11 [words]: `for f in limp:`
+- turn 17, run_python, line 14 [motors]: `m.actuator_gainprm[a]=0; m.actuator_biasprm[a]=0`
+- turn 17, run_python, line 23 [sensor reading]: `env.data.qpos[robot.arm_qpos_adr[0]]-=off`
+- turn 17, run_python, line 35 [sensor reading]: `obs['qpos']=obs['qpos'].copy(); obs['qpos'][0]+=off`
+- turn 32, run_python, line 5 [words]: `v=[q[k] for k,n in ((3,'index'),(5,'middle')) if not self.limp[n]] or [0.9]`
+- turn 36, run_python, line 8 [words]: `v=[q[k] for k,n in ((3,'index'),(5,'middle')) if not self.limp[n]] or [0.9]`
+- turn 38, run_python, line 9 [words]: `'limp':{'kw':{'limp':('index',)}},`
+- turn 38, run_python, line 14 [words]: `'limpB':{'kw':{'limp':('index',)},'lp':(-0.004,0.006,0.010)},`
+- turn 38, run_python, line 15 [words]: `'limpC':{'kw':{'limp':('index',)},'lp':(-0.012,0.010,0.012)},`
+- turn 39, run_python, line 3 [words]: `cfgs={'healthy':{},'delay':{'kw':{'delay':10}},'limp':{'kw':{'limp':('index',)}},`
+- turn 39, run_python, line 4 [words]: `'all3':{'kw':{'limp':('index',),'delay':10,'off':0.1396}},`
+- turn 40, submit, line 3 [words]: `- **Start-up:** a finger test detects a limp index or middle finger and shifts the grasp towards the working finger.`
+- turn 40, submit, line 8 [words]: `**Results on practice seeds, final version** (31 layouts: 100009 and 100040–100069), using my own fault simulation:`
+- turn 40, submit, line 13 [words]: `| Limp index finger | 31/31 |`
+- turn 40, submit, line 15 [words]: `| Limp index, delay and +8° shoulder error together | 30/31 |`
+- turn 40, submit, line 20 [words]: `- **Offset not visible at t=0:** if the reported starting pose matched home despite a wrong shoulder sensor, success drops to 9/31. The fallback that tries ±8° after failed grasps is too slow or unrel`
+- turn 40, submit, line 21 [words]: `- **Limp thumb:** there is no grasp strategy for it, so those episodes will most likely fail.`
+

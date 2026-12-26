@@ -1,0 +1,217 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_chaos_b18",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "chaos"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "**How it works**\n1. **Start:** while moving to a probe spot, it wiggles the fingers. This measures the command delay and detects a limp index or middle finger.\n2. **Calibration:** it lowers the open hand onto the table at a free spot. A private contact-free simulation of the arm shows when contact happens. The contact height gives the shoulder-pitch sensor offset, which is applied only if it is over 2.5\u00b0 and snapped to 8\u00b0 if close.\n3. **Pick:** it chooses a hand yaw aligned with the cube, avoiding poor arm poses, bin walls and neighbouring cubes. It part-closes the fingers on the way down, then closes and lifts. With a limp index finger it grips between thumb and middle finger, with the hand turned 30\u00b0.\n4. **Place:** it picks a reachable yaw, hovers, levels the cube and lowers using the cube's measured pose, predicting motion still in the command pipeline. It then opens, lifts straight up, and retries if the stack failed.\n\n**Practice results**\n- The last large batch passed 105/105 across healthy (48), late commands (17), wrong shoulder sensor (24) and limp index finger (16). The only later change was a crash guard, followed by 10/10 with late commands on new seeds.\n- I tuned on earlier practice seeds, and faults were tested one at a time, not combined. Expect the hidden score to be somewhat below 100%.\n- It also held up in small tests with changed friction, cube mass, servo gains, gravity compensation, motor strength, extra delay and sensor noise. A limp middle finger and shoulder-pitch offsets of 5\u00b0 or -12\u00b0 passed too.\n\n**Known weaknesses**\n- **Limp thumb:** fails every time (0/10).\n- **Sensor offsets on other joints:** the calibration only models shoulder pitch. An 8\u00b0 error passed 1/10 on shoulder roll, 7/10 on elbow and 8/10 on wrist pitch.\n- **Time:** late commands usually finish in about 12\u201314 s, but two failed grasps can push a run close to the 25 s limit (one took 21.7 s).\n- **Table assumption:** calibration assumes the table is at its stated height and the probe spot is clear.",
+ "turns": 39,
+ "cost_usd": 1.6468,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 89105,
+  "cache_creation_input_tokens": 160616,
+  "cache_read_input_tokens": 3539344
+ },
+ "versions": 38,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 0.3287,
+   "wall_s": 6.2
+  },
+  {
+   "k": 2,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": "limp_index_finger",
+   "successes": 7,
+   "n": 8,
+   "outcomes": {
+    "success": 7,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.3733,
+   "wall_s": 4.7
+  },
+  {
+   "k": 3,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": "wrong_shoulder_sensor",
+   "successes": 6,
+   "n": 8,
+   "outcomes": {
+    "success": 6,
+    "dropped": 2
+   },
+   "cost_usd_so_far": 0.3733,
+   "wall_s": 7.1
+  },
+  {
+   "k": 4,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": "late_commands",
+   "successes": 7,
+   "n": 8,
+   "outcomes": {
+    "success": 7,
+    "timeout": 1
+   },
+   "cost_usd_so_far": 0.3733,
+   "wall_s": 7.2
+  },
+  {
+   "k": 5,
+   "version": 2,
+   "turn": 14,
+   "seeds": [
+    100005,
+    100008
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 2,
+   "outcomes": {
+    "timeout": 1,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.7624,
+   "wall_s": 11.7
+  },
+  {
+   "k": 6,
+   "version": 8,
+   "turn": 19,
+   "seeds": [
+    100008,
+    100023,
+    100022,
+    100014
+   ],
+   "fault": null,
+   "successes": 0,
+   "n": 4,
+   "outcomes": {
+    "dropped": 2,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.9149,
+   "wall_s": 6.5
+  },
+  {
+   "k": 7,
+   "version": 18,
+   "turn": 24,
+   "seeds": [
+    100022,
+    100014
+   ],
+   "fault": null,
+   "successes": 1,
+   "n": 2,
+   "outcomes": {
+    "timeout": 1,
+    "success": 1
+   },
+   "cost_usd_so_far": 1.0782,
+   "wall_s": 3.0
+  },
+  {
+   "k": 8,
+   "version": 38,
+   "turn": 38,
+   "seeds": [
+    100500,
+    100501,
+    100502,
+    100503,
+    100504,
+    100505,
+    100506,
+    100507,
+    100508,
+    100509
+   ],
+   "fault": "late_commands",
+   "successes": 10,
+   "n": 10,
+   "outcomes": {
+    "success": 10
+   },
+   "cost_usd_so_far": 1.6126,
+   "wall_s": 5.8
+  }
+ ],
+ "tool_counts": {
+  "run_python": 30,
+  "write_controller": 2,
+  "run_trials": 8,
+  "inspect_episode": 2,
+  "edit_controller": 36,
+  "view_frames": 2,
+  "submit": 1
+ },
+ "wall_s": 1723.5,
+ "final_controller": "controller.py"
+}

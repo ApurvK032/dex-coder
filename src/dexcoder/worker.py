@@ -66,45 +66,12 @@ def load_controller_class(path: str):
     return module.Controller
 
 
-class ExpertAdapter:
-    """humanoid-vla's scripted expert behind the controller interface (the human reference).
-
-    Under ``noisy_sensing`` it plans from the same noisy block poses controllers observe.
-    """
-
-    def __init__(self, env, observer) -> None:
-        from humanoid_vla.envs.sort import PrivilegedState
-        from humanoid_vla.policies.expert import ScriptedExpert
-
-        self.expert = ScriptedExpert(env)
-        if env.variant == "noisy_sensing":
-            obs = observer._snapshot()
-            true_state = env.privileged_state()
-            noisy = PrivilegedState(
-                block_pos={c: b["pos"] for c, b in obs["blocks"].items()},
-                block_yaw={c: b["yaw"] for c, b in obs["blocks"].items()},
-                bin_xy=true_state.bin_xy,
-                target=true_state.target,
-                destination=true_state.destination,
-                qpos=true_state.qpos,
-            )
-            env.privileged_state = lambda: noisy  # instance attribute shadows the method
-            try:
-                self.expert.reset()
-            finally:
-                del env.privileged_state
-        else:
-            self.expert.reset()
-
-    def act(self, obs):  # noqa: ARG002
-        return self.expert.act()
-
-
 def run_episode(env, nominal, controller_cls, seed: int, wall_limit_s: float) -> tuple[dict, np.ndarray]:
-    from dexcoder.robot_api import Observer, robot_info
+    from dexcoder.conditions import make_observer
+    from dexcoder.robot_api import robot_info
 
     goal = env.reset_task(seed)
-    observer = Observer(env, nominal, seed)
+    observer = make_observer(env, nominal, seed)
     out = LimitedWriter(OUTPUT_LIMIT)
     actions: list[np.ndarray] = []
     error = None
@@ -114,6 +81,8 @@ def run_episode(env, nominal, controller_cls, seed: int, wall_limit_s: float) ->
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             if controller_cls == "builtin:expert":
+                from dexcoder.expert_adapter import ExpertAdapter
+
                 controller = ExpertAdapter(env, observer)
             else:
                 controller = controller_cls(robot_info(env, nominal), goal.as_dict())
@@ -158,12 +127,12 @@ def main() -> int:
 
     from humanoid_vla.sim.scene import build_model
 
-    from dexcoder.tasks import TaskEnv
+    from dexcoder.conditions import make_env
 
     out = Path(spec["out"])
     records, arrays = [], {}
     nominal = build_model()
-    env = TaskEnv(spec["kind"], spec["variant"])
+    env = make_env(spec["kind"], spec["variant"])
     try:
         if spec["controller"] == "builtin:expert":
             controller_cls = "builtin:expert"

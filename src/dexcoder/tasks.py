@@ -5,11 +5,11 @@ active, three 5 cm blocks on a table and two bins. ``sort`` is humanoid-vla's ow
 its layouts and judge exactly, so its scripted expert is a direct human reference. ``stack`` and
 ``pair`` are new and have no reference.
 
-Seeds: the agent practises on ``PRACTICE_SEEDS``; final scores use ``TEST_SEEDS``, which the
-agent never sees. Physics variants other than ``nominal`` are never shown to the agent either.
+The agent practises on ``PRACTICE_SEEDS``. This file is visible to the agent, so nothing about how
+finished controllers are scored belongs here.
 """
 
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 
 import numpy as np
 from humanoid_vla.envs.outcome import Outcome, in_bin, off_table
@@ -21,13 +21,6 @@ TASK_KINDS = ("sort", "stack", "pair")
 TIME_LIMIT_S = {"sort": 25.0, "stack": 25.0, "pair": 40.0}
 
 PRACTICE_SEEDS = range(100_000, 101_000)
-TEST_SEEDS = range(300_000, 300_100)
-
-VARIANTS = ("nominal", "heavy_slippery", "weak_motors", "noisy_sensing")
-HELD_OUT_VARIANTS = VARIANTS[1:]
-# Camera-only mode (dexcoder.vision): the physics is nominal; the cameras change.
-CAMERA_VARIANTS = ("lighting", "noisy_camera")
-VISION_VARIANTS = ("nominal", "heavy_slippery", "weak_motors", *CAMERA_VARIANTS)
 
 # Stacking tolerances: top block centred on the bottom one and resting on it.
 STACK_XY_TOL = 0.02  # m
@@ -82,22 +75,21 @@ def make_task(kind: str, seed: int) -> Task:
 
 
 class TaskEnv(SortEnv):
-    """humanoid-vla's sorting environment with the three task kinds and physics variants."""
+    """humanoid-vla's sorting environment with the three task kinds."""
 
     def __init__(self, kind: str, variant: str = "nominal") -> None:
         if kind not in TASK_KINDS:
             raise ValueError(f"unknown task kind {kind!r}")
-        if variant not in (*VARIANTS, *CAMERA_VARIANTS):
-            raise ValueError(f"unknown variant {variant!r}")
         scene = SceneConfig()
-        if variant == "heavy_slippery":
-            # Mass is set before compiling: editing a compiled model's masses leaves MuJoCo's
-            # derived constants stale and made contacts unstable.
-            scene = replace(scene, block_mass=scene.block_mass * HEAVY_MASS_SCALE)
+        if variant != "nominal":
+            from dexcoder import hidden
+
+            scene = hidden.prepare_scene(variant, scene)
         super().__init__(SortEnvConfig(scene=scene, cameras=(), time_limit_s=TIME_LIMIT_S[kind]))
         self.kind = kind
         self.variant = variant
-        apply_physics_variant(self, variant)
+        if variant != "nominal":
+            hidden.apply_physics_variant(self, variant)
         self._goal: Task | None = None
 
     def reset_task(self, seed: int) -> Task:
@@ -193,30 +185,3 @@ class TaskEnv(SortEnv):
         else:
             self._candidate, self._settle_time = Outcome.RUNNING, 0.0
         return candidate if self._settle_time >= cfg.settle_s - 1e-9 else Outcome.RUNNING
-
-
-# Physics variants (held out from the agent) -------------------------------------------------
-
-
-HEAVY_MASS_SCALE = 3.0  # blocks weigh 150 g instead of 50 g
-SLIPPERY_FRICTION_SCALE = 0.5  # sliding friction of every surface, fingers included
-WEAK_STIFFNESS_SCALE = 0.5  # arm and hand position-servo stiffness
-
-
-def apply_physics_variant(env: SortEnv, variant: str) -> None:
-    """Change the compiled world in place (block mass is set before compiling, above).
-    Sensing variants are applied by the observer, not here."""
-    m = env.model
-    if variant in ("nominal", "noisy_sensing", *CAMERA_VARIANTS):
-        return
-    if variant == "heavy_slippery":
-        m.geom_friction[:, 0] *= SLIPPERY_FRICTION_SCALE
-        return
-    if variant == "weak_motors":
-        for act in (*env._arm_act, *env._hand_act):
-            m.actuator_gainprm[act, 0] *= WEAK_STIFFNESS_SCALE
-            m.actuator_biasprm[act, 1] *= WEAK_STIFFNESS_SCALE
-            m.actuator_biasprm[act, 2] *= np.sqrt(WEAK_STIFFNESS_SCALE)
-        m.jnt_actgravcomp[:] = 0  # the arm now sags under its own weight
-        return
-    raise ValueError(f"unknown variant {variant!r}")

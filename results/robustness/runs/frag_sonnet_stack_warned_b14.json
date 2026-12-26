@@ -1,0 +1,60 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_stack_warned_b14",
+  "kind": "stack",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "The controller is a scripted state machine with inverse kinematics on the arm.\n\nHow it works:\n- **Start:** it curls the fingers slightly to spot a limp index or middle finger. At the same time it moves to a clear spot and touches the table with the thumb to measure any shoulder-pitch sensor error, and corrects for it.\n- **Command delay:** it reads the delay from `arm_target` and waits for commands to take effect.\n- **Grasp:** it picks a top-down heading that is reachable and keeps clear of other cubes and bin walls. If the grip is crooked, or the grasp fails, it retries.\n- **Place:** it positions the cube by feedback on the observed cube pose, tilts the hand to level the cube, releases, and lifts straight up. If the stack didn't hold, it tries again.\n\nSuccess on practice layouts in my own tests (the fault conditions were injected by my test harness, not provided by the simulator):\n\n| Condition | Successes |\n|---|---|\n| Healthy (final version) | 48/48 |\n| Healthy (previous version) | 160/160 |\n| Shoulder sensor +8\u00b0 or \u22128\u00b0 | 47/48 |\n| 0.4 s command delay | 31/32 |\n| Limp index finger | 32/32 |\n| Delay plus shoulder error | 59/64 |\n| Noisy sensing | 32/32 (earlier version) |\n| Softer joint servos | 31/32 (earlier version) |\n\nA limp middle finger passed 32/32 on an earlier version.\n\nKnown weaknesses:\n- **Limp thumb:** it fails every time (0/32). I believe the grasp is physically out of reach, because the fingers can't pinch against a thumb that gives way, but I haven't proven it.\n- **Elbow sensor error (\u00b18\u00b0):** only about 60\u201375% succeed on an earlier version. The table touch assumes any error is in the shoulder.\n- **Combined faults:** delay plus other faults uses much of the 25 s limit, and most of those failures are timeouts.\n- **Heavier or more slippery cubes:** untested. My attempt to inject them made the simulation unstable, so those results say nothing about the controller.",
+ "turns": 40,
+ "cost_usd": 1.552,
+ "usage": {
+  "input_tokens": 160,
+  "output_tokens": 87832,
+  "cache_creation_input_tokens": 142299,
+  "cache_read_input_tokens": 3176460
+ },
+ "versions": 34,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 6,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007
+   ],
+   "fault": null,
+   "successes": 8,
+   "n": 8,
+   "outcomes": {
+    "success": 8
+   },
+   "cost_usd_so_far": 0.3479,
+   "wall_s": 10.9
+  }
+ ],
+ "tool_counts": {
+  "run_python": 38,
+  "write_controller": 1,
+  "run_trials": 1,
+  "edit_controller": 33,
+  "submit": 1
+ },
+ "wall_s": 1424.0,
+ "final_controller": "controller.py"
+}

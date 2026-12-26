@@ -1,0 +1,140 @@
+{
+ "config": {
+  "run_id": "frag_sonnet_sort_warned_b05",
+  "kind": "sort",
+  "model": "claude-sonnet-5-6",
+  "max_turns": 40,
+  "max_usd": 3.0,
+  "effort": "high",
+  "max_wall_s": 5400.0,
+  "workers": 4,
+  "mode": "state",
+  "arm": "warned"
+ },
+ "end_reason": "submitted",
+ "submitted": true,
+ "notes": "The final controller passed 40/40 practice seeds (100000\u2013100039), about 11 s per episode against the 25 s limit.\n\n**How it works**\n1. **Hand calibration.** While moving to a free table spot it closes and opens the hand to find dead fingers. It then lowers the open hand until the arm feels contact, and solves for the shoulder-pitch sensor error (0 or \u00b18\u00b0). If the shoulder can't explain the contact height but an elbow sensor error can, it corrects the elbow instead. It also reads any sensor mismatch against the home pose at t=0.\n2. **Grasp.** It uses a palm-down grasp aligned with a cube face, closes the fingers before the thumb, and shifts sideways if the index or middle finger is dead. It keeps the elbow clear of the torso.\n3. **Carry and place.** It carries the cube high, corrects the drop position using the observed cube pose, releases and lifts straight up.\n4. **Late commands.** It waits for the observed arm target to catch up before each next step, so it doesn't depend on knowing the delay.\n5. **Retries.** A failed grasp or place is retried with offset grasps and then with other shoulder-error guesses.\n\n**Tests with simulated faults**\nThese ran in my own fault harness on 8\u201316 layouts each, on the controller just before the final version unless noted.\n\n| Condition | Result |\n|---|---|\n| Dead index or middle finger | all succeeded |\n| Shoulder sensor \u00b18\u00b0 | all succeeded |\n| Elbow sensor \u00b18\u00b0 | all succeeded |\n| 0.4 s late commands, alone or with a shoulder error or dead index finger | all succeeded |\n| Lower friction, weaker fingers or arm, imperfect gravity compensation | all succeeded |\n| 60% heavier cubes, joint-reading noise, 2 mm cube-position noise | all succeeded |\n\n- The dead-finger, late-command, friction and weak-motor runs were on slightly earlier versions.\n- The final generalisation to an elbow error was re-tested only against healthy, shoulder \u00b18\u00b0 and elbow \u00b18\u00b0. The 40 practice seeds ran on the final file.\n\n**Known weaknesses**\n- **Dead thumb:** not handled; the cube probably can't be grasped without it.\n- **Other broken joints:** sensor errors on joints other than the shoulder or elbow, or a dead arm joint, are not specifically handled.\n- **Calibration contact:** it assumes the probe touches the table. Touching a cube or bin rim instead could give a wrong estimate, and recovering through retries may not fit in 25 s.\n- **Time margin:** with late commands an episode takes about 16 s, leaving room for only about one retry.",
+ "turns": 39,
+ "cost_usd": 1.3681,
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 74201,
+  "cache_creation_input_tokens": 137647,
+  "cache_read_input_tokens": 2816268
+ },
+ "versions": 37,
+ "trials": [
+  {
+   "k": 1,
+   "version": 1,
+   "turn": 7,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004
+   ],
+   "fault": null,
+   "successes": 3,
+   "n": 5,
+   "outcomes": {
+    "success": 3,
+    "timeout": 2
+   },
+   "cost_usd_so_far": 0.3454,
+   "wall_s": 7.5
+  },
+  {
+   "k": 2,
+   "version": 2,
+   "turn": 9,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009
+   ],
+   "fault": null,
+   "successes": 9,
+   "n": 10,
+   "outcomes": {
+    "success": 9,
+    "dropped": 1
+   },
+   "cost_usd_so_far": 0.4194,
+   "wall_s": 12.6
+  },
+  {
+   "k": 3,
+   "version": 37,
+   "turn": 38,
+   "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039
+   ],
+   "fault": null,
+   "successes": 40,
+   "n": 40,
+   "outcomes": {
+    "success": 40
+   },
+   "cost_usd_so_far": 1.3321,
+   "wall_s": 26.9
+  }
+ ],
+ "tool_counts": {
+  "run_python": 34,
+  "write_controller": 1,
+  "run_trials": 3,
+  "inspect_episode": 1,
+  "edit_controller": 36,
+  "submit": 1
+ },
+ "wall_s": 1316.2,
+ "final_controller": "controller.py"
+}
