@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="806" viewBox="0 0 1300 806" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Effect of the warning by task and fault</title>
+  <desc id="desc">Task success with the standard prompt and with the warning, for five faults, separately for ten sorting and ten stacking controllers per prompt. Exploratory and descriptive. The change is warned minus standard, in percentage points.</desc>
+  <rect x="0" y="0" width="1300" height="806" fill="#f5f8fa" />
+  <text x="34" y="53" fill="#11263c" text-anchor="start" font-size="34" font-weight="700">What the warning changed, by task and fault</text>
+  <text x="34" y="90" fill="#536980" text-anchor="start" font-size="21" font-weight="400">Task success, 10 controllers per prompt and task, 50 layouts each. Exploratory: described after the fact, not tested.</text>
+  <circle cx="45" cy="125" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4" />
+  <text x="65" y="132" fill="#11263c" text-anchor="start" font-size="23" font-weight="400">Standard prompt</text>
+  <circle cx="269" cy="125" r="7" fill="#bb4e1e" />
+  <text x="289" y="132" fill="#11263c" text-anchor="start" font-size="23" font-weight="400">Warning</text>
+  <text x="420" y="178" fill="#11263c" text-anchor="start" font-size="27" font-weight="700">Sorting</text>
+  <text x="796" y="178" fill="#536980" text-anchor="end" font-size="20" font-weight="700">Change</text>
+  <rect x="420" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="420" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">0%</text>
+  <rect x="490" y="210" width="1" height="566" fill="#cbd8e2" />
+  <rect x="560" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="560" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">50%</text>
+  <rect x="630" y="210" width="1" height="566" fill="#cbd8e2" />
+  <rect x="700" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="700" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">100%</text>
+  <text x="890" y="178" fill="#11263c" text-anchor="start" font-size="27" font-weight="700">Stacking</text>
+  <text x="1266" y="178" fill="#536980" text-anchor="end" font-size="20" font-weight="700">Change</text>
+  <rect x="890" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="890" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">0%</text>
+  <rect x="960" y="210" width="1" height="566" fill="#cbd8e2" />
+  <rect x="1030" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="1030" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">50%</text>
+  <rect x="1100" y="210" width="1" height="566" fill="#cbd8e2" />
+  <rect x="1170" y="210" width="1" height="566" fill="#cbd8e2" />
+  <text x="1170" y="203" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">100%</text>
+  <text x="34" y="242" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Limp middle finger</text>
+  <text x="34" y="268" fill="#536980" text-anchor="start" font-size="19" font-weight="400">Tested by 17 of 20 warned agents</text>
+  <rect x="676.48" y="244" width="20.16" height="4" fill="#9fb1c1" />
+  <circle cx="676.48" cy="246" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Limp middle finger, sort, standard: 91.6%</title>
+  </circle>
+  <circle cx="696.64" cy="246" r="7" fill="#bb4e1e">
+    <title>Limp middle finger, sort, warned: 98.8%</title>
+  </circle>
+  <text x="796" y="254" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+7.2</text>
+  <rect x="1042.88" y="244" width="103.6" height="4" fill="#9fb1c1" />
+  <circle cx="1042.88" cy="246" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Limp middle finger, stack, standard: 54.6%</title>
+  </circle>
+  <circle cx="1146.48" cy="246" r="7" fill="#bb4e1e">
+    <title>Limp middle finger, stack, warned: 91.6%</title>
+  </circle>
+  <text x="1266" y="254" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+37.0</text>
+  <text x="34" y="316" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Jammed middle finger</text>
+  <text x="34" y="342" fill="#536980" text-anchor="start" font-size="19" font-weight="400">Held by a stiff servo</text>
+  <rect x="584.64" y="318" width="100.24" height="4" fill="#9fb1c1" />
+  <circle cx="684.88" cy="320" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Jammed middle finger, sort, standard: 94.6%</title>
+  </circle>
+  <circle cx="584.64" cy="320" r="7" fill="#bb4e1e">
+    <title>Jammed middle finger, sort, warned: 58.8%</title>
+  </circle>
+  <text x="796" y="328" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−35.8</text>
+  <rect x="1039.52" y="318" width="33.6" height="4" fill="#9fb1c1" />
+  <circle cx="1039.52" cy="320" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Jammed middle finger, stack, standard: 53.4%</title>
+  </circle>
+  <circle cx="1073.12" cy="320" r="7" fill="#bb4e1e">
+    <title>Jammed middle finger, stack, warned: 65.4%</title>
+  </circle>
+  <text x="1266" y="328" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+12.0</text>
+  <text x="34" y="390" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Wrist sensor</text>
+  <text x="34" y="416" fill="#536980" text-anchor="start" font-size="19" font-weight="400">15° error</text>
+  <rect x="624.4" y="392" width="19.04" height="4" fill="#9fb1c1" />
+  <circle cx="643.44" cy="394" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Wrist sensor, sort, standard: 79.8%</title>
+  </circle>
+  <circle cx="624.4" cy="394" r="7" fill="#bb4e1e">
+    <title>Wrist sensor, sort, warned: 73.0%</title>
+  </circle>
+  <text x="796" y="402" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−6.8</text>
+  <rect x="1082.08" y="392" width="21.28" height="4" fill="#9fb1c1" />
+  <circle cx="1082.08" cy="394" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Wrist sensor, stack, standard: 68.6%</title>
+  </circle>
+  <circle cx="1103.36" cy="394" r="7" fill="#bb4e1e">
+    <title>Wrist sensor, stack, warned: 76.2%</title>
+  </circle>
+  <text x="1266" y="402" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+7.6</text>
+  <text x="34" y="464" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Slippery surfaces</text>
+  <text x="34" y="490" fill="#536980" text-anchor="start" font-size="19" font-weight="400">15% of normal friction</text>
+  <rect x="693.84" y="466" width="2.8" height="4" fill="#9fb1c1" />
+  <circle cx="696.64" cy="468" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Slippery surfaces, sort, standard: 98.8%</title>
+  </circle>
+  <circle cx="693.84" cy="468" r="7" fill="#bb4e1e">
+    <title>Slippery surfaces, sort, warned: 97.8%</title>
+  </circle>
+  <text x="796" y="476" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−1.0</text>
+  <rect x="1128.56" y="466" width="5.6" height="4" fill="#9fb1c1" />
+  <circle cx="1134.16" cy="468" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Slippery surfaces, stack, standard: 87.2%</title>
+  </circle>
+  <circle cx="1128.56" cy="468" r="7" fill="#bb4e1e">
+    <title>Slippery surfaces, stack, warned: 85.2%</title>
+  </circle>
+  <text x="1266" y="476" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−2.0</text>
+  <text x="34" y="538" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Soft elbow</text>
+  <text x="34" y="564" fill="#536980" text-anchor="start" font-size="19" font-weight="400">8% stiffness, gravity support kept</text>
+  <rect x="468.72" y="540" width="221.2" height="4" fill="#9fb1c1" />
+  <circle cx="689.92" cy="542" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Soft elbow, sort, standard: 96.4%</title>
+  </circle>
+  <circle cx="468.72" cy="542" r="7" fill="#bb4e1e">
+    <title>Soft elbow, sort, warned: 17.4%</title>
+  </circle>
+  <text x="796" y="550" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−79.0</text>
+  <rect x="988.56" y="540" width="143.92" height="4" fill="#9fb1c1" />
+  <circle cx="1132.48" cy="542" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Soft elbow, stack, standard: 86.6%</title>
+  </circle>
+  <circle cx="988.56" cy="542" r="7" fill="#bb4e1e">
+    <title>Soft elbow, stack, warned: 35.2%</title>
+  </circle>
+  <text x="1266" y="550" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−51.4</text>
+  <rect x="34" y="599" width="1232" height="1.5" fill="#758799" />
+  <text x="34" y="634" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">All five faults</text>
+  <text x="34" y="660" fill="#536980" text-anchor="start" font-size="19" font-weight="400">The planned benchmark</text>
+  <rect x="613.648" y="636" width="64.624" height="4" fill="#9fb1c1" />
+  <circle cx="678.272" cy="638" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>All five faults, sort, standard: 92.2%</title>
+  </circle>
+  <circle cx="613.648" cy="638" r="7" fill="#bb4e1e">
+    <title>All five faults, sort, warned: 69.2%</title>
+  </circle>
+  <text x="796" y="646" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−23.1</text>
+  <rect x="1086.22" y="636" width="1.792" height="4" fill="#9fb1c1" />
+  <circle cx="1086.22" cy="638" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>All five faults, stack, standard: 70.1%</title>
+  </circle>
+  <circle cx="1088.02" cy="638" r="7" fill="#bb4e1e">
+    <title>All five faults, stack, warned: 70.7%</title>
+  </circle>
+  <text x="1266" y="646" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+0.6</text>
+  <text x="34" y="708" fill="#11263c" text-anchor="start" font-size="23" font-weight="700">Without the soft elbow</text>
+  <text x="34" y="734" fill="#536980" text-anchor="start" font-size="19" font-weight="400">The other four</text>
+  <rect x="649.88" y="710" width="25.48" height="4" fill="#9fb1c1" />
+  <circle cx="675.36" cy="712" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Without the soft elbow, sort, standard: 91.2%</title>
+  </circle>
+  <circle cx="649.88" cy="712" r="7" fill="#bb4e1e">
+    <title>Without the soft elbow, sort, warned: 82.1%</title>
+  </circle>
+  <text x="796" y="720" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">−9.1</text>
+  <rect x="1074.66" y="710" width="38.22" height="4" fill="#9fb1c1" />
+  <circle cx="1074.66" cy="712" r="9" fill="#f5f8fa" stroke="#315174" stroke-width="4">
+    <title>Without the soft elbow, stack, standard: 66.0%</title>
+  </circle>
+  <circle cx="1112.88" cy="712" r="7" fill="#bb4e1e">
+    <title>Without the soft elbow, stack, warned: 79.6%</title>
+  </circle>
+  <text x="1266" y="720" fill="#11263c" text-anchor="end" font-size="24" font-weight="700">+13.7</text>
+</svg>

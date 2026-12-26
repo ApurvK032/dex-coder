@@ -1,6 +1,7 @@
 """Offline checks for the public data, example choice, and reproducible charts."""
 
 import csv
+import json
 import sys
 import tempfile
 import unittest
@@ -25,6 +26,22 @@ class RobustnessCharts(unittest.TestCase):
                          {"normal": 81.16, "warned": 69.94, "chaos": 78.32})
         four = study.group_means(self.controllers, study.EXAM[:-1])
         self.assertAlmostEqual(four["warned"] - four["normal"], 2.275)
+
+    def test_warning_by_task_matches_the_raw_episodes(self):
+        """The new breakdown, computed from the compact table and again from every scored episode."""
+        scores = json.loads((study.DATA / "scores/study.json").read_text(encoding="utf-8"))["scores"]
+        expected = {("sort", "normal"): (92.24, 91.20), ("sort", "warned"): (69.16, 82.10),
+                    ("stack", "normal"): (70.08, 65.95), ("stack", "warned"): (70.72, 79.60)}
+        for fields, column in [(study.EXAM, 0), (study.EXAM[:-1], 1), *(((f,), None) for f in study.EXAM)]:
+            means = study.task_means(self.controllers, fields)
+            for (task, group), values in expected.items():
+                runs = [r for name, r in scores.items() if task in name.split("_") and group in name.split("_")]
+                self.assertEqual(len(runs), 10)
+                raw = [e["outcome"] == "success" for r in runs for f in fields for e in r[{"soft_elbow": "weak_elbow"}.get(f, f)]["episodes"]]
+                self.assertEqual(len(raw), 500 * len(fields))
+                self.assertAlmostEqual(means[task, group], 100 * sum(raw) / len(raw))
+                if column is not None:
+                    self.assertAlmostEqual(means[task, group], values[column])
 
     def test_selected_case(self):
         self.assertEqual((study.DEMO, study.LAYOUT), ("p29", 320006))
@@ -81,7 +98,7 @@ class RobustnessCharts(unittest.TestCase):
             self.assertEqual(tuple(round(x, 1) for x in study.rates(self.rows, key)), expected)
 
     def test_generated_charts_and_same_sign_bars(self):
-        charts = plots.figures(self.paired)
+        charts = plots.figures(self.controllers, self.paired)
         for name, root in charts.items():
             svg = plots.render(root)
             ET.fromstring(svg)

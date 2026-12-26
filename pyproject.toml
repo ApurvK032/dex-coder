@@ -26,4 +26,9 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "scripts/fault_study/prediction", "scripts/fault_study/correction_off"]
+markers = [
+    "graphics: draws a picture, so MuJoCo needs a working graphics backend (EGL on Linux, CGL and a logged-in session on a Mac)",
+    "linux: runs a robot program in its own process with a memory limit, which needs Linux",
+    "sandbox: runs a robot program inside bubblewrap (these tests also count as linux)",
+]

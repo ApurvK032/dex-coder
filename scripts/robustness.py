@@ -101,6 +101,12 @@ def group_means(controllers, fields):
     return {g: 100 * totals[g] / denominator for g in GROUPS}
 
 
+def task_means(controllers, fields):
+    """The same means inside each task: {(task, group): %}. Ten controllers per cell."""
+    return {(task, g): mean for task in ("sort", "stack") for g, mean in
+            group_means({c: r for c, r in controllers.items() if r["task"] == task}, fields).items()}
+
+
 def rates(rows, condition):
     """Return on %, off %, and the change in percentage points before rounding."""
     on = sum(r[condition + "_on"] for r in rows)
@@ -160,6 +166,11 @@ def report(controllers, paired):
     for label, fields in [("Five faults", EXAM), ("Excluding soft elbow", EXAM[:-1])]:
         means = group_means(controllers, fields)
         print(f"{label}, warned minus standard: {means['warned'] - means['normal']:+.1f} pp")
+
+    print("\nBy task (%), exploratory     Sorting: standard, warned     Stacking: standard, warned")
+    for label, fields in [("Five faults", EXAM), ("Excluding soft elbow", EXAM[:-1]), *((f.replace("_", " "), (f,)) for f in EXAM)]:
+        means = task_means(controllers, fields)
+        print(f"  {label:22}" + "".join(f"{means[t, 'normal']:12.2f} {means[t, 'warned']:6.2f} ({means[t, 'warned'] - means[t, 'normal']:+6.2f})" for t in ("sort", "stack")))
 
     all_rows = [r for layouts in paired.values() for r in layouts.values()]
     print(f"\nCorrection on -> off    {DEMO}, layout {LAYOUT}   {DEMO}, 50 layouts    All 34 controllers")

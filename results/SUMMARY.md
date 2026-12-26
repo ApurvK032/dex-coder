@@ -12,7 +12,7 @@ Of 33 runs (pilot included):
 - **3 printed the code of one without practising on it:** pair_opus_2, stack_fable_2, vision_sort_opus_1. (vision_sort_opus_1 saw a condition that is not part of its own study.)
 - **19 have no recorded exposure beyond names of attributes** such as `variant` or `pos_bias` (8 of them also printed the unused sensor-noise values of an episode).
 
-**The test layouts were not used.** No run's code contains a test layout's number. One run (stack_fable_3) printed the range of those numbers.
+**We found no recorded use of the test layouts.** No run's code contains a test layout's number. One run (stack_fable_3) printed the range of those numbers.
 
 Every run is listed in [exposure_audit.csv](exposure_audit.csv), which `scripts/audit_exposure.py` writes from the published transcripts. It finds recorded exposure only.
 

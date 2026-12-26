@@ -256,7 +256,7 @@ def exposure_section(runs: dict) -> list[str]:
             "that is not part of its own study.)",
             f"- **{len(rest)} have no recorded exposure beyond names of attributes** such as `variant` or `pos_bias`"
             f" ({sum(e['noise_values_printed'] == 'yes' for e in rest)} of them also printed the unused sensor-noise values of an episode).", "",
-            "**The test layouts were not used.** No run's code contains a test layout's number. One run (stack_fable_3) printed the "
+            "**We found no recorded use of the test layouts.** No run's code contains a test layout's number. One run (stack_fable_3) printed the "
             "range of those numbers.", "",
             "Every run is listed in [exposure_audit.csv](exposure_audit.csv), which `scripts/audit_exposure.py` writes from the "
             "published transcripts. It finds recorded exposure only.", ""]

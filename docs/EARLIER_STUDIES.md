@@ -32,7 +32,7 @@ be tested. The published transcripts show:
 - **"On par with a human expert" is withdrawn.** All six sort controllers behind that claim had
   practised on the changed conditions; the other three had not. The test used also cannot show that two
   controllers are equally good.
-- **Not affected:** no run used a test layout, and the four camera runs that did not practise on any
+- **Not affected:** we found no recorded use of the test layouts (one run printed their seed numbers), and the four camera runs that did not practise on any
   changed condition score 92-100% in all of them.
 
 **Contents:** [Correction](#correction) · [Highlights](#highlights) · [Why it matters](#why-it-matters) ·
@@ -225,8 +225,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]" && .venv/bin/pip i
 
 Use Python 3.12. With an older one, `pip` can stop with a message about `setup.py` that does not name the real cause.
 
-A Mac can run all analysis and the tests that need no sandbox. Put `MUJOCO_GL=cgl` in front of the commands, for example
-`MUJOCO_GL=cgl .venv/bin/python -m pytest`. Running and scoring robot programs needs Linux; those tests are skipped.
+What runs on a Mac, what needs graphics, and shorter ways to check the results: [REPRODUCE.md](REPRODUCE.md).
 
 On Ubuntu 24.04, unprivileged bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile,
 which ships (disabled) in the `apparmor-profiles` package:
@@ -242,7 +241,7 @@ sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
 | One run, exact positions | `.venv/bin/python scripts/run_agent.py --run-id R --kind sort --model opus --max-usd 6` | up to the cap |
 | One run, cameras only | `.venv/bin/python scripts/run_agent.py --run-id R --kind sort --model opus --mode vision --max-turns 50 --max-usd 8` | up to the cap |
 | Many runs | `.venv/bin/python scripts/run_campaign.py configs/campaign.json --parallel 4` | up to `--cap` |
-| Test evaluation | `.venv/bin/python scripts/evaluate_runs.py --runs all` | none |
+| Test evaluation, only for runs you made yourself ([why](REPRODUCE.md#commands-that-need-files-we-did-not-publish)) | `.venv/bin/python scripts/evaluate_runs.py --runs all` | none |
 | Tables and figures | `.venv/bin/python scripts/report.py` | none |
 
 The API key is read from `ANTHROPIC_API_KEY` (or `~/.config/dexcoder/anthropic_api_key`). Runs stop

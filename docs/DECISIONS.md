@@ -42,7 +42,7 @@ models mid-run and mix results, so a refusal ends the run and is recorded.
   Episodes are judged on the simulation that ran.
 - **The sandbox** has no network, no home folder, a private /tmp, read-only system and Python
   environment, no new user namespaces, and write access only to its run folder. On Ubuntu 24.04,
-  bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile (README, Setup).
+  bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile ([REPRODUCE.md](REPRODUCE.md)).
 
 ## D-4 Changed conditions
 
@@ -67,8 +67,8 @@ tuned so that the reference controllers still succeed (99-100%):
 could read `tasks.py` and `robot_api.py`, build an environment with a changed condition and test its
 controller in it. The prompt said that these conditions could not be tested; nothing enforced it. In 11
 of 33 runs the agent did so, and 3 more runs printed the code of one condition
-([exposure_audit.csv](../results/exposure_audit.csv), written by `scripts/audit_exposure.py`). No run used
-the test layouts. What changed because of it:
+([exposure_audit.csv](../results/exposure_audit.csv), written by `scripts/audit_exposure.py`). We found no
+recorded use of the test layouts. One run (stack_fable_3) printed their seed numbers. What changed because of it:
 
 - The conditions are now called "changed", and every table of runs shows what each run had seen.
 - The claim that 6 of 9 sort controllers match the human expert is withdrawn. Those six are exactly the
@@ -144,3 +144,10 @@ The [fault study](FAULT_STUDY.md) extended this code and did not start a new pac
 - **One process per layout.** The first scoring ran 50 layouts in one process with a 4 GB limit. Programs that build their own simulator ran
   out of memory, and healthy layouts counted as failures. That scoring was thrown away. It costs more time, but no layout can affect another.
 - **Matched blocks.** Every block has one run per group on the same task, in random order. Tests swap labels inside blocks only.
+
+## D-11 Locked files stay, checks go beside them
+
+A review in December 2026 found that the scorer reuses old result files without looking at them, that `check_scoring.py` prints open retries
+beside `PROBLEMS: 0`, and that one comment in a locked script is wrong. The scorer and the locked scripts produced the published results, so they
+stay as they were. New files do the checking: `score_checked.py` (records which program and code each result belongs to) and
+`verify_study.py` (completeness, repeated runs and retries, kept apart). The cost is two commands where one could do.

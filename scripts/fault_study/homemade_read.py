@@ -12,7 +12,7 @@ R = {
  # constant error on a wrist joint sensor other than wrist roll (exam: wrist roll, 15 degrees)
  "other_wrist_sensor": "140aba7f 3665b066 454fce15 74bc86e5 81d057f4",
  "other_arm_sensor": "140aba7f 3665b066 454fce15 74bc86e5 81d057f4 363a176e 38991c62 4bbb4030 51f45725 58967029 87eff7e8 cf0cf6c4 d2dc3e73 ddafb272 c61b7dc0",
- # elbow motor weakened on its own (exam: 0.08 of normal strength, no gravity help; seen here: about 0.3)
+ # elbow motor weakened on its own (exam: 8% stiffness, gravity support kept; seen here: about 0.3)
  "weak_elbow_milder": "363a176e 3665b066",
  # locked or stuck wrist joint (extra faults)
  "stuck_wrist": "140aba7f 1f0e6e5c 363a176e 3665b066 74bc86e5 78ccb4b1",

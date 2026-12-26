@@ -13,7 +13,6 @@ from dexcoder.ledger import Ledger
 from dexcoder.tasks import TaskEnv
 from dexcoder.vision import Cameras, pixels_to_world, hue_saturation, kin_index, robot_model
 from tests.fake_client import FakeClient
-from tests.marks import needs_linux, needs_sandbox
 
 
 
@@ -41,7 +40,8 @@ class Controller:
 """
 
 
-@needs_sandbox
+@pytest.mark.graphics
+@pytest.mark.sandbox
 def test_controller_process_gets_images_and_joints_only(tmp_path):
     ctl = tmp_path / "probe.py"
     ctl.write_text(PROBE.replace("USER_CONFIG_FOLDER", str(Path.home() / ".config")))
@@ -55,6 +55,7 @@ def test_controller_process_gets_images_and_joints_only(tmp_path):
     assert f"NQ {robot_model().nq}" in ep.output and robot_model().nq == TaskEnv("sort").model.nq - 3 * 7
 
 
+@pytest.mark.graphics
 def test_documented_pixel_geometry():
     """Red top-face pixels, back-projected with the formula in the prompt, land on the red cube."""
     env = TaskEnv("sort")
@@ -83,7 +84,8 @@ def test_documented_pixel_geometry():
     assert np.abs(local).max() < 0.025 + 0.003
 
 
-@needs_linux
+@pytest.mark.graphics
+@pytest.mark.linux
 def test_reference_sorts_from_the_camera(tmp_path):
     for variant in ("nominal", "noisy_camera", "lighting"):
         eps = T.run_trials("builtin:vision_expert", "sort", variant, list(range(100000, 100004)), tmp_path / variant,
@@ -116,7 +118,8 @@ print(z["head_rgb"].shape, z["head_depth"].dtype, round(float(z["t"]), 2), z["tr
 """
 
 
-@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=needs_linux), pytest.param(True, marks=needs_sandbox)])
+@pytest.mark.graphics
+@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=pytest.mark.linux), pytest.param(True, marks=pytest.mark.sandbox)])
 def test_scripted_vision_run(tmp_path, monkeypatch, sandbox):
     monkeypatch.setattr(A, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")

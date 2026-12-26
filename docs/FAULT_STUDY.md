@@ -9,10 +9,10 @@ the code and the results.
 
 ## Short version
 
-- **Telling the agent about possible faults made its programs less robust overall.** Over five exam faults, warned programs solved 69.9%, programs from the standard prompt 81.2%.
+- **Telling the agent about possible faults lowered success on our five-fault benchmark,** from 81.2% with the standard prompt to 69.9%. On the three faults it was told about, success rose from 73.1% to 93.6%.
 - **A ready-made tool for switching faults on made up most of that loss, but did not beat the standard prompt** (78.3%, difference to standard unclear).
 - **A large part of the damage comes from one safety feature.** To find a wrong joint sensor, many programs touch the table and compare. A soft elbow makes that check report a sensor error that does not exist, and the program then "corrects" healthy sensors.
-- **Switching that correction off shows it is part of the cause.** Soft-elbow success of the 34 programs that have it rises from 30.8% to 65.8%, with no cost on a healthy robot. About half of the lost success comes back, so other causes remain.
+- **Switching that correction off shows it is part of the cause.** Soft-elbow success of the 34 programs that have it rises from 30.8% to 65.8%, with no detectable reduction in healthy performance. About half of the lost success comes back, so other causes remain.
 - **The feature does work for what it was built for.** With a real shoulder sensor error, switching it off lowers success from 95.1% to 70.9%.
 
 ## What was done
@@ -42,7 +42,7 @@ All 20 warned programs' agents rebuilt the three practice faults themselves. So 
 | Exam, stacking | 70.1 | 70.7 | 73.7 |
 | Worst exam fault of each program | 60.4 | 18.7 | 40.7 |
 
-Both fault-aware groups became much better on the faults they practised. The overall harm is in sorting. In stacking the groups are close.
+Both fault-aware groups became much better on the faults they practised. The lower benchmark score comes from sorting. In stacking the group averages are close, because gains on some faults offset the loss on the soft elbow ([by task](#by-task-exploratory)).
 
 ## 2. The three planned comparisons
 
@@ -75,7 +75,25 @@ Both fault-aware groups became much better on the faults they practised. The ove
 - **The result depends on the soft elbow.** Without it: chaos − normal +7.1 [+1.8, +12.3], warned − normal +2.3 [−2.5, +6.5], chaos − warned +4.8 [−1.5, +11.0].
 - On the three non-finger faults together, chaos − warned is +8.2 [+1.0, +15.9]. By the planned rule, a claim beyond finger faults is allowed only for this comparison.
 
-**Elbow check.** The planned elbow fault kept its gravity support by mistake. The version originally intended (gravity support largely removed) was tested afterwards, with a [reading rule](../scripts/fault_study/ELBOW_READING_RULE.md) written before its scores were seen.
+### By task (exploratory)
+
+![Success with the standard prompt and with the warning for each exam fault, sorting beside stacking.](media/warning-by-task.svg)
+
+| Success, % | Sorting: standard | warned | change | Stacking: standard | warned | change |
+|---|---:|---:|---:|---:|---:|---:|
+| Limp middle finger | 91.60 | 98.80 | +7.20 | 54.60 | 91.60 | +37.00 |
+| Jammed middle finger | 94.60 | 58.80 | −35.80 | 53.40 | 65.40 | +12.00 |
+| Wrong wrist sensor | 79.80 | 73.00 | −6.80 | 68.60 | 76.20 | +7.60 |
+| Slippery surfaces | 98.80 | 97.80 | −1.00 | 87.20 | 85.20 | −2.00 |
+| Soft elbow | 96.40 | 17.40 | −79.00 | 86.60 | 35.20 | −51.40 |
+| **All five** | 92.24 | 69.16 | −23.08 | 70.08 | 70.72 | +0.64 |
+| Without the soft elbow | 91.20 | 82.10 | −9.10 | 65.95 | 79.60 | +13.65 |
+
+Ten programs per cell and 50 layouts per fault. The soft elbow lowered warned success in both tasks. The jammed middle finger did so in sorting only. This breakdown was made after the results were known. It describes these programs. We did not test whether the effect of the warning differs between the tasks, so we make no claim about a general difference.
+
+### Elbow check
+
+The planned elbow fault kept its gravity support by mistake. The version originally intended (gravity support largely removed) was tested afterwards, with a [reading rule](../scripts/fault_study/ELBOW_READING_RULE.md) written before its scores were seen.
 
 | Success, % | normal | warned | chaos | warned − normal |
 |---|---|---|---|---|
@@ -87,7 +105,7 @@ Warned programs scored lower under both elbow settings, and the overall loss rem
 
 **Three extra faults, reported only.** Jammed index finger 83.0 / 65.4 / 71.1 (normal / warned / chaos), locked wrist roll 9.1 / 11.0 / 4.3, locked wrist pitch 24.0 / 19.4 / 14.0. Mean: warned − normal −6.8 [−13.2, 0.0], chaos − normal −8.9 [−15.5, −2.7]. Chaos testing did not make programs tougher in general.
 
-**Choosing among normal programs.** Taking the best of 8 by healthy score (81.8) or by practice-fault score (79.2) is no better than a random one (81.2).
+**Choosing among normal programs.** Could one write eight programs with the standard prompt and keep the best? Keeping the one with the best healthy score gives an expected exam success of 81.8%, against 81.2% for a random one of the eight, a gain of 0.6 points. Keeping the one with the best practice-fault score gives 79.2%.
 
 ## 5. Why: switching the sensor correction off
 
@@ -101,10 +119,22 @@ Warned programs scored lower under both elbow settings, and the overall loss rem
 
 - **Fooled often:** with the soft elbow, the original programs applied a false correction of 2 degrees or more in 61.1% of layouts. On a healthy robot it was 0.6%.
 - **Planned reading:** net rescue is +34.9 points [+23.8, +46.6], so the correction causes part of the soft-elbow failures.
-- **How much:** 54% of the lost success comes back. An interval added afterwards runs from 40% to 66%, so "about half" is as precise as it gets.
 - **Where (exploratory):** in the 1,038 layouts with a false correction, success goes from 3.4% to 60.7%. In the 662 without one it stays the same (73.9% and 73.7%).
 - **Group gap (exploratory):** with these programs changed, warned − normal under the soft elbow shrinks from −65.2 to −27.7 [−40.9, −16.3]. A clear gap remains.
 - Not every program recovers: two still solve nothing with the correction off.
+
+### How much came back
+
+Two scripts answer this slightly differently. Both answers are right, and both mean "about half".
+
+| Calculation | Share of the lost success | Script | 95% interval |
+|---|---|---|---|
+| Raw: gain with the soft elbow ÷ loss to the soft elbow | 53.51%, printed as 54% | [evaluate_fix.py](../scripts/fault_study/correction_off/evaluate_fix.py) | none was computed |
+| Healthy-adjusted: the same, minus the small gain on the healthy robot | 53.42%, printed as 53.4% | [recheck.py](../scripts/fault_study/correction_off/recheck.py) | **40% to 66%**, not planned, added afterwards |
+
+The loss is 96.12 − 30.82 = 65.29 points. The gain with the soft elbow is 34.94 points, and on the healthy robot 0.06 points. The second calculation follows the plan's "net rescue", which removes any general effect of the change.
+
+**What `correction_deg` means in [measured.json](../results/robustness/correction_off/measured.json).** For the original programs it is the largest correction held at any time. For the versions with the correction off it is the correction really applied, which is 0.0 in all 5,100 layouts. A comment at the top of evaluate_fix.py calls it "the one it would have used" for those versions. That comment is wrong. We left it because the script is locked. It changes no result, since the script reads this field for the original programs only.
 
 **Measured directly in one program (added after the main results, exploratory).** One of the 34 programs, [p29](../results/robustness/controllers/frag_sonnet_sort_warned_b03.py) (sorting, warned, block 3), was run again on all 50 layouts in six cases, with its motion recorded. All 300 outcomes and durations equal the saved ones. The program decides that it touched the table when the hand stays more than 5 mm above where it was sent, or when a finger bends.
 
@@ -137,14 +167,16 @@ By the locked rules it can tell which programs are fooled, but not which ones re
 
 ## 7. Checks and remaining errors
 
-- **Main scoring:** 27,000 of 27,000 episodes, 0 problems. 21,255 episodes could be compared with an earlier run and all were identical. Separate code gave the same numbers.
+- **All of this in one command:** `python3 scripts/verify_study.py` checks that nothing is missing, that repeated runs agree, and that every recorded error has its retry.
+- **Main scoring:** 27,000 of 27,000 episodes, none missing. 21,255 episodes could be compared with the void first scoring and all were identical. Separate code gave the same numbers.
 - **Switched-off runs:** 8,500 episodes, 0 errors. The 3,400 with original programs repeat the main scoring exactly. Separate code gave the same numbers.
-- **Time limit:** one slow program (stacking, chaos, block 14) hit the 60-second limit in 14 episodes. Repeated alone, 13 hit it again and one ended without success. They count as failures. If the three in the main scoring were successes, no conclusion would change.
+- **Time limit:** one slow program (stacking, chaos, block 14) hit the 60-second limit in 14 episodes: three in the main scoring, eight with an extra fault and three on the selection layouts. Repeated alone, 13 hit it again and one ended without success. They count as failures. `check_scoring.py` lists the three as "to run once more" beside `PROBLEMS: 0`, because it checks completeness and does not know the [retries](../results/robustness/correction_off/retries.json). If the three in the main scoring were successes, no conclusion would change.
 - **Published copy:** the scripts here were run on the files here and give the same results. File paths were changed for the new folders, and personal folder paths were removed from the transcripts. The programs themselves are unchanged.
 
 ## 8. What went wrong, and what was done
 
 - **The first exam scoring was void.** A memory bug broke it. Everything was scored again from the start. The void scores are not published here.
+- **The scorer trusts old result files.** `score_faults.py` reuses every file it finds, even if the program was missing or different then. The published scores are not affected: they hold no result of a missing program, the programs have their recorded checksums, and 3,400 episodes repeated later were identical. New scoring should use [score_checked.py](../scripts/fault_study/score_checked.py), which refuses such files.
 - **The elbow fault was not built as intended.** The reviewer found it. It was relabelled, and the intended version was tested (section 4).
 - **The study used up the shared computer's memory** once, because the agents' own scripts started too many processes. Two runs were lost ($1.54) and repeated, and a memory guard was added.
 - **The memory guard stopped 39 agent scripts in 13 runs** (normal 17 in 6 runs, chaos 12 in 4, warned 10 in 3). All runs stay in the data.
@@ -155,7 +187,7 @@ By the locked rules it can tell which programs are fooled, but not which ones re
 ## 9. What can and cannot be claimed
 
 **Can:**
-- In this setup, a warning about possible faults lowered robustness against the five exam faults, and a ready-made fault tool did better than the warning alone.
+- In this setup, a warning about three faults lowered success on our five-fault benchmark, and a ready-made fault tool did better than the warning alone.
 - A correction built for one fault caused about half of the damage under another fault.
 
 **Cannot:**
@@ -163,6 +195,7 @@ By the locked rules it can tell which programs are fooled, but not which ones re
 - That programs were tested only on faults they had never seen.
 - That this holds on real hardware, for other models, tasks or prompts.
 - That the correction explains the whole difference between the groups.
+- That the warning affects sorting and stacking differently in general.
 - That this is the first study of its kind.
 
 ## Files
@@ -171,7 +204,7 @@ By the locked rules it can tell which programs are fooled, but not which ones re
 |---|---|
 | Plan, with every later change | [FAULT_STUDY_PLAN.md](FAULT_STUDY_PLAN.md) |
 | Programs, transcripts, scores, lock files | [results/robustness](../results/robustness/README.md) |
-| Running, scoring and analysis | [scripts/fault_study](../scripts/fault_study/README.md) |
+| Running, scoring and analysis | [REPRODUCE.md](REPRODUCE.md), [scripts/fault_study](../scripts/fault_study/README.md) |
 | Correction switched off (section 5) | [plan and code](../scripts/fault_study/correction_off/), [data](../results/robustness/correction_off/) |
 | Predictions by Opus 5.6 (section 6) | [plan and code](../scripts/fault_study/prediction/), [data](../results/robustness/prediction/) |
 | Faults, sandbox views, prompts | [faults.py](../src/dexcoder/faults.py), [exam_faults.py](../src/dexcoder/exam_faults.py), [agent_view.py](../src/dexcoder/agent_view.py), [prompts.py](../src/dexcoder/prompts.py) |

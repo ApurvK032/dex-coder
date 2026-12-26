@@ -1,9 +1,10 @@
 """Generate self-contained SVG charts from the paired trials. No plotting packages."""
 
 import argparse
+from decimal import ROUND_HALF_UP, Decimal
 from xml.etree import ElementTree as ET
 
-from robustness import DEMO, LAYOUT, ROOT, SEEDS, changes, load_data, rates
+from robustness import DEMO, EXAM, LAYOUT, ROOT, SEEDS, changes, load_data, rates, task_means
 
 MEDIA = ROOT / "docs" / "media"
 INK, MUTED, GRID, PAPER = "#11263c", "#536980", "#cbd8e2", "#f5f8fa"
@@ -145,10 +146,58 @@ def tradeoffs(paired):
     return root
 
 
-def figures(paired):
+FAULTS = {"limp_middle_finger": ("Limp middle finger", "Tested by 17 of 20 warned agents"), "jammed_middle_finger": ("Jammed middle finger", "Held by a stiff servo"),
+          "wrong_wrist_sensor": ("Wrist sensor", "15° error"), "slippery": ("Slippery surfaces", "15% of normal friction"),
+          "soft_elbow": ("Soft elbow", "8% stiffness, gravity support kept")}
+
+
+def by_task(controllers):
+    """Standard and warned success for every exam fault, sorting beside stacking."""
+    root = svg(1300, 806, "Effect of the warning by task and fault",
+               "Task success with the standard prompt and with the warning, for five faults, separately for ten sorting and ten stacking "
+               "controllers per prompt. Exploratory and descriptive. The change is warned minus standard, in percentage points.")
+    label(root, 34, 53, "What the warning changed, by task and fault", 34, bold=True)
+    label(root, 34, 90, "Task success, 10 controllers per prompt and task, 50 layouts each. Exploratory: described after the fact, not tested.", 21, MUTED)
+    ring, dot = {"r": "9", "fill": PAPER, "stroke": NAVY, "stroke-width": "4"}, {"r": "7", "fill": ORANGE}  # equal values: dot inside ring
+    for x, style, name in [(34, ring, "Standard prompt"), (258, dot, "Warning")]:
+        ET.SubElement(root, "circle", cx=str(x + 11), cy="125", **style)
+        label(root, x + 31, 132, name, 23)
+    panels = [("sort", "Sorting", 420), ("stack", "Stacking", 890)]
+    width, top, step = 280, 236, 74
+    for task, title, start in panels:
+        label(root, start, 178, title, 27, bold=True)
+        label(root, start + width + 96, 178, "Change", 20, MUTED, True, "end")
+        for tick in range(0, 101, 25):
+            x = start + width * tick / 100
+            rect(root, x, 210, 1, 566, GRID)
+            if tick % 50 == 0:
+                label(root, x, 203, f"{tick}%", 19, MUTED, anchor="middle")
+    lines = [(name, detail, (key,)) for key, (name, detail) in FAULTS.items()]
+    lines += [("All five faults", "The planned benchmark", EXAM), ("Without the soft elbow", "The other four", EXAM[:-1])]
+    for index, (name, detail, fields) in enumerate(lines):
+        y = top + index * step + (22 if index >= len(FAULTS) else 0)
+        if index == len(FAULTS):
+            rect(root, 34, y - 29, 1232, 1.5, "#758799")
+        label(root, 34, y + 6, name, 23, bold=True)
+        label(root, 34, y + 32, detail, 19, MUTED)
+        means = task_means(controllers, fields)
+        for task, _, start in panels:
+            before, after = means[task, "normal"], means[task, "warned"]
+            a, b = (start + width * v / 100 for v in (before, after))
+            cy = y + 10
+            rect(root, min(a, b), cy - 2, abs(b - a), 4, "#9fb1c1")
+            for x, style, value, who in [(a, ring, before, "standard"), (b, dot, after, "warned")]:
+                mark_ = ET.SubElement(root, "circle", cx=f"{x:g}", cy=f"{cy:g}", **style)
+                ET.SubElement(mark_, "title").text = f"{name}, {task}, {who}: {value:.1f}%"
+            change = Decimal(f"{after - before:.6f}").quantize(Decimal("0.1"), ROUND_HALF_UP)
+            label(root, start + width + 96, cy + 8, f"{change:+}".replace("-", "−"), 24, INK, True, "end")
+    return root
+
+
+def figures(controllers, paired):
     rows = [r for layouts in paired.values() for r in layouts.values()]
     return {f"{DEMO}.svg": example(paired[DEMO]), "correction.svg": correction(rows),
-            "controller-tradeoffs.svg": tradeoffs(paired)}
+            "controller-tradeoffs.svg": tradeoffs(paired), "warning-by-task.svg": by_task(controllers)}
 
 
 def render(root):
@@ -160,10 +209,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check saved charts without writing.")
     args = parser.parse_args()
-    _, paired = load_data()
+    controllers, paired = load_data()
     if not args.check:
         MEDIA.mkdir(parents=True, exist_ok=True)
-    for name, root in figures(paired).items():
+    for name, root in figures(controllers, paired).items():
         path = MEDIA / name
         data = render(root)
         if args.check:

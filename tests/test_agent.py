@@ -8,7 +8,6 @@ from dexcoder import agent as A
 from dexcoder.agent_view import build_views
 from dexcoder.ledger import Ledger, call_cost
 from tests.fake_client import FakeClient
-from tests.marks import needs_linux, needs_sandbox
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -26,7 +25,7 @@ class Controller:
 """
 
 
-@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=needs_linux), pytest.param(True, marks=needs_sandbox)])
+@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=pytest.mark.linux), pytest.param(True, marks=pytest.mark.sandbox)])
 def test_scripted_run_uses_every_tool(tmp_path, monkeypatch, sandbox):
     monkeypatch.setattr(A, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")

@@ -17,7 +17,7 @@ The [full write-up](../../docs/FAULT_STUDY.md) explains the study. This folder h
 
 Transcripts, summaries and scores have personal folder paths replaced by `/repo`. Nothing else in them was changed.
 
-To repeat the statistical tests from the full scores, see [scripts/fault_study](../../scripts/fault_study/README.md).
+`python3 scripts/verify_study.py` checks this folder: completeness, repeated runs, and every recorded error with its retry. To repeat the statistical tests from the full scores, see [REPRODUCE.md](../../docs/REPRODUCE.md).
 
 ## Reproduce the figures
 
@@ -29,9 +29,9 @@ python3 scripts/plot_robustness.py
 python3 scripts/plot_robustness.py --check
 ```
 
-The first command checks completeness and recomputes the descriptive results. The second writes three SVGs in [docs/media](../../docs/media/). The last compares those files byte for byte with a fresh rendering in memory. Use it alone to check existing figures without overwriting anything.
+The first command checks completeness and recomputes the descriptive results. The second writes four SVGs in [docs/media](../../docs/media/). The last compares those files byte for byte with a fresh rendering in memory. Use it alone to check existing figures without overwriting anything.
 
-The intervals and Holm-adjusted p-values in the [main comparison](../../README.md#what-changed-across-60-controllers) come from the locked study analysis. The scripts here reproduce the displayed means, changes and pair counts. To rerun the statistical tests on every scored episode, use the scripts in [scripts/fault_study](../../scripts/fault_study/README.md).
+The intervals and Holm-adjusted p-values in the [main comparison](../../README.md#three-prompts-60-controllers) come from the locked study analysis. The scripts here reproduce the displayed means, changes and pair counts. To rerun the statistical tests on every scored episode, use the scripts in [scripts/fault_study](../../scripts/fault_study/README.md).
 
 ## [controllers.csv](controllers.csv)
 
@@ -61,7 +61,7 @@ The 34 controllers that probe the table (B and C) include 19 from the warning gr
 | `soft_on`, `soft_off` | Soft elbow at 8% stiffness with gravity support |
 | `shoulder_on`, `shoulder_off` | Shoulder sensor offset by 8° |
 | `healthy_on`, `healthy_off` | No injected fault |
-| `soft_max_deg`, `healthy_max_deg` | Peak absolute estimated correction in degrees with correction enabled |
+| `soft_max_deg`, `healthy_max_deg` | Peak absolute estimated correction in degrees with correction enabled. With it disabled, the applied correction was zero on every layout |
 
 Each outcome is 1 for success or 0 for failure. `on` uses the original correction. `off` forces the estimate to zero throughout the trial. The original shoulder outcomes come from the main study. The follow-up ran the other five combinations, for 8,500 episodes. The three original totals per controller must agree with [controllers.csv](controllers.csv).
 
