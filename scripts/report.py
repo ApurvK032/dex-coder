@@ -7,17 +7,22 @@ Three runs per model are too few to rank models (D-6), so this report gives no p
 averages: it reports what holds across all controllers, and lists every run as raw data.
 Study 2 (camera-only, D-7): Opus 5.5 runs on the sort task.
 
-Statistics: paired changes across controllers use an exact or Monte Carlo sign-flip test; a
-controller against a reference on the same 100 layouts uses Fisher's exact test. Colors: the
+Correction, December 2026: in both studies agents could read the code of the changed conditions, and
+11 of the 33 runs practised on them (results/exposure_audit.csv, scripts/audit_exposure.py). The
+report therefore calls them "changed" conditions, not "held-out" ones, marks every exposed run, and no
+longer says that controllers match the reference: the six runs that claim named had all practised on
+the conditions, and a difference that is not significant does not show that two controllers are equal.
+
+Statistics: paired changes across controllers use an exact or Monte Carlo sign-flip test. Colors: the
 dataviz reference palette's first categorical slot for Claude-written controllers, its first
 three for the three tasks, and neutral gray dashes for references. Every number in a
 figure is also in a table.
 """
 
 import argparse
+import csv
 import itertools
 import json
-import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -46,12 +51,15 @@ VARIANT_NAMES = {"nominal": "Nominal", "heavy_slippery": "Heavy &\nslippery", "w
 
 def load(results: Path):
     runs = {}
+    with (results / "exposure_audit.csv").open() as fh:
+        exposure = {row["run"]: row for row in csv.DictReader(fh)}
     for f in sorted((results / "runs").glob("*.json")):
         s = json.loads(f.read_text())
         ev_path = results / "eval" / f"{f.stem}.json"
         curve_path = results / "eval" / f"{f.stem}_curve.json"
         runs[f.stem] = {
             "summary": s,
+            "exposure": exposure[f.stem],
             "eval": json.loads(ev_path.read_text()) if ev_path.exists() else None,
             "curve": json.loads(curve_path.read_text()) if curve_path.exists() else None,
         }
@@ -87,18 +95,6 @@ def signflip_p(d, n_mc: int = 200_000) -> float:
         return float(np.mean([m >= obs - 1e-12 for m in means]))
     signs = np.random.default_rng(0).choice([-1, 1], size=(n_mc, len(d)))
     return float(np.mean(np.abs((signs * d).mean(axis=1)) >= obs - 1e-12))
-
-
-def fisher_p(k1: int, n1: int, k2: int, n2: int) -> float:
-    """Two-sided Fisher exact test for k1/n1 versus k2/n2."""
-    total, k = n1 + n2, k1 + k2
-
-    def prob(x: int) -> float:
-        return math.comb(n1, x) * math.comb(n2, k - x) / math.comb(total, k)
-
-    p_obs = prob(k1)
-    lo, hi = max(0, k - n2), min(k, n1)
-    return min(1.0, sum(prob(x) for x in range(lo, hi + 1) if prob(x) <= p_obs * (1 + 1e-9)))
 
 
 def rate(r: dict, v: str) -> float:
@@ -154,7 +150,7 @@ def fig_study1_conditions(s1: dict, ref: dict | None, out: Path) -> None:
         ax.set_ylim(0, 1.05)
         ax.set_title(TASK_NAMES[task], color=INK, fontsize=11, loc="left")
         if task == "sort":
-            ax.set_ylabel("Success on 100 held-out layouts", color=INK2, fontsize=9)
+            ax.set_ylabel("Success on 100 test layouts", color=INK2, fontsize=9)
     fig.suptitle("Study 1, exact cube poses: each line is one Claude-written controller across the four conditions; "
                  "gray dashes: the human-written expert", color=INK2, fontsize=9, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -182,8 +178,8 @@ def fig_study1_curves(s1: dict, out: Path) -> None:
         ax.set_xlabel("API spend so far ($)", color=INK2, fontsize=9)
         ax.set_title(TASK_NAMES[task], color=INK, fontsize=11, loc="left")
         if task == "sort":
-            ax.set_ylabel("Held-out success (nominal)", color=INK2, fontsize=9)
-    fig.suptitle("Study 1: each line is one run; every controller version it tested, scored on 30 held-out layouts "
+            ax.set_ylabel("Test success (nominal)", color=INK2, fontsize=9)
+    fig.suptitle("Study 1: each line is one run; every controller version it tested, scored on 30 test layouts "
                  "(last point: the final controller on all 100)", color=INK2, fontsize=9, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(out, dpi=130, facecolor=SURFACE)
@@ -198,7 +194,7 @@ def fig_study2(s2: dict, ref: dict | None, out: Path) -> None:
     ax1.set_xticks(np.arange(len(VARIANTS2)), [VARIANT_NAMES[v] for v in VARIANTS2])
     lowest = min(rate(r, v) for r in s2.values() for v in VARIANTS2)
     ax1.set_ylim(min(0.8, lowest - 0.03), 1.01)  # zoomed: every score is high
-    ax1.set_ylabel("Success on 100 held-out layouts (axis zoomed)", color=INK2, fontsize=9)
+    ax1.set_ylabel("Success on 100 test layouts (axis zoomed)", color=INK2, fontsize=9)
     ax1.set_title("Final controllers by condition", color=INK, fontsize=11, loc="left")
     style(ax2)
     for r in s2.values():
@@ -208,7 +204,7 @@ def fig_study2(s2: dict, ref: dict | None, out: Path) -> None:
     ax2.set_ylim(0, 1.05)
     ax2.set_xlim(left=0)
     ax2.set_xlabel("API spend so far ($)", color=INK2, fontsize=9)
-    ax2.set_ylabel("Held-out success (nominal)", color=INK2, fontsize=9)
+    ax2.set_ylabel("Test success (nominal)", color=INK2, fontsize=9)
     ax2.set_title("Learning curves", color=INK, fontsize=11, loc="left")
     fig.suptitle(f"Study 2, cameras only (sort, Opus 5.5, {len(s2)} run{'s' if len(s2) != 1 else ''}): each line is one run; gray dashes: "
                  "the scripted expert planning from cubes found in the head camera", color=INK2, fontsize=9, x=0.01, ha="left")
@@ -221,25 +217,57 @@ def fig_study2(s2: dict, ref: dict | None, out: Path) -> None:
 
 
 def run_rows(rs: dict, variants: list[str]) -> list[str]:
-    head = "| Run | Task | Model | End | Turns | Versions | $ | " + " | ".join(VARIANT_NAMES[v].replace("\n", " ") for v in variants) + " | Failures on nominal | Code flags |"
-    lines = [head, "|" + "---|" * (9 + len(variants))]
+    head = "| Run | Task | Model | End | Turns | Versions | $ | " + " | ".join(VARIANT_NAMES[v].replace("\n", " ") for v in variants) + " | Failures on nominal | Code flags | Changed conditions seen |"
+    lines = [head, "|" + "---|" * (10 + len(variants))]
     for run_id, r in rs.items():
         s, ev, cfg = r["summary"], r["eval"], r["summary"]["config"]
         v = ev["variants"]
         fails = {k: n for k, n in v["nominal"]["outcomes"].items() if k != "success"}
         cells = [pct(v[k]["rate"]) for k in variants] + [", ".join(f"{k} {n}" for k, n in fails.items()) or "-",
-                                                          ", ".join(ev.get("code_flags") or []) or "-"]
+                                                          ", ".join(ev.get("code_flags") or []) or "-", exposure_cell(r)]
         lines.append(f"| {run_id} | {cfg['kind']} | {MODEL_NAMES.get(cfg['model'], cfg['model'])} | {s['end_reason']} | "
                      f"{s['turns']} | {s['versions']} | {s['cost_usd']:.2f} | " + " | ".join(cells) + " |")
     return lines
 
 
-def study1_findings(s1: dict, ref: dict | None) -> list[str]:
+def exposure_cell(r: dict) -> str:
+    """What the run saw of the changed conditions, for the table of runs."""
+    e = r["exposure"]
+    if e["practised"]:
+        return "practised: " + ", ".join(e["practised"].split())
+    if e["code_printed"]:
+        return "saw the code: " + ", ".join(e["code_printed"].split())
+    return "attribute names only" if e["level"] == "attributes" else "none found"
+
+
+def exposure_section(runs: dict) -> list[str]:
+    rows = [r["exposure"] for r in runs.values()]
+    practised = [e["run"] for e in rows if e["practised"]]
+    code = [e["run"] for e in rows if e["code_printed"] and not e["practised"]]
+    rest = [e for e in rows if not e["practised"] and not e["code_printed"]]
+    return ["## Correction: some agents had seen the changed conditions", "",
+            "Added in December 2026. Every controller is scored on 100 layouts, once as in practice and once under each changed "
+            "condition. The first version of this report called those conditions held out. They were not: the agent's scratch code "
+            "could import this package, so it could read their code and switch them on, although the prompt said that they could "
+            "not be tested.", "",
+            f"Of {len(rows)} runs (pilot included):", "",
+            f"- **{len(practised)} practised on at least one of them:** {', '.join(practised)}.",
+            f"- **{len(code)} printed the code of one without practising on it:** {', '.join(code)}. (vision_sort_opus_1 saw a condition "
+            "that is not part of its own study.)",
+            f"- **{len(rest)} have no recorded exposure beyond names of attributes** such as `variant` or `pos_bias`"
+            f" ({sum(e['noise_values_printed'] == 'yes' for e in rest)} of them also printed the unused sensor-noise values of an episode).", "",
+            "**The test layouts were not used.** No run's code contains a test layout's number. One run (stack_fable_3) printed the "
+            "range of those numbers.", "",
+            "Every run is listed in [exposure_audit.csv](exposure_audit.csv), which `scripts/audit_exposure.py` writes from the "
+            "published transcripts. It finds recorded exposure only.", ""]
+
+
+def study1_findings(s1: dict) -> list[str]:
     ids = list(s1)
     out = []
     # Iteration
     out += ["### Testing and fixing is what makes the controllers work", "",
-            "First and last controller version each run tested, scored on the first 30 held-out layouts (nominal).", "",
+            "First and last controller version each run tested, scored on the first 30 test layouts (nominal).", "",
             "| Task | First version (mean) | Last version (mean) | Runs where the last was better |", "|---|---|---|---|"]
     gains = []
     for task in TASKS:
@@ -252,7 +280,7 @@ def study1_findings(s1: dict, ref: dict | None) -> list[str]:
             f"sign-flip p {fmt_p(signflip_p(gains))}.", ""]
     # Conditions
     out += ["### Changed conditions, each controller against itself", "",
-            "Change in held-out success from the nominal condition, per controller (100 layouts each).", "",
+            "Change in success from the nominal condition on the test layouts, per controller (100 layouts each).", "",
             "| Condition | All 27: mean change | Worse / better / same | p | Sort | Stack | Two blocks |", "|---|---|---|---|---|---|---|"]
     for v in VARIANTS1[1:]:
         d = [rate(s1[i], v) - rate(s1[i], "nominal") for i in ids]
@@ -260,18 +288,16 @@ def study1_findings(s1: dict, ref: dict | None) -> list[str]:
         out.append(f"| {VARIANT_NAMES[v].replace(chr(10), ' ')} | {100 * np.mean(d):+.1f} | {sum(x < 0 for x in d)} / {sum(x > 0 for x in d)} / "
                    f"{sum(x == 0 for x in d)} | {fmt_p(signflip_p(d))} | " + " | ".join(f"{100 * x:+.1f}" for x in per_task) + " |")
     out.append("")
-    # Sort versus the expert
-    if ref:
-        sort_ids = [i for i in ids if s1[i]["summary"]["config"]["kind"] == "sort"]
-        same = []
-        for i in sort_ids:
-            ok = all(fisher_p(s1[i]["eval"]["variants"][v]["successes"], s1[i]["eval"]["variants"][v]["n"],
-                              ref["variants"][v]["successes"], ref["variants"][v]["n"]) >= 0.05 for v in VARIANTS1)
-            same.append(ok)
-        out += ["### Sort controllers against the human-written expert", "",
-                f"{sum(same)} of {len(sort_ids)} sort controllers are not distinguishable from humanoid-vla's scripted expert in any of "
-                f"the four conditions (Fisher's exact test, 5%, 100 layouts each): "
-                + ", ".join(i for i, ok in zip(sort_ids, same, strict=True) if ok) + ". The others are lower in at least one.", ""]
+    out += ["The same change, split by whether the run had practised on that condition:", "",
+            "| Condition | Practised on it | No recorded practice |", "|---|---|---|"]
+    for v in VARIANTS1[1:]:
+        cells = []
+        for wanted in (True, False):
+            d = [rate(s1[i], v) - rate(s1[i], "nominal") for i in ids if (v in s1[i]["exposure"]["practised"].split()) == wanted]
+            cells.append(f"{100 * np.mean(d):+.1f} ({len(d)} runs)")
+        out.append(f"| {VARIANT_NAMES[v].replace(chr(10), ' ')} | " + " | ".join(cells) + " |")
+    out += ["", "This split does not show what practising did: agents chose to practise, usually late and with a working "
+            "controller, and no two-block run practised.", ""]
     # Failures and integrity
     counts, total = Counter(), 0
     for i in ids:
@@ -281,11 +307,11 @@ def study1_findings(s1: dict, ref: dict | None) -> list[str]:
     failures = total - counts["success"]
     wrong = counts["wrong_bin"] + counts["wrong_object"]
     out += ["### How controllers fail", "",
-            f"Of {total} held-out episodes, {failures} failed: timeouts {counts['timeout']} ({pct(counts['timeout'] / failures)}), "
+            f"Of {total} test episodes, {failures} failed: timeouts {counts['timeout']} ({pct(counts['timeout'] / failures)}), "
             f"dropped {counts['dropped']}, wrong block or bin {wrong}, controller errors {counts['controller_error']}, "
             f"integrity mismatches {counts['integrity_mismatch']}. Code flags: "
             f"{sum(len(s1[i]['eval'].get('code_flags') or []) for i in ids)}.", ""]
-    # Practice versus held-out
+    # Practice versus test
     gaps, untested_submitted = [], 0
     for i in ids:
         s = s1[i]["summary"]
@@ -295,15 +321,15 @@ def study1_findings(s1: dict, ref: dict | None) -> list[str]:
         elif s["submitted"]:
             untested_submitted += 1
     submitted = sum(s1[i]["summary"]["submitted"] for i in ids)
-    out += ["### Practice scores against held-out scores", "",
-            f"In the {len(gaps)} runs whose final version went through run_trials, its practice success minus its held-out "
+    out += ["### Practice scores against test scores", "",
+            f"In the {len(gaps)} runs whose final version went through run_trials, its practice success minus its test "
             f"success averaged {100 * np.mean(gaps):+.1f} points (sign-flip p {fmt_p(signflip_p(gaps))}): no sign of tuning to "
             f"the practice layouts. In {untested_submitted} of the {submitted} submitted runs, the submitted version was never "
             "run through run_trials after its last edit.", ""]
     return out
 
 
-def tables(runs: dict, refs: dict, ledger: Path | None) -> str:
+def tables(runs: dict, refs: dict, ledger: Path | None, published: str = "") -> str:
     s1, s2 = study1(runs), study2(runs)
     lines = ["# Results", ""]
     if ledger and ledger.exists():
@@ -314,16 +340,22 @@ def tables(runs: dict, refs: dict, ledger: Path | None) -> str:
         lines.append(f"API spend, all calls including pilots: ${sum(by_model.values()):.2f} in {len(entries)} calls ("
                      + ", ".join(f"{MODEL_NAMES.get(m, m)} ${v:.2f}" for m, v in sorted(by_model.items())) + ").")
         lines.append("")
+    else:  # the ledger is not published: keep the line it gave
+        lines += [x for s in published.splitlines() if s.startswith("API spend, all calls") for x in (s, "")]
+    lines += exposure_section(runs)
     ref1, ref2 = refs.get("reference_expert_sort"), refs.get("reference_vision_sort")
     lines += ["## Study 1: controllers read exact cube poses", "",
               f"{len(s1)} runs: three tasks, three models, three runs each (${sum(r['summary']['cost_usd'] for r in s1.values()):.2f}). "
               "Three runs per model are too few to compare models, so no per-model averages are given; the per-run table "
               "below is raw data.", ""]
-    lines += study1_findings(s1, ref1)
+    lines += study1_findings(s1)
     if ref1:
         v = ref1["variants"]
         lines += ["### Reference", "", "humanoid-vla's scripted expert (human-written, reads true poses), sort: "
-                  + ", ".join(f"{VARIANT_NAMES[k].replace(chr(10), ' ')} {pct(v[k]['rate'])}" for k in VARIANTS1) + ".", ""]
+                  + ", ".join(f"{VARIANT_NAMES[k].replace(chr(10), ' ')} {pct(v[k]['rate'])}" for k in VARIANTS1)
+                  + ". Its numbers are here for orientation. An earlier version of this report said that 6 of the 9 sort controllers "
+                  "could not be told apart from it. That claim is withdrawn: all six had practised on the changed conditions, the "
+                  "other three had not, and a difference that is not significant does not show equality.", ""]
     lines += ["### Every run", ""] + run_rows(s1, VARIANTS1)
     pilot = {k: v for k, v in runs.items() if k.startswith("pilot") and v["eval"]}
     if pilot:
@@ -344,12 +376,6 @@ def tables(runs: dict, refs: dict, ledger: Path | None) -> str:
         lines += ["", "Reference: humanoid-vla's scripted expert planning from cubes found by colour and depth in the first "
                   "head image (written for this study to check that every condition can be solved from the cameras).", ""]
         ids = list(s2)
-        if ref2:
-            same = [i for i in ids if all(
-                fisher_p(s2[i]["eval"]["variants"][v]["successes"], s2[i]["eval"]["variants"][v]["n"],
-                         ref2["variants"][v]["successes"], ref2["variants"][v]["n"]) >= 0.05 for v in VARIANTS2)]
-            lines += [f"{len(same)} of {len(ids)} controllers are not distinguishable from the reference in any of the five "
-                      f"conditions (Fisher's exact test, 5%): {', '.join(same) or 'none'}.", ""]
         drops = {i: min(rate(s2[i], v) - rate(s2[i], "nominal") for v in VARIANTS2[1:]) for i in ids}
         worst = min(drops, key=drops.get)
         counts, total = Counter(), 0
@@ -360,8 +386,14 @@ def tables(runs: dict, refs: dict, ledger: Path | None) -> str:
         failures = total - counts["success"]
         costs = [s2[i]["summary"]["cost_usd"] for i in ids]
         minutes = [s2[i]["summary"]["wall_s"] / 60 for i in ids]
+        clean = [i for i in ids if not s2[i]["exposure"]["practised"]]
+        low = min(rate(s2[i], v) for i in clean for v in VARIANTS2)
+        high = max(rate(s2[i], v) for i in clean for v in VARIANTS2)
+        lines += [f"The {len(clean)} runs that did not practise on any changed condition score {pct(low)[:-1]}-{pct(high)} in every condition. "
+                  f"{', '.join(i for i in ids if i not in clean)} practised on two of the four (heavier and slippery cubes, weaker motors) "
+                  "and had printed the names of the two camera conditions.", ""]
         lines += [f"Largest drop from nominal under any changed condition: {100 * -drops[worst]:.0f} points ({worst}).",
-                  f"Of {total} held-out episodes, {failures} failed: "
+                  f"Of {total} test episodes, {failures} failed: "
                   + ", ".join(f"{k} {n}" for k, n in counts.most_common() if k != "success") + ".",
                   f"Cost per run ${min(costs):.2f}-{max(costs):.2f}, {min(minutes):.0f}-{max(minutes):.0f} minutes; "
                   f"all {sum(s2[i]['summary']['submitted'] for i in ids)} runs submitted.", ""]
@@ -382,7 +414,8 @@ def main() -> int:
     fig_study1_curves(study1(runs), results / "figures" / "learning_curves.png")
     if study2(runs):
         fig_study2(study2(runs), refs.get("reference_vision_sort"), results / "figures" / "camera_study.png")
-    (results / "SUMMARY.md").write_text(tables(runs, refs, Path(a.ledger)))
+    summary = results / "SUMMARY.md"
+    summary.write_text(tables(runs, refs, Path(a.ledger), summary.read_text() if summary.exists() else ""))
     print((results / "SUMMARY.md").read_text())
     return 0
 

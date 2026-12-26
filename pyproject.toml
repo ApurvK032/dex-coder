@@ -1,7 +1,7 @@
 [project]
 name = "dexcoder"
 version = "0.1.0"
-description = "An LLM agent writes, tests and improves controllers for a simulated humanoid hand, measured on held-out layouts, physics and cameras. Built on humanoid-vla."
+description = "An LLM agent writes, tests and improves controllers for a simulated humanoid hand, measured on unseen layouts and under changed physics and cameras. Built on humanoid-vla."
 requires-python = ">=3.12"
 # humanoid-vla (the simulator, tasks and human reference) is a git submodule pinned in
 # third_party/humanoid-vla and installed editable; see README for setup.
