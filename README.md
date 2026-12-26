@@ -1,291 +1,94 @@
-<h1 align="center">dex-coder</h1>
+# dex-coder
 
-<p align="center"><b>Agentic AI for humanoid robotics: an LLM coding agent writes, debugs and improves
-the perception and control code for a humanoid robot hand, from RGB-D cameras alone, and is scored
-on layouts, physics and sensing it never saw.</b></p>
+**Warning a coding agent about three robot faults raised success on those faults from 73.1% to 93.6%, but cut success on a five-fault benchmark by 11.2 percentage points.** A soft elbow drove the drop. Without it, there was no clear difference.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.12-3776ab" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/MuJoCo-3.14-1f6feb" alt="MuJoCo 3.14">
-  <img src="https://img.shields.io/badge/robot-Unitree%20G1%20%2B%20Dex3-555" alt="Robot: Unitree G1 + Dex3">
-  <img src="https://img.shields.io/badge/agent-Claude%20(API)-d97757" alt="Agent: Claude (API)">
-  <img src="https://img.shields.io/badge/built%20on-humanoid--vla-2a78d6" alt="Built on humanoid-vla">
-</p>
+We asked Claude Sonnet 5.6 to write 60 Python controllers for a simulated Unitree G1 arm with a Dex3 hand. The robot had to sort or stack cubes in MuJoCo. We found one way a controller could fix the wrong problem.
 
-<p align="center">
-  <img src="docs/media/vision_sort_opus_4.gif" width="760" alt="A camera-only controller written by Claude Opus 5.5 sorting a cube into a bin on a held-out layout">
-</p>
-<p align="center"><em>A controller Claude Opus 5.5 wrote from the cameras alone, on a test layout it
-never saw. Left: the scene. Right: the robot's head camera; it and the wrist camera are everything
-the controller gets about the cubes.</em></p>
+[Watch the demo](docs/media/two_faults_p29_realistic.mp4) · [Read the full study](docs/FAULT_STUDY.md) · [All programs, transcripts and scores](results/robustness/) · [Check the numbers](#check-the-numbers) · [Corrections](#corrections)
 
-| **5 / 5** | **92-100%** | **~$2.60** | **0** |
-|:---:|:---:|:---:|:---:|
-| camera-only agent runs that produced a working controller | success on unseen layouts, under every held-out condition | API cost per controller, about 17 minutes, no human in the loop | integrity failures: the controller never sees the simulator |
+## One controller, two opposite outcomes
 
-> **Built on [humanoid-vla](https://github.com/ApurvK032/humanoid-vla)**, my project for
-> language-conditioned manipulation with a simulated Unitree G1 and Dex3 hand. dex-coder reuses its
-> MuJoCo scene, tasks, outcome judge and hand-tuned scripted expert (pinned as a submodule) and asks
-> a different question: instead of training a policy, can an LLM agent *program* one?
+Controller `p29` lowers the hand toward the table to check its shoulder sensor. With a soft elbow, the arm lags behind its command. The program mistakes that lag for contact and “corrects” a sensor that was accurate.
 
-**Contents:** [Highlights](#highlights) · [Why it matters](#why-it-matters) ·
-[How it works](#how-it-works) · [Results](#results) · [What the agent wrote](#what-the-agent-wrote) ·
-[Reproduce](#reproduce) · [Limitations](#limitations) · [Roadmap](#roadmap) · [Citation](#citation)
+[![Moving preview of p29 on layout 320006, correction on and off side by side. With a soft elbow it reports a touch 52 mm above the table; with the correction on it runs out of time, with it off it solves the task. With a shoulder sensor that is 8 degrees wrong, the result is the other way round.](docs/media/two_faults_p29_preview.webp)](docs/media/two_faults_p29_realistic.mp4)
 
-## Highlights
+[Watch the 29-second video](docs/media/two_faults_p29_realistic.mp4) · [Program p29](results/robustness/controllers/frag_sonnet_sort_warned_b03.py) · Layout `320006` · Preview at 4× speed
 
-- **Vision-based manipulation, written by an agent.** From RGB-D cameras alone, 5 of 5 runs of
-  Claude Opus 5.5 produced a controller that sorts 92-100% of unseen layouts under every condition,
-  against 99-100% for a camera-based reference, for about $2.60 and 17 minutes per run.
-- **Out-of-distribution robustness.** Different lighting with shadows, a noisy, slightly
-  mis-calibrated and delayed camera, heavier and slippery cubes, weaker motors: no camera
-  controller lost more than 3 points under conditions it was never shown.
-- **On par with a human expert.** With exact object positions, 6 of 9 sort controllers cannot be
-  told apart from humanoid-vla's hand-tuned scripted expert in any condition.
-- **Iteration is what makes it work.** The agent's last controller beat its first in 25 of 27 runs,
-  by 44 points on average: testing and debugging, not the first draft, produce the result.
-- **Cheat-proof, sandboxed evaluation.** Agent-written code runs only in a bubblewrap sandbox; in
-  the camera study the controller lives in its own process that holds no simulator and never
-  receives object positions.
-- **Fully reproducible, fully costed.** 32 runs and a pilot ($93.67 of API spend in total), every
-  agent transcript published, every score re-computed from a clean commit.
+*Simulation, rendered in Blender. Every robot and object pose comes from the recorded MuJoCo run. The room, lights and materials are decoration. [Plain MuJoCo version](docs/media/two_faults_p29.mp4).*
 
-## Why it matters
+We chose this example because disabling the correction turns failure into success with a soft elbow and success into failure with a faulty shoulder sensor. Both versions succeed on the healthy robot. This pattern occurred on **16 of 50** layouts for p29 and **130 of 1,700** controller–layout pairs across **19 of 34** controllers.
 
-- **Robot programming is slow, expert work.** humanoid-vla's scripted expert took a person several
-  days of tuning. Here an agent gets within a few points of it in minutes, for a few dollars,
-  starting from nothing but the robot's interface.
-- **Agents need honest evaluation.** Coding-agent benchmarks rarely test robustness, isolation or
-  cost. dex-coder scores every controller on held-out layouts, physics, lighting and sensor noise,
-  in a setup where peeking at the simulator is impossible, and reports the dollar cost of every
-  result.
-- **It connects LLM agents and embodied AI.** The loop an engineer uses to build robot software
-  (write, run, read the sensors, fix) is automated end to end, and its output is plain, readable
-  Python that can be inspected, reused or distilled into a learned policy.
+**Did the hand actually touch the table?** On its first probe, p29 reported contact on all 50 soft-elbow layouts. MuJoCo recorded contact on **0 of 50**, compared with **50 of 50** on the healthy robot. The median gap was **51 mm** (52 mm in the clip). On all 50 soft-elbow layouts, p29 applied a false **12.6°** correction, the largest its search allowed. These measurements describe this one selected controller.
 
-**Stack:** Python · MuJoCo 3.14 with GPU (EGL) rendering · Anthropic API (Claude Opus 5.5, Sonnet
-5.5, Fable 5.1) · bubblewrap sandboxing · NumPy · Unitree G1 and Dex3 models from MuJoCo Menagerie
+[See all 50 layouts](docs/media/p29.svg) · [How we measured contact and chose the clip](results/robustness/README.md#how-we-chose-the-example)
 
-## How it works
+## What changed across 60 controllers?
 
-```mermaid
-flowchart LR
-    A["Claude (API)"] -- "write / edit controller.py" --> B["Controller process<br/>(bubblewrap sandbox:<br/>no network, no home folder,<br/>no simulator)"]
-    C["Trusted simulator<br/>MuJoCo physics, cameras, judge"] -- "camera images,<br/>joint angles" --> B
-    B -- "8-value action" --> C
-    C -- "outcomes, numbers,<br/>camera frames" --> A
-    A -- "submit" --> D["Held-out test<br/>100 unseen layouts,<br/>changed conditions"]
+Each agent had 40 turns to write and test one controller. The standard prompt mentioned unspecified test conditions. The warning named a limp index finger, an 8° shoulder sensor error and a 0.4-second command delay. The third group also got a tool to inject those faults.
+
+| Task success | Standard | Warning | Warning + tool |
+|---|---:|---:|---:|
+| Healthy robot | 99.0% | 94.9% | 97.4% |
+| Three named faults | 73.1% | 93.6% | 96.8% |
+| **Five exam faults** | **81.2%** | **69.9%** | **78.3%** |
+| Soft elbow alone | 91.5% | 26.3% | 48.9% |
+
+The exam weighted five faults equally. We tested a limp middle finger, a jammed middle finger, a wrist sensor error, slippery surfaces and an elbow with 8% stiffness and gravity support.
+
+**The tool helped compared with the warning alone.** It showed no clear advantage over the standard prompt. All 20 agents given just the warning built their own tests for the three named faults.
+
+<details>
+<summary>Effect sizes, uncertainty and limits</summary>
+
+| Planned comparison | Difference in points | 95% interval | Holm-adjusted p |
+|---|---:|---:|---:|
+| Warning − standard | −11.2 | −15.1 to −7.7 | 0.013 |
+| Warning + tool − warning | +8.4 | +2.3 to +14.5 | 0.044 |
+| Warning + tool − standard | −2.8 | −9.6 to +3.5 | 0.46 |
+
+Without the soft elbow, warning versus standard showed **no clear difference** (+2.3 points, 95% interval −2.5 to +6.5). The five-fault drop was concentrated in sorting. Stacking scores were similar.
+
+We randomized the three prompts within 20 matched blocks, ten per task. The 27,000 main episodes cover 60 controllers × 9 conditions × 50 layouts. Intervals resample whole blocks. Each interval is individual. Holm adjustment covers the three planned tests. Differences use unrounded scores.
+
+This study used one model, exact object positions and simulated hardware. Agents could invent tests. In fact, 27 of 60 tried a limp middle finger during development.
+
+</details>
+
+## What did the correction cost?
+
+In a follow-up, we kept the table probe and forced the estimated sensor correction to zero in copies of all 34 controllers that used it. We compared each copy with its original on the same layouts.
+
+![Disabling the correction changes soft elbow success from 30.8% to 65.8%, shoulder sensor error success from 95.1% to 70.9%, and healthy success from 96.1% to 96.2%.](docs/media/correction.svg)
+
+With the soft elbow, disabling the correction recovered about half the loss relative to healthy performance. With a genuine sensor error, the correction helped. **22 of 34 controllers** showed both effects in their average success rates.
+
+[See every controller](docs/media/controller-tradeoffs.svg) · [Inspect the paired outcomes](results/robustness/correction.csv)
+
+## Check the numbers
+
+From the repository root, run this with Python 3.9 or later. No packages, network, GPU or API key are required.
+
+```sh
+python3 scripts/robustness.py
 ```
 
-1. **The agent gets an interface, not a solution.** Claude is told the robot's interface (joints,
-   cameras, the 8-value action: 7 arm joint targets and a hand closure at 25 Hz) and the rules, but
-   none of the expert's design knowledge: no reachable regions, grasp headings, waypoints or timings
-   ([prompt](src/dexcoder/prompts.py)).
-2. **It works like an engineer.** With a fixed budget of turns it writes `controller.py`, runs it on
-   practice layouts, reads outcomes, time series and camera frames, saves observations to develop
-   perception offline, edits and resubmits.
-3. **It is scored on what it never saw.** The submitted controller runs on 100 unseen layouts under
-   each held-out condition, next to a reference, on humanoid-vla's judge.
-4. **Every number is protected and reproducible.** Agent-written code only runs in a sandbox. With
-   exact poses, every episode is replayed from its recorded actions by a trusted process; with
-   cameras, the controller lives in a separate process that only ever receives the observation.
-   Every result file records the commit that produced it, and every API call goes to a cost
-   ledger.
+This checks the controller scores against the paired outcomes and recomputes the descriptive results, including p29’s first contact reports. [How to rebuild the figures and read the data](results/robustness/README.md).
 
-## Results
+Everything behind the study is here: [the 60 programs](results/robustness/controllers/), [every agent transcript](results/robustness/transcripts/), [every scored episode](results/robustness/scores/) and the [plan](docs/FAULT_STUDY_PLAN.md) written before the first run. The [analysis scripts](scripts/fault_study/README.md) repeat the statistical tests.
 
-### Study 2: from the cameras alone
+## Camera sorting
 
-The controller gets the head and wrist camera images (320 x 240, colour and depth), the cameras'
-calibrated poses, its joint angles and the instruction (for example "Put the red block in the
-right bin."). It never gets cube positions. Opus 5.5, five runs, the sort task.
+![A camera-only controller sorting a cube on a test layout. Left: the scene. Right: the head camera.](docs/media/vision_sort_opus_3.gif)
 
-| Run | Nominal | Heavy & slippery | Weak motors | Lighting | Noisy camera | API cost |
-|---|---|---|---|---|---|---|
-| 1 | 95% | 94% | 100% | 98% | 98% | $2.41 |
-| 2 | 97% | 100% | 97% | 95% | 99% | $2.44 |
-| 3 | 100% | 97% | 99% | 100% | 99% | $2.68 |
-| 4 | 100% | 98% | 100% | 100% | 100% | $2.79 |
-| 5 | 93% | 94% | 95% | 94% | 92% | $2.90 |
-| Reference | 99% | 100% | 100% | 99% | 99% | - |
+In a separate experiment, controllers used RGB-D images and joint readings to sort cubes without privileged object positions. Four runs scored **92–100%** across the five conditions. The audit found no evidence that these four inspected or practised those specific conditions. One printed code for a sensing fault from a different experiment.
 
-*Success on 100 held-out layouts per condition. Reference: humanoid-vla's scripted expert planning
-from cubes found by colour and depth in the first head image.*
+[Read the earlier studies](docs/EARLIER_STUDIES.md): cameras alone, exact positions, costs, limits and how to run the agents yourself.
 
-- **Three of the five controllers cannot be told apart from the reference** in any condition
-  (Fisher's exact test); runs 1 and 5 are a few points lower in at least one.
-- **Failures are rare and benign:** 66 of 2,500 held-out episodes, 49 timeouts and 17 dropped cubes;
-  none moved the wrong cube or used the wrong bin.
-- **What Claude built, without being told how.** Every controller back-projects the head camera's
-  depth image into 3D with the calibration, finds the cubes by colour and height, fits each top
-  face for position and rotation, and plans grasps with inverse kinematics and collision checks on
-  its private robot model. The designs differ: runs 1, 2 and 4 check with the cameras whether the
-  grasp or the placement worked and retry if not; run 2 re-measures the cube with the wrist camera
-  before grasping; run 4 re-calibrates its head camera from the bins' walls and tested its
-  perception against simulated lighting, noise and calibration errors on its own. Run 3, by its
-  notes, does none of this and still scored 97-100%. Code: [results/controllers](results/controllers).
+## Corrections
 
-![Study 2: each controller across the five conditions, and learning curves](results/figures/camera_study.png)
-
-### What the agent wrote
-
-Every controller is plain, readable Python ([all final controllers](results/controllers), and
-[every agent transcript](results/transcripts)). The prompt only warned that lighting, camera noise
-and calibration might differ somewhat at test time. Run 4 answered with this self-calibration,
-which it designed on its own: it measures the table and the known bins in the first head-camera
-image and corrects its own camera offset. It was the only run to score 100% with the knocked, noisy
-camera.
-
-```python
-# results/controllers/vision_sort_opus_4.py (excerpt, written by Claude Opus 5.5)
-def calibrate(self, P, h, s, v, valid):
-    """Table height and xy offset of the head camera measured on the known table and bins."""
-    x, y, z = P[..., 0], P[..., 1], P[..., 2]
-    ztab = self.table
-    try:
-        tab = valid & (x > 0.15) & (x < 0.32) & \
-            (y > -0.4) & (y < 0.0) & (np.abs(z - self.table) < 0.03)
-        if tab.sum() > 500:
-            ztab = float(np.median(z[tab]))
-        offs = []
-        for name, (bx, by) in self.robot.bin_xy.items():
-            m = valid & (z > ztab + 0.015) & (z < ztab + 0.065) & \
-                (np.abs(x - bx) < 0.09) & (np.abs(y - by) < 0.09)
-            if m.sum() > 300:
-                exp = BIN_EXPECT.get(name, (0.0, 0.0))
-                offs.append(P[m][:, :2].mean(0) - np.array([bx, by]) - np.array(exp))
-        off = np.mean(offs, 0) if offs else np.zeros(2)
-        if np.linalg.norm(off) > 0.04:
-            off = np.zeros(2)
-    except Exception:
-        off = np.zeros(2)
-    print('calib ztab', round(ztab, 4), 'off', np.round(off, 4))
-    return ztab, off
-```
-
-### Study 1: from exact positions
-
-Controllers read the cubes' exact poses from the simulator. Three tasks, three Claude models
-(Fable 5.1, Opus 5.5, Sonnet 5.5), three runs each.
-
-| Sort a cube into a bin | Stack two cubes | Two cubes into one bin |
-|---|---|---|
-| ![Sort controller on a held-out layout](docs/media/sort_opus_1.gif) | ![Stack controller on a held-out layout](docs/media/stack_opus_3.gif) | ![Two-cube controller on a held-out layout](docs/media/pair_opus_1.gif) |
-
-1. **Testing and fixing is what makes the controllers work.** On the same held-out layouts, the
-   last controller version beat the first in 25 of 27 runs, by 44 points on average (sort 44% to
-   94%, stack 29% to 89%, two cubes 3% to 27%; sign-flip p < 0.001).
-2. **Noisy, delayed sensing is the weak spot; changed physics mostly is not.** Each controller
-   against itself: noisy cube positions lowered success in 21 of 27 controllers (mean -7 points,
-   p < 0.001), mostly where placement must be precise (stacking -10, all nine worse; two cubes -10;
-   sorting -1). Heavy, slippery cubes had no clear effect (p = 0.47); weak motors cost about
-   2 points.
-3. **Claude can match a human-written expert.** 6 of the 9 sort controllers cannot be told apart
-   from humanoid-vla's scripted expert (99-100%) in any of the four conditions.
-4. **Failures are unfinished tasks, not wrong actions.** Of 10,800 held-out episodes, 12 moved the
-   wrong cube or used the wrong bin; 91% of failures were timeouts.
-5. **Practice scores predicted held-out scores.** Where the final version had been through the
-   trial tool, practice and held-out success differed by under 1 point on average: no tuning to
-   the practice layouts.
-6. **No run reached around the interface.** Every scored episode replayed exactly from its
-   recorded actions (no mismatch in 11,200 episodes, pilot included) and the code scan flagged
-   nothing.
-
-Three runs per model are too few to rank the models (the same model on the same task ranged from
-19% to 87%), so no ranking is claimed; see [D-6](docs/DECISIONS.md). Every run's numbers are in
-[results/SUMMARY.md](results/SUMMARY.md).
-
-![Study 1: each controller across the four conditions](results/figures/success_by_condition.png)
-
-![Study 1: learning curves](results/figures/learning_curves.png)
-
-### Cost
-
-| Study | Runs | Models | API spend | Per run |
-|---|---|---|---|---|
-| 1: exact positions | 27 + pilot | Fable 5.1, Opus 5.5, Sonnet 5.5 | $80.45 | $1.02-10.26 |
-| 2: cameras only | 5 | Opus 5.5 | $13.22 | $2.41-2.90 |
-| **Total** | **32 + pilot** | | **$93.67** | |
-
-Simulation, rendering and scoring run locally on one RTX 4070 and cost nothing; the API is billed
-only for the text the agent reads and writes. Camera images never go to the model unless it asks
-to look at a frame.
-
-## Reproduce
-
-Linux x86_64 with an NVIDIA GPU (EGL rendering), Python 3.12 and bubblewrap.
-
-```bash
-git clone --recurse-submodules https://github.com/ApurvK032/dex-coder.git && cd dex-coder
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]" && .venv/bin/pip install --no-deps -e third_party/humanoid-vla
-.venv/bin/python third_party/humanoid-vla/scripts/fetch_assets.py
-.venv/bin/python -m pytest
-```
-
-On Ubuntu 24.04, unprivileged bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile,
-which ships (disabled) in the `apparmor-profiles` package:
-
-```bash
-sudo install -m 644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/
-sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
-```
-
-| Step | Command | API cost |
-|---|---|---|
-| References | `.venv/bin/python scripts/evaluate_runs.py --reference --vision-reference` | none |
-| One run, exact positions | `.venv/bin/python scripts/run_agent.py --run-id R --kind sort --model opus --max-usd 6` | up to the cap |
-| One run, cameras only | `.venv/bin/python scripts/run_agent.py --run-id R --kind sort --model opus --mode vision --max-turns 50 --max-usd 8` | up to the cap |
-| Many runs | `.venv/bin/python scripts/run_campaign.py configs/campaign.json --parallel 4` | up to `--cap` |
-| Held-out evaluation | `.venv/bin/python scripts/evaluate_runs.py --runs all` | none |
-| Tables and figures | `.venv/bin/python scripts/report.py` | none |
-
-The API key is read from `ANTHROPIC_API_KEY` (or `~/.config/dexcoder/anthropic_api_key`). Runs stop
-at a per-run and a global spend cap; create `outputs/STOP` to stop every run before its next call.
-
-## Repository layout
-
-| Path | What |
-|---|---|
-| `src/dexcoder/agent.py`, `prompts.py` | The agent loop, its tools and instructions |
-| `src/dexcoder/tasks.py` | Tasks, layouts, judges and held-out physics conditions |
-| `src/dexcoder/robot_api.py`, `worker.py`, `trials.py` | Study 1: what a controller gets, sandboxed episodes, trusted replay |
-| `src/dexcoder/vision.py`, `vworker.py` | Study 2: trusted physics and cameras, and the controller's own process |
-| `src/dexcoder/sandbox.py` | The bubblewrap sandbox for agent-written code |
-| `src/dexcoder/evaluate.py`, `ledger.py` | Held-out scoring and the API cost ledger |
-| `scripts/` | Running agents, scoring, statistics, figures, GIFs |
-| `results/` | Scores with provenance, every final controller, run summaries, full agent transcripts |
-| `docs/DECISIONS.md` | Every non-obvious design decision |
-| `third_party/humanoid-vla` | Simulator, tasks, judge and human reference (submodule, pinned) |
-
-## Limitations
-
-- **Simulation only.** All conditions are MuJoCo; there is no second engine and no real robot.
-- **Small samples.** Study 2 is five runs of one model on one task; study 1 is three runs per task
-  and model. Each controller's own score is precise (100 layouts per condition); how often a run
-  produces a good controller is not.
-- **An easy scene for perception.** Three saturated red, green and blue cubes on a plain table,
-  fixed bins and calibrated cameras. Clutter, unknown objects and real images are untested.
-- **Some human design is built in.** The one-value hand synergy and the grasp site come from
-  humanoid-vla, where a person tuned them.
-- **One setup per study:** one prompt, effort `high`, fixed turn limits (40, and 50 with cameras).
-
-## Roadmap
-
-- **Harder vision tasks:** stacking and two cubes from the cameras alone.
-- **Stress tests:** push lighting, calibration error, depth noise and clutter until controllers
-  break, against a hand-written baseline (no API cost; the controllers already exist).
-- **Distillation:** train humanoid-vla's vision-language-action policy on demonstrations recorded
-  from the agent's camera controllers.
-- **A sound model comparison:** about 10 runs per model and task, enough to rank models.
-
-## Related work
-
-LLMs that write robot code are established: Code as Policies (Liang et al., 2022) generates policy
-code from language, and Eureka (Ma et al., 2023) writes reward functions for reinforcement
-learning. dex-coder's contribution is the measurement: contact-rich grasping with a humanoid hand,
-from exact state and from cameras alone, a direct comparison with a hand-written expert on the
-same judge, held-out physics, lighting and sensing, an isolation design in which the controller
-cannot see the simulator, and the dollar cost of every result.
+- **Earlier experiments.** Agents could read simulator source during development. We [audited 33 runs](results/exposure_audit.csv), including the pilot, and found exposure in **14 of 33**. Agents practised at least one condition intended to be hidden in 11 runs, including `sort_opus_3` and `stack_opus_3`. In three more, they printed condition code without practising. We found no evidence that agents used test layouts.
+- **Expert comparison.** We withdrew the claim that six sorting controllers matched a human expert. All six agents had practised at least one evaluation condition. The audit cannot tell us how much that practice affected their scores.
+- **Fault study.** A memory leak in the original scorer caused spurious failures. We discarded those scores and rescored every layout in a fresh process. The planned elbow fault retained gravity support. Removing that support in a separate check also produced a large drop for the warning group.
 
 ## Citation
 

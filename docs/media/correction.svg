@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="462" viewBox="0 0 1100 462" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Task success with and without sensor correction</title>
+  <desc id="desc">34 controllers on 50 layouts per condition. Change is the off rate minus the on rate, in percentage points, calculated before rounding.</desc>
+  <rect x="0" y="0" width="1100" height="462" fill="#f5f8fa" />
+  <text x="34" y="53" fill="#11263c" text-anchor="start" font-size="34" font-weight="700">Task success</text>
+  <rect x="475" y="33" width="17" height="17" fill="#315174" />
+  <text x="503" y="51" fill="#11263c" text-anchor="start" font-size="23" font-weight="400">Correction on</text>
+  <rect x="740" y="33" width="17" height="17" fill="#08796d" />
+  <text x="768" y="51" fill="#11263c" text-anchor="start" font-size="23" font-weight="400">Correction off</text>
+  <rect x="34" y="82" width="1032" height="1" fill="#cbd8e2" />
+  <text x="290" y="125" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">0%</text>
+  <rect x="290" y="140" width="1" height="290" fill="#cbd8e2" />
+  <text x="417.5" y="125" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">25%</text>
+  <rect x="417.5" y="140" width="1" height="290" fill="#cbd8e2" />
+  <text x="545" y="125" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">50%</text>
+  <rect x="545" y="140" width="1" height="290" fill="#cbd8e2" />
+  <text x="672.5" y="125" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">75%</text>
+  <rect x="672.5" y="140" width="1" height="290" fill="#cbd8e2" />
+  <text x="800" y="125" fill="#536980" text-anchor="middle" font-size="19" font-weight="400">100%</text>
+  <rect x="800" y="140" width="1" height="290" fill="#cbd8e2" />
+  <text x="1066" y="125" fill="#536980" text-anchor="end" font-size="20" font-weight="700">Change</text>
+  <text x="34" y="178" fill="#11263c" text-anchor="start" font-size="25" font-weight="700">Soft elbow</text>
+  <text x="34" y="208" fill="#536980" text-anchor="start" font-size="21" font-weight="400">8% stiffness</text>
+  <rect x="290" y="156" width="157.2" height="22" fill="#315174" />
+  <text x="458.2" y="176" fill="#315174" text-anchor="start" font-size="23" font-weight="700">30.8%</text>
+  <rect x="290" y="190" width="335.4" height="22" fill="#08796d" />
+  <text x="636.4" y="210" fill="#08796d" text-anchor="start" font-size="23" font-weight="700">65.8%</text>
+  <text x="1066" y="193" fill="#08796d" text-anchor="end" font-size="25" font-weight="700">+34.9 pp</text>
+  <text x="34" y="279" fill="#11263c" text-anchor="start" font-size="25" font-weight="700">Shoulder sensor</text>
+  <text x="34" y="309" fill="#536980" text-anchor="start" font-size="21" font-weight="400">8° error</text>
+  <rect x="290" y="257" width="485.1" height="22" fill="#315174" />
+  <text x="786.1" y="277" fill="#315174" text-anchor="start" font-size="23" font-weight="700">95.1%</text>
+  <rect x="290" y="291" width="361.5" height="22" fill="#08796d" />
+  <text x="662.5" y="311" fill="#08796d" text-anchor="start" font-size="23" font-weight="700">70.9%</text>
+  <text x="1066" y="294" fill="#bb4e1e" text-anchor="end" font-size="25" font-weight="700">−24.2 pp</text>
+  <text x="34" y="380" fill="#11263c" text-anchor="start" font-size="25" font-weight="700">Healthy robot</text>
+  <text x="34" y="410" fill="#536980" text-anchor="start" font-size="21" font-weight="400">No injected fault</text>
+  <rect x="290" y="358" width="490.2" height="22" fill="#315174" />
+  <text x="791.2" y="378" fill="#315174" text-anchor="start" font-size="23" font-weight="700">96.1%</text>
+  <rect x="290" y="392" width="490.5" height="22" fill="#08796d" />
+  <text x="791.5" y="412" fill="#08796d" text-anchor="start" font-size="23" font-weight="700">96.2%</text>
+  <text x="1066" y="395" fill="#536980" text-anchor="end" font-size="25" font-weight="700">+0.1 pp</text>
+</svg>
