@@ -218,10 +218,15 @@ Linux x86_64 with an NVIDIA GPU (EGL rendering), Python 3.12 and bubblewrap.
 
 ```bash
 git clone --recurse-submodules https://github.com/ApurvK032/dex-coder.git && cd dex-coder
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]" && .venv/bin/pip install --no-deps -e third_party/humanoid-vla
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]" && .venv/bin/pip install --no-deps -e third_party/humanoid-vla
 .venv/bin/python third_party/humanoid-vla/scripts/fetch_assets.py
 .venv/bin/python -m pytest
 ```
+
+Use Python 3.12. With an older one, `pip` can stop with a message about `setup.py` that does not name the real cause.
+
+A Mac can run all analysis and the tests that need no sandbox. Put `MUJOCO_GL=cgl` in front of the commands, for example
+`MUJOCO_GL=cgl .venv/bin/python -m pytest`. Running and scoring robot programs needs Linux; those tests are skipped.
 
 On Ubuntu 24.04, unprivileged bubblewrap needs Ubuntu's `bwrap-userns-restrict` AppArmor profile,
 which ships (disabled) in the `apparmor-profiles` package:

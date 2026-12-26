@@ -19,6 +19,7 @@ from dexcoder.prompts import FAULT_PARAMETER, system_prompt, tools_for
 from dexcoder.sandbox import sandboxed_command
 from dexcoder.tasks import PRACTICE_SEEDS
 from tests.fake_client import FakeClient
+from tests.marks import needs_sandbox
 
 SECRETS = (r"slipper|heavy|weak_|noisy|jam|exam|TEST_SEEDS|300_?000|friction_scale|geom_friction\s*\[|"
            r"limp_middle|wrong_wrist|locked|ScriptedExpert|HARDWARE_NOTE")
@@ -38,6 +39,7 @@ def in_sandbox(view: str, code: str, tmp_path: Path) -> str:
     return p.stdout + p.stderr
 
 
+@needs_sandbox
 @pytest.mark.parametrize("view", ["plain", "chaos"])
 def test_agent_cannot_find_the_exam(view, tmp_path):
     """Search every project file an agent can open for scoring conditions."""
@@ -64,6 +66,7 @@ except ImportError: pass
     assert ("faults.py" in out) == (view == "chaos"), out
 
 
+@needs_sandbox
 def test_only_the_chaos_view_can_break_the_robot(tmp_path):
     code = """
 import inspect
@@ -133,6 +136,7 @@ def fake_run(tmp_path, monkeypatch, arm, script, **cfg):
 GRASPER = (REPO / "results/controllers/sort_opus_1.py")
 
 
+@needs_sandbox
 @pytest.mark.parametrize("arm", ["normal", "warned", "chaos"])
 def test_scripted_run_per_group(arm, tmp_path, monkeypatch):
     script = [("write_controller", {"code": GRASPER.read_text()}),
@@ -162,6 +166,7 @@ def test_out_of_credit_stops_every_run(tmp_path, monkeypatch):
     assert state.end_reason.startswith("harness error") and (tmp_path / "STOP").exists()
 
 
+@needs_sandbox
 @pytest.mark.parametrize("variant", ["fault:" + f for f in FAULTS])
 def test_replay_matches_the_sandbox(variant, tmp_path):
     eps = T.run_trials(str(GRASPER), "sort", variant, [310_000, 310_001], tmp_path, workers=2, keep_trajectories=False)

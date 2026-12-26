@@ -7,8 +7,8 @@ import pytest
 from dexcoder import agent as A
 from dexcoder.agent_view import build_views
 from dexcoder.ledger import Ledger, call_cost
-from dexcoder.sandbox import SandboxUnavailable, check_sandbox
 from tests.fake_client import FakeClient
+from tests.marks import needs_linux, needs_sandbox
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -26,15 +26,7 @@ class Controller:
 """
 
 
-def sandbox_available() -> bool:
-    try:
-        check_sandbox()
-        return True
-    except SandboxUnavailable:
-        return False
-
-
-@pytest.mark.parametrize("sandbox", [False, pytest.param(True, marks=pytest.mark.skipif(not sandbox_available(), reason="bubblewrap cannot start (AppArmor)"))])
+@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=needs_linux), pytest.param(True, marks=needs_sandbox)])
 def test_scripted_run_uses_every_tool(tmp_path, monkeypatch, sandbox):
     monkeypatch.setattr(A, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")

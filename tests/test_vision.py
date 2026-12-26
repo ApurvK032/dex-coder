@@ -10,21 +10,12 @@ import pytest
 from dexcoder import agent as A
 from dexcoder import trials as T
 from dexcoder.ledger import Ledger
-from dexcoder.sandbox import SandboxUnavailable, check_sandbox
 from dexcoder.tasks import TaskEnv
 from dexcoder.vision import Cameras, pixels_to_world, hue_saturation, kin_index, robot_model
 from tests.fake_client import FakeClient
+from tests.marks import needs_linux, needs_sandbox
 
 
-def sandbox_available() -> bool:
-    try:
-        check_sandbox()
-        return True
-    except SandboxUnavailable:
-        return False
-
-
-needs_sandbox = pytest.mark.skipif(not sandbox_available(), reason="bubblewrap cannot start (AppArmor)")
 
 PROBE = """
 import importlib, os
@@ -92,6 +83,7 @@ def test_documented_pixel_geometry():
     assert np.abs(local).max() < 0.025 + 0.003
 
 
+@needs_linux
 def test_reference_sorts_from_the_camera(tmp_path):
     for variant in ("nominal", "noisy_camera", "lighting"):
         eps = T.run_trials("builtin:vision_expert", "sort", variant, list(range(100000, 100004)), tmp_path / variant,
@@ -124,7 +116,7 @@ print(z["head_rgb"].shape, z["head_depth"].dtype, round(float(z["t"]), 2), z["tr
 """
 
 
-@pytest.mark.parametrize("sandbox", [False, pytest.param(True, marks=needs_sandbox)])
+@pytest.mark.parametrize("sandbox", [pytest.param(False, marks=needs_linux), pytest.param(True, marks=needs_sandbox)])
 def test_scripted_vision_run(tmp_path, monkeypatch, sandbox):
     monkeypatch.setattr(A, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(A, "STOP_FILE", tmp_path / "STOP")

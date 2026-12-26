@@ -90,6 +90,18 @@ In a separate experiment, controllers used RGB-D images and joint readings to so
 - **Expert comparison.** We withdrew the claim that six sorting controllers matched a human expert. All six agents had practised at least one evaluation condition. The audit cannot tell us how much that practice affected their scores.
 - **Fault study.** A memory leak in the original scorer caused spurious failures. We discarded those scores and rescored every layout in a fresh process. The planned elbow fault retained gravity support. Removing that support in a separate check also produced a large drop for the warning group.
 
+## Setup
+
+The quick check in [Check the numbers](#check-the-numbers) needs nothing installed. To repeat the full statistical analysis, install the package with Python 3.12:
+
+```sh
+git clone --recurse-submodules https://github.com/ApurvK032/dex-coder.git && cd dex-coder
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]" && .venv/bin/pip install --no-deps -e third_party/humanoid-vla
+.venv/bin/python third_party/humanoid-vla/scripts/fetch_assets.py
+```
+
+Then follow the [analysis commands](scripts/fault_study/README.md), which work on Linux and on a Mac. Running or scoring robot programs needs Linux with bubblewrap: see the [full setup](docs/EARLIER_STUDIES.md#reproduce).
+
 ## Citation
 
 ```bibtex

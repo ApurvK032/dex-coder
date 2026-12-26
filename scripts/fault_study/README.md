@@ -23,7 +23,7 @@ D=results/robustness; S=scripts/fault_study
 | Predictions by Claude Opus 5.6 | `prediction/`, `correction_off/predict_fix.py`, `correction_off/evaluate_fix.py` |
 | Record p29 and make the video | `video/` (Blender 5.3 and a Mac for the pictures) |
 
-To score a published program again, for example p29 on five layouts:
+To score a published program again (Linux with bubblewrap only), for example p29 on five layouts:
 
 ```bash
 .venv/bin/python scripts/fault_study/score_faults.py --set try --controllers results/robustness/controllers/frag_sonnet_sort_warned_b03.py \
