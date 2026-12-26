@@ -114,7 +114,7 @@ Warned programs scored lower under both elbow settings, and the overall loss rem
 | Soft elbow | **0 of 50 layouts** | 51 mm above it |
 | Wrong shoulder sensor | 46 of 50 layouts | on the table |
 
-With the soft elbow it then corrected a healthy shoulder sensor by 12.6 degrees in all 50 layouts, the largest error its search allows (0.22 rad). This shows the mechanism in one chosen program, not how common it is. [Video](media/two_faults_p29_realistic.mp4), [measurements](../results/robustness/p29_summary.json), [scripts](../scripts/fault_study/video/).
+With the soft elbow it then corrected a healthy shoulder sensor by 12.6 degrees in all 50 layouts, the largest error its search allows (0.22 rad). This shows the mechanism in one chosen program, not how common it is. [Video](media/two_faults_p29_realistic.webp), [measurements](../results/robustness/p29_summary.json), [scripts](../scripts/fault_study/video/).
 
 This was tested in one simulation, for one fault. The changed programs were not run on the other exam faults, so there is no corrected five-fault score.
 

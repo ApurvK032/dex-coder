@@ -67,7 +67,7 @@ Each outcome is 1 for success or 0 for failure. `on` uses the original correctio
 
 ### How we chose the example
 
-[Controller p29](../../docs/media/p29.svg) is a sorting controller in the warning group. We selected it after seeing the results because the intervention can disable its correction directly. The [video](../../docs/media/two_faults_p29.mp4) uses layout `320006`, the first in seed order with the pattern below **and** actual contact on the first shoulder-error probe. The earlier candidate had a false first contact in that condition. Real contact occurred on 46 of 50 shoulder-error layouts.
+[Controller p29](../../docs/media/p29.svg) is a sorting controller in the warning group. We selected it after seeing the results because the intervention can disable its correction directly. The [video](../../docs/media/two_faults_p29.webp) uses layout `320006`, the first in seed order with the pattern below **and** actual contact on the first shoulder-error probe. The earlier candidate had a false first contact in that condition. Real contact occurred on 46 of 50 shoulder-error layouts.
 
 | Condition | Correction on | Correction off | Success over 50 layouts, on → off |
 |---|---|---|---:|

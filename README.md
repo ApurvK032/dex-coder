@@ -4,17 +4,17 @@
 
 We asked Claude Sonnet 5.6 to write 60 Python controllers for a simulated Unitree G1 arm with a Dex3 hand. The robot had to sort or stack cubes in MuJoCo. We found one way a controller could fix the wrong problem.
 
-[Watch the demo](docs/media/two_faults_p29_realistic.mp4) · [Read the full study](docs/FAULT_STUDY.md) · [All programs, transcripts and scores](results/robustness/) · [Check the numbers](#check-the-numbers) · [Corrections](#corrections)
+[Watch the demo](docs/media/two_faults_p29_realistic.webp) · [Read the full study](docs/FAULT_STUDY.md) · [All programs, transcripts and scores](results/robustness/) · [Check the numbers](#check-the-numbers) · [Corrections](#corrections)
 
 ## One controller, two opposite outcomes
 
 Controller `p29` lowers the hand toward the table to check its shoulder sensor. With a soft elbow, the arm lags behind its command. The program mistakes that lag for contact and “corrects” a sensor that was accurate.
 
-[![Moving preview of p29 on layout 320006, correction on and off side by side. With a soft elbow it reports a touch 52 mm above the table; with the correction on it runs out of time, with it off it solves the task. With a shoulder sensor that is 8 degrees wrong, the result is the other way round.](docs/media/two_faults_p29_preview.webp)](docs/media/two_faults_p29_realistic.mp4)
+[![Moving preview of p29 on layout 320006, correction on and off side by side. With a soft elbow it reports a touch 52 mm above the table; with the correction on it runs out of time, with it off it solves the task. With a shoulder sensor that is 8 degrees wrong, the result is the other way round.](docs/media/two_faults_p29_preview.webp)](docs/media/two_faults_p29_realistic.webp)
 
-[Watch the 29-second video](docs/media/two_faults_p29_realistic.mp4) · [Program p29](results/robustness/controllers/frag_sonnet_sort_warned_b03.py) · Layout `320006` · Preview at 4× speed
+[Watch the 29-second video](docs/media/two_faults_p29_realistic.webp) ([mp4 download](https://github.com/ApurvK032/dex-coder/raw/main/docs/media/two_faults_p29_realistic.mp4)) · [Program p29](results/robustness/controllers/frag_sonnet_sort_warned_b03.py) · Layout `320006` · Preview at 4× speed
 
-*Simulation, rendered in Blender. Every robot and object pose comes from the recorded MuJoCo run. The room, lights and materials are decoration. [Plain MuJoCo version](docs/media/two_faults_p29.mp4).*
+*Simulation, rendered in Blender. Every robot and object pose comes from the recorded MuJoCo run. The room, lights and materials are decoration. [Plain MuJoCo version](docs/media/two_faults_p29.webp).*
 
 We chose this example because disabling the correction turns failure into success with a soft elbow and success into failure with a faulty shoulder sensor. Both versions succeed on the healthy robot. This pattern occurred on **16 of 50** layouts for p29 and **130 of 1,700** controller–layout pairs across **19 of 34** controllers.
 
